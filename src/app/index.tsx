@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { TrailMap } from '@/components/ski/kart';
@@ -320,6 +320,22 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
   const glidesone = vis.lag.find(erGlidesone);
   const dagensP = produkt(dagens(vis)?.produkt ?? '');
   const smøreMerke = dagensP ? SYSTEMER[merkeAv(dagensP)].navn : sys.navn;
+
+  const delSmøring = async () => {
+    const dagens_ = dagens(vis)?.produkt;
+    const tekst = `Smøring i dag på ${valgtLøype.navn} (${område.navn}): ${TYPE_NAVN[vis.type]}${dagens_ ? ` – ${dagens_}` : ''}. Sjekk smøretips for din løype i Skiglede: https://skiglede.sandvold.as`;
+    try {
+      if (Platform.OS === 'web') {
+        const nav = (globalThis as { navigator?: { share?: (d: object) => Promise<void>; clipboard?: { writeText: (t: string) => Promise<void> } } }).navigator;
+        if (nav?.share) await nav.share({ title: 'Skiglede', text: tekst, url: 'https://skiglede.sandvold.as' });
+        else await nav?.clipboard?.writeText(tekst);
+      } else {
+        await Share.share({ message: tekst });
+      }
+    } catch {
+      /* avbrutt av brukeren */
+    }
+  };
   const felleRubbSki = skipark.filter((x) => x.stil === 'felle' || x.stil === 'rubb');
   const baseAnbefaling = vis.lag.find((l) => l.rolle === 'Binder' || l.rolle === 'Baseklister')?.produkt;
 
@@ -391,6 +407,9 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
             <View style={[styles.merke, { backgroundColor: theme.accentSoft }]}>
               <Text style={{ color: theme.accent, fontWeight: '700' }}>{TYPE_NAVN[vis.type]}</Text>
             </View>
+            <Pressable onPress={delSmøring} accessibilityRole="button" accessibilityLabel="Del smøringen" style={[styles.merke, { backgroundColor: theme.accentSoft }]}>
+              <Text style={{ color: theme.accent, fontWeight: '700' }}>Del</Text>
+            </Pressable>
           </View>
           <Pressable onPress={() => premium && setBrukLager(!brukLager)} style={styles.rad} accessibilityRole="checkbox" accessibilityState={{ checked: brukLager }}>
             <View style={{ width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: theme.textSecondary, backgroundColor: brukLager ? theme.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>

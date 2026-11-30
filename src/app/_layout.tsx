@@ -2,11 +2,13 @@ import { DarkTheme, DefaultTheme, Slot, ThemeProvider, usePathname } from 'expo-
 import { tellSide } from '@/data/telling';
 import { PremiumProvider } from '@/data/premium';
 import { useEffect } from 'react';
+import { startAnalytics } from '@/data/analytics';
 import { Platform, ScrollView, Text, Pressable, useColorScheme } from 'react-native';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const sti = usePathname();
+  useEffect(() => { if (Platform.OS === 'web') startAnalytics(); }, []);
   useEffect(() => { tellSide(sti.replace(/\/+$/, '') || '/'); }, [sti]);
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
