@@ -1,0 +1,49 @@
+name: Oppdater SEO-sider (daglig smøring)
+
+# Hver morgen: regner ut dagens smøretips per område med samme motor som appen (scripts/oppdater_tips.ts),
+# bygger områdesidene på nytt (scripts/bygg_seo_sider.py) og publiserer dem til gh-pages (skiglede.sandvold.as/omrade/).
+# Appen (/app/) og forsiden røres ikke. Mislykkes tipsjobben, beholdes forrige sider.
+on:
+  schedule:
+    - cron: '23 4 * * *'   # 04:23 UTC = 05:23/06:23 norsk tid (etter værjobben)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oppdater-seo
+  cancel-in-progress: false
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regn ut dagens smøretips
+        run: npx --yes tsx scripts/oppdater_tips.ts "$RUNNER_TEMP/tips.json"
+      - name: Hent gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+      - name: Bygg områdesider
+        run: |
+          rm -rf gh-pages/omrade
+          TIPS="$RUNNER_TEMP/tips.json" python3 scripts/bygg_seo_sider.py gh-pages
+      - name: Publiser
+        working-directory: gh-pages
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
+          git commit -qm "SEO-sider med dagens smøring $(date -u +%Y-%m-%d)"
+          git push origin gh-pages

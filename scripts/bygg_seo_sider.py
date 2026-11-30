@@ -36,7 +36,35 @@ CTA = '<p><a class="k" href="/app/">Åpne Skiglede (nett)</a><a class="k s" href
 def side(t, d, u, body, ld=''):
     return HEAD.format(t=html.escape(t), d=html.escape(d), u=u, ld=ld, ga=GA) + body + '</main></body></html>'
 
+def les_tips():
+    p = os.environ.get('TIPS')
+    if p and os.path.exists(p):
+        try: return json.load(open(p, encoding='utf-8'))
+        except Exception: return None
+    return None
+
+def tips_html(t, t_laget):
+    if not t: return '', ''
+    nm = {'hardvoks': 'hardvoks', 'klister': 'klister', 'glider': 'glider', 'felle': 'felleski', 'rubb': 'rubbski'}.get(t['type'], t['type'])
+    snø = 'nysnø' if t['snø'] == 'ny' else 'omdannet snø'
+    prod = f' ({t["produkt"]}' + (f', {t["antall"]}' if t.get('antall') else '') + ')' if t.get('produkt') else ''
+    temp = f'{t["tMin"]:.0f} til {t["tMaks"]:.0f} °C'.replace('.', ',')
+    d = t['dato'].split('-')
+    dato = f'{int(d[2])}.{int(d[1])}.{d[0]}'
+    adv = ''.join(f'<li>{html.escape(a)}</li>' for a in t.get('advarsler', []))
+    if t['tMin'] > 1:
+        kort = f'Smøring i dag ({dato}): mildvær over null'
+        return (f'<h2>Smøring i dag ({dato})</h2><p><strong>Mildvær:</strong> temperaturen på turen ligger rundt {temp}. Snøen er trolig våt, tung eller delvis borte, så sjekk føret før du drar. '
+                'Ligger det snø, passer klister best for festet. Åpne Skiglede for din løype, dag og stil.</p>'), kort
+    kort = f'Smøring i dag ({dato}): {nm}{prod}'
+    h = (f'<h2>Smøring i dag ({dato})</h2><p><strong>{html.escape(nm.capitalize())}{html.escape(prod)}</strong> for klassisk, tur kl. 10 på {html.escape(t.get("loype", "områdets lengste løype"))}. '
+         f'Snøen regnes som {snø}, og temperaturen på turen ligger rundt {temp}.</p>'
+         + (f'<ul>{adv}</ul>' if adv else '')
+         + '<p style="font-size:14px">Generelt tips for området, regnet ut av Skiglede fra værdata fra Meteorologisk institutt. Åpne appen for din egen løype, dag og stil.</p>')
+    return h, kort
+
 def main(ut):
+    tipsfil = les_tips(); tipsmap = (tipsfil or {}).get('tips', {})
     tok = hent(AUTH)['token']
     omr = hent(f'{API}/omrade?select=id,navn,lat,lon,vinter_min,vinter_max,ref_hoyde_m&order=navn&limit=2000', tok)
     loy = hent(f'{API}/loype?select=omrade,navn,lengde_m,type,variant_av&variant_av=is.null&order=navn&limit=10000', tok)
@@ -51,13 +79,14 @@ def main(ut):
         urls.append(u); liste.append((o['navn'], s, len(ls)))
         km = sum(l['lengde_m'] or 0 for l in ls) / 1000
         t = f'Skismøring i {o["navn"]} – smøretips for langrenn | Skiglede'
-        d = f'Hva skal du smøre skiene med i {o["navn"]}? {len(ls)} skiløyper med smøretips ut fra vær og snø. Se dagens smøring i Skiglede.'
+        th, tkort = tips_html(tipsmap.get(o['id']), None)
+        d = (tkort + '. ' if tkort else '') + f'Hva skal du smøre skiene med i {o["navn"]}? {len(ls)} skiløyper med smøretips ut fra vær og snø. Se dagens smøring i Skiglede.'
         li = ''.join(f'<li>{html.escape(l["navn"])} ({(l["lengde_m"] or 0)/1000:.1f} km)</li>' for l in sorted(ls, key=lambda x: -(x['lengde_m'] or 0))[:40])
         ld = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': t, 'url': u, 'inLanguage': 'nb-NO',
              'about': {'@type': 'Place', 'name': o['navn'], 'geo': {'@type': 'GeoCoordinates', 'latitude': o['lat'], 'longitude': o['lon']}}}, ensure_ascii=False) + '</script>'
         body = (f'<nav><a href="/">Skiglede</a> › <a href="/omrade/">Områder</a> › {html.escape(o["navn"])}</nav><h1>Skismøring i {html.escape(o["navn"])}</h1>'
                 f'<p>Skiglede gir smøretips for {len(ls)} skiløyper i {html.escape(o["navn"])}. Tipset regnes ut fra været og snøen på turen din, med data fra Meteorologisk institutt og NVE.</p>'
-                f'<h2>Hva skal jeg smøre med?</h2><p>{html.escape(tips(o["vinter_min"], o["vinter_max"]))}</p>{CTA}<h2>Løyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>{CTA}')
+                f'{th}<h2>Hva skal jeg smøre med?</h2><p>{html.escape(tips(o["vinter_min"], o["vinter_max"]))}</p>{CTA}<h2>Løyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>{CTA}')
         d_ = os.path.join(ut, 'omrade', s); os.makedirs(d_, exist_ok=True)
         open(os.path.join(d_, 'index.html'), 'w', encoding='utf-8').write(side(t, d, u, body, ld))
     liste.sort()

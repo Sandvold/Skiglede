@@ -13,8 +13,8 @@ mkdir "$TMP/app"
 cp -r dist/. "$TMP/app/"
 touch "$TMP/.nojekyll"
 cp web/index.html "$TMP/index.html"
-rm -rf "$TMP/omrade"
-python3 scripts/bygg_seo_sider.py "$TMP"
+# Områdesidene (/omrade/, sitemap) lages daglig av .github/workflows/oppdater-seo.yml. Her bare om de mangler.
+[ -d "$TMP/omrade" ] || python3 scripts/bygg_seo_sider.py "$TMP"
 printf 'User-agent: *\nAllow: /\nSitemap: https://skiglede.sandvold.as/sitemap.xml\n' > "$TMP/robots.txt"
 cd "$TMP"
 git add -A
