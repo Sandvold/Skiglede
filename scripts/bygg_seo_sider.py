@@ -2,7 +2,7 @@
 """Lager statiske søkemotorsider: /omrade/<id>/ (en per område) + /omrade/ (oversikt) + sitemap-filer.
 Leser offentlige data fra Neon Data API (anonym token). Bruk: python3 scripts/bygg_seo_sider.py <utmappe>
 Utmappen er roten på nettstedet (skiglede.sandvold.as). Appen røres ikke."""
-import html, json, os, re, sys, urllib.request
+import html, json, os, re, subprocess, sys, urllib.request
 BASE = 'https://ep-wandering-breeze-b90blxb5.c-7.eu-central-1.aws.neon.tech/neondb'
 AUTH = BASE.replace('ep-wandering-breeze-b90blxb5.', 'ep-wandering-breeze-b90blxb5.neonauth.') + '/auth/token/anonymous'
 API = BASE.replace('ep-wandering-breeze-b90blxb5.', 'ep-wandering-breeze-b90blxb5.apirest.') + '/rest/v1'
@@ -86,10 +86,16 @@ def main(ut):
              'about': {'@type': 'Place', 'name': o['navn'], 'geo': {'@type': 'GeoCoordinates', 'latitude': o['lat'], 'longitude': o['lon']}}}, ensure_ascii=False) + '</script>'
         body = (f'<nav><a href="/">Skiglede</a> › <a href="/omrade/">Områder</a> › {html.escape(o["navn"])}</nav><h1>Skismøring i {html.escape(o["navn"])}</h1>'
                 f'<p>Skiglede gir smøretips for {len(ls)} skiløyper i {html.escape(o["navn"])}. Tipset regnes ut fra været og snøen på turen din, med data fra Meteorologisk institutt og NVE.</p>'
-                f'{th}<h2>Hva skal jeg smøre med?</h2><p>{html.escape(tips(o["vinter_min"], o["vinter_max"]))}</p>{CTA}<h2>Løyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>{CTA}')
+                f'<section id="idag" data-id="{html.escape(o["id"], quote=True)}" data-lat="{o["lat"]}" data-lon="{o["lon"]}" data-h="{o["ref_hoyde_m"] or 0}">{th}</section><h2>Hva skal jeg smøre med?</h2><p>{html.escape(tips(o["vinter_min"], o["vinter_max"]))}</p>{CTA}<h2>Løyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>{CTA}<script defer src="/omrade-live.js"></script>')
         d_ = os.path.join(ut, 'omrade', s); os.makedirs(d_, exist_ok=True)
         open(os.path.join(d_, 'index.html'), 'w', encoding='utf-8').write(side(t, d, u, body, ld))
     liste.sort()
+    # Dynamisk «smøring i dag» i nettleseren (samme motor som appen). Feiler bygget ikke: da blir bare det statiske tipset stående.
+    rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        subprocess.run(['npx', '--yes', 'esbuild', 'web/omrade-live.ts', '--bundle', '--minify', '--format=iife', '--target=es2019', '--outfile=' + os.path.join(ut, 'omrade-live.js')], cwd=rot, check=True)
+    except Exception as e:
+        print('ADVARSEL: omrade-live.js ble ikke bygget:', e)
     t = 'Skismøring per område – smøretips for langrenn | Skiglede'
     body = '<nav><a href="/">Skiglede</a> › Områder</nav><h1>Skiløyper og smøretips per område</h1><p>Velg område for smøretips ut fra vær og snø.</p>' + CTA + '<ul>' + ''.join(f'<li><a href="/omrade/{s}/">{html.escape(n)}</a> ({k} løyper)</li>' for n, s, k in liste) + '</ul>'
     os.makedirs(os.path.join(ut, 'omrade'), exist_ok=True)
