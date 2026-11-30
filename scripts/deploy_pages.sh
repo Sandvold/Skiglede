@@ -13,8 +13,9 @@ mkdir "$TMP/app"
 cp -r dist/. "$TMP/app/"
 touch "$TMP/.nojekyll"
 cp web/index.html "$TMP/index.html"
+rm -rf "$TMP/omrade"
+python3 scripts/bygg_seo_sider.py "$TMP"
 printf 'User-agent: *\nAllow: /\nSitemap: https://skiglede.sandvold.as/sitemap.xml\n' > "$TMP/robots.txt"
-printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://skiglede.sandvold.as/</loc></url>\n  <url><loc>https://skiglede.sandvold.as/app/</loc><changefreq>daily</changefreq></url>\n</urlset>\n' > "$TMP/sitemap.xml"
 cd "$TMP"
 git add -A
 if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
