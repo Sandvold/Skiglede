@@ -20,6 +20,11 @@ export const SNØ = {
   vekter: [1, 1, 1, 0.6, 0.6, 0.6, 0.6, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3], // nyeste dag først; bare skarphetsindeksen veies etter alder
   begravMm: 5, // [Bruker] 5 cm nysnø (≈ 5 mm nedbør) oppå uansett lag er helt ny snø: da starter tellingen på skarphet på nytt. Bare nysnø nullstiller, alder gjør det ikke.
   regnMm: 2, // regn på snø siste 7 d som gir skare ved frost (research: lavere enn før)
+  isRegnMm: 5, // [Forslag] regn på snø (≥ så mye siste 7 d, etter evt. nysnø) etterfulgt av frost gir isskorpe: skarphet minst isMinSkarp, uavhengig av hvor hard frosten er
+  isRegnFull: 15, // [Forslag] mm regn som gir full skarphet (100, isklister) ved frost etterpå
+  isMinSkarp: 70, // [Forslag] laveste skarphet ved isskorpe (regn = isRegnMm), øker lineært til 100 ved isRegnFull
+  isFrostTemp: -0.5, // [Forslag] °C: frost etter regnet (minst isFrostTimer timer under denne) fryser den våte snøen
+  isFrostTimer: 3,
   minSum: 0.8, // uvektet tine/frys-sum under dette er ikke nok til å kalle snøen omdannet: én svak mild dag er ikke omdanning, men to moderate eller én sterk er det [Forslag]
   tørrRh: 0.75, // [Bruker] vindkjøling (fordampning) gjelder bare i tørr luft: full ved relativ fuktighet ≤ 0,75 [Forslag]
   fuktigRh: 0.9, // ved ≥ 0,9 gir vinden ingen kjøling (kilder: vind øker smeltingen i fuktig luft over 0 °C)
@@ -126,6 +131,20 @@ function analyserSnøMed(timer: Vær[], nå: number, forrige: SnøStatus | null 
     forklaring.push(`Snøen var omdannet ${new Date(forrige.ts).toISOString().slice(0, 10)}, og det har ikke kommet 5 cm nysnø siden (${snøSiden(forrige.ts).toFixed(1).replace('.', ',')} mm): fortsatt skarp.`);
   } else {
     forklaring.push('Ingen tegn til omdanning siste 14 døgn: bruker nysnø-kolonnen.');
+  }
+  // [Forslag] Isskorpe: regn på snø etterfulgt av frost fryser den våte snøen til skorpe selv ved svak frost (−1 til −2 °C), som tine/frys-sykluser alene undervurderer.
+  const regnTimer = sju.filter(etterBury).filter((x) => x.temp > 0.5 && x.nedbor > 0);
+  if (regn7 >= SNØ.isRegnMm && regnTimer.length) {
+    const sistRegn = regnTimer[regnTimer.length - 1].ts;
+    const frostTimer = h.filter((x) => x.ts > sistRegn && x.temp <= SNØ.isFrostTemp).length;
+    if (frostTimer >= SNØ.isFrostTimer) {
+      const dekke = clamp(snøSiden(sistRegn) / SNØ.begravMm, 0, 1);
+      const gulv = (SNØ.isMinSkarp + (100 - SNØ.isMinSkarp) * clamp((regn7 - SNØ.isRegnMm) / (SNØ.isRegnFull - SNØ.isRegnMm), 0, 1)) * (1 - dekke);
+      if (gulv > skarphet) {
+        skarphet = gulv;
+        forklaring.push(`Isskorpe: ${regn7.toFixed(1).replace('.', ',')} mm regn på snø og ${frostTimer} frosttimer etterpå gir skarphet minst ${Math.round(gulv)}.`);
+      }
+    }
   }
   forklaring.push(`Skarphetsindeks ${Math.round(skarphet)} av 100 (frostdybde natt × milde dager, nyeste dager veier mest).`);
 
