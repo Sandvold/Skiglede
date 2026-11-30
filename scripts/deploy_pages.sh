@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REMOTE="$(git remote get-url origin)"
 EXPO_BASE_URL=/app npx expo export -p web
+python3 scripts/seo_inject.py dist
 TMP="$(mktemp -d)"
 git clone --quiet --branch gh-pages --single-branch "$REMOTE" "$TMP"
 rm -rf "$TMP/app"
