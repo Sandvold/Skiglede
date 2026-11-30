@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publiserer nettversjonen til GitHub Pages (gren gh-pages, mappen app/): https://skiglede.sandvold.as/app/
-# Roten (index.html) er mellomsiden for innlogging i appen og røres ikke. Kjør fra repoet: bash scripts/deploy_pages.sh
+# Roten (index.html) er forside og samtidig mellomside for innlogging (web/index.html). Kjør fra repoet: bash scripts/deploy_pages.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REMOTE="$(git remote get-url origin)"
@@ -11,6 +11,9 @@ rm -rf "$TMP/app"
 mkdir "$TMP/app"
 cp -r dist/. "$TMP/app/"
 touch "$TMP/.nojekyll"
+cp web/index.html "$TMP/index.html"
+printf 'User-agent: *\nAllow: /\nSitemap: https://skiglede.sandvold.as/sitemap.xml\n' > "$TMP/robots.txt"
+printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://skiglede.sandvold.as/</loc></url>\n  <url><loc>https://skiglede.sandvold.as/app/</loc><changefreq>daily</changefreq></url>\n</urlset>\n' > "$TMP/sitemap.xml"
 cd "$TMP"
 git add -A
 if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
