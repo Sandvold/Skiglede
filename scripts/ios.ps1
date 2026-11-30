@@ -9,6 +9,7 @@ if (-not $env:EXPO_ASC_API_KEY_PATH) { $env:EXPO_ASC_API_KEY_PATH = Join-Path $e
 if (-not $env:EXPO_ASC_KEY_ID) { $env:EXPO_ASC_KEY_ID = 'Z23J4V7RFV' }
 if (-not $env:EXPO_ASC_ISSUER_ID) { $env:EXPO_ASC_ISSUER_ID = 'c6267f3a-8a40-44e6-bf5e-7255d770f4eb' }
 if (-not $env:EXPO_APPLE_TEAM_ID) { $env:EXPO_APPLE_TEAM_ID = 'Z6T865J5G2' }
+if (-not $env:EXPO_APPLE_TEAM_TYPE) { $env:EXPO_APPLE_TEAM_TYPE = 'INDIVIDUAL' }  # Apple-kontoen er registrert som Individual (ikke Enterprise)
 if (-not (Test-Path $env:EXPO_ASC_API_KEY_PATH)) { Write-Host "Finner ikke nøkkelfilen: $env:EXPO_ASC_API_KEY_PATH"; exit 1 }
 node scripts/sjekk-asc.mjs
 if ($LASTEXITCODE -ne 0) { Write-Host 'Apple godtok ikke nøkkelen. Bygget stoppes så Expo ikke ber om Apple-ID og SMS.'; exit 1 }
