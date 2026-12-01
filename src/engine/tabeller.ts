@@ -141,6 +141,13 @@ export const RODE_TOPLINE: Produkt[] = [
   R('Rode T-Line B17', 'Top Line (B17)', '#2F6FD0', [-12, -4], 'V', 'Rode Top Line (racing): mild til middels kald, fersk og finkornet snø'),
   R('Rode T-Line B310', 'Top Line (B310)', '#2FA5A5', [-15, -5], 'V', 'Rode Top Line (racing): kald, fersk og finkornet snø'),
 ];
+// Rode Top Line klister (60 g tuber, fluorfri). Lagt til 1. des 2026 fra skiwax.ca; temperaturene er butikkens/Rodes anbefaling, ikke kontrollert mot etikett. Fargene er omtrentlige.
+export const RODE_TOPLINE_KLISTER: Produkt[] = [
+  R('Rode T-Line K3', 'Top Line klister (K3)', '#E0B83A', [0, 3], 'K', 'Rode Top Line (racing): grov, gammel og våt snø, naturlig eller kunstig'),
+  R('Rode T-Line KR3', 'Top Line klister (KR3)', '#C8453A', [-2, 4], 'K', 'Rode Top Line (racing)'),
+  R('Rode T-Line KRS3', 'Top Line klister (KRS3)', '#B03A3A', [-2, 5], 'K', 'Rode Top Line (racing)'),
+  R('Rode T-Line KM3', 'Top Line klister (KM3)', '#D9B84A', [-6, 6], 'K', 'Rode Top Line (racing): multigrade, bredt område'),
+];
 export const RODE_BINDER = R('Rode P70', 'Svart base (P70)', '#2B2B2B', [0, 0], 'V', 'Grunnvoks/binder, alle temperaturer', 'binder');
 export const RODE_KLISTER: Produkt[] = [
   R('Rode K20', 'Blå klister (K20)', '#2F6FD0', [-7, -3], 'K'),
@@ -266,6 +273,7 @@ export const RODE: Smøresystem = {
   oversikt: [
     { tittel: 'Hardvoks (P-serien)', liste: [...RODE_HARDVOKS, ...RODE_ANDRE.filter((p) => p.linje === 'V'), RODE_BINDER] },
     { tittel: 'Hardvoks Top Line / T-Line (racing, fluorfri)', liste: RODE_TOPLINE },
+    { tittel: 'Klister Top Line / T-Line (racing, fluorfri)', liste: RODE_TOPLINE_KLISTER },
     { tittel: 'Klister (K-serien)', liste: [...RODE_KLISTER, ...RODE_ANDRE.filter((p) => p.linje === 'K'), RODE_BASEKLISTER, RODE_UNIVERSAL] },
     { tittel: 'Glidevoks R-serien (fluorfri)', liste: RODE_GLIDER },
   ],
