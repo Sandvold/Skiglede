@@ -1,0 +1,30 @@
+name: Google Play
+on:
+  workflow_dispatch:
+    inputs:
+      kommando:
+        description: 'status | hent | tekster | skjermbilder'
+        default: status
+      argumenter:
+        description: 'Argumenter, f.eks. "asc/play-tekster.json"'
+        default: ''
+      skriv:
+        description: 'Utfør endringen (ellers tørrkjøring)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/play.mjs "$KOMMANDO" $ARGUMENTER $SKRIV
+        env:
+          KOMMANDO: ${{ github.event.inputs.kommando }}
+          ARGUMENTER: ${{ github.event.inputs.argumenter }}
+          SKRIV: ${{ github.event.inputs.skriv == 'true' && '--skriv' || '' }}
+          PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
