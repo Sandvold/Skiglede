@@ -237,3 +237,6 @@ Rode Blå Super (P32) og Blå Super Extra (P38) er utvidet til −10…−1 (var
 
 ### Temperaturstandard for merker (1. des 2026)
 Alle områder i tabellene er **snøtemperatur**, ikke lufttemperatur. Toko oppgir begge (gul klister: snø 0…−2 °C, luft +10…−2 °C); vi bruker snøtallet, derfor står Toko Klister gul på −2…0. Rode Klister Gialla (etikett 0…+2 °C) er lagt til.
+
+### Anonym smørelogg (1. des 2026)
+Smøreloggen er åpen for alle. Uten innlogging lagres føringen lokalt (web) og sendes anonymt via databasefunksjonen `logg_anonym` (enhets-ID, makstall 30 per enhet per døgn og 1000 totalt per døgn, verdisjekk i tabellen). Ved innlogging flytter `hev_logg` raden til kontoen. På mobil ligger lokal logg bare i minnet til appen lukkes (ingen fast lagring før neste native bygg).

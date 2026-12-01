@@ -79,3 +79,6 @@ Samler inn data: Ja. Brukes til sporing: Nei. Ingen tredjepartsreklame.
 5. App Privacy → svar etter lista over.
 6. Aldersgrense-spørreskjema: svar «Ingen» på alt, så blir det 4+.
 7. «Add for Review» på abonnementsgruppen og «Submit for Review» på versjonen. Gjør det selv når du er klar.
+
+### Oppdatering 1. des 2026: anonym smørelogg
+Smøreloggen kan føres uten innlogging. Føringer sendes anonymt med en tilfeldig enhets-ID (Identifiers → Device ID, ikke koblet til bruker, App Functionality/Analytics, ikke sporing) og User Content → Other User Content (ikke koblet til bruker). Oppdater App Privacy i App Store Connect ved neste innsending.

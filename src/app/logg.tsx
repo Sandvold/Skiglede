@@ -33,13 +33,14 @@ function Innhold() {
   const theme = useTheme();
   const { klar, bruker, loggInnMedGoogle } = usePremium();
   const { liste, feil, slett } = useLoggliste(!!bruker);
-  if (klar && !bruker) return <Kort><ThemedText themeColor="textSecondary">Logg inn for å se smøreloggen din.</ThemedText><Chip aktiv onPress={loggInnMedGoogle}>Logg inn med Google</Chip></Kort>;
+  const utlogget = klar && !bruker;
   if (feil) return <Kort><ThemedText>{feil}</ThemedText></Kort>;
   if (!liste) return <ThemedText themeColor="textSecondary">Henter loggen …</ThemedText>;
-  if (!liste.length) return <Kort><ThemedText themeColor="textSecondary">Ingen loggføringer ennå. Logg smøringen fra løypesiden.</ThemedText></Kort>;
+  if (!liste.length) return <Kort><ThemedText themeColor="textSecondary">Ingen loggføringer ennå. Logg smøringen fra løypesiden.</ThemedText>{utlogget ? <Chip aktiv onPress={loggInnMedGoogle}>Logg inn med Google</Chip> : null}</Kort>;
   return (
     <View style={{ gap: Spacing.two }}>
       <Text style={{ color: theme.text, fontWeight: '800', fontSize: 20 }}>Smøreloggen ({liste.length})</Text>
+      {utlogget ? <Kort><ThemedText type="small" themeColor="textSecondary">Du er ikke logget inn: dette er føringene fra denne enheten. Logg inn for å beholde dem på kontoen og se dem overalt.</ThemedText><Chip aktiv onPress={loggInnMedGoogle}>Logg inn med Google</Chip></Kort> : null}
       {liste.map((l) => <Rad key={l.id} l={l} onSlett={() => slett(l.id)} />)}
     </View>
   );

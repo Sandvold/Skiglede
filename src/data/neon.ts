@@ -82,3 +82,12 @@ export async function rpcAnonymt(funksjon: string, args: Record<string, unknown>
   const token = await anonymToken();
   await fetchFrist(`${DATA_API_URL}/rpc/${funksjon}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
 }
+
+/** Som rpcAnonymt, men gir tilbake svaret (og kaster ved feil). Brukes til anonym smørelogg. */
+export async function rpcAnonymtSvar<T = unknown>(funksjon: string, args: Record<string, unknown>): Promise<T> {
+  const token = await anonymToken();
+  const svar = await fetchFrist(`${DATA_API_URL}/rpc/${funksjon}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(args) });
+  const tekst = await svar.text();
+  if (!svar.ok) throw new Error(`HTTP ${svar.status}: ${tekst.slice(0, 200)}`);
+  return (tekst ? JSON.parse(tekst) : null) as T;
+}

@@ -20,7 +20,7 @@ const PLANER: { nivå: Nivå; tittel: string; undertittel: string; ikon: string;
     tittel: 'Pro',
     undertittel: 'For deg som går renn og lange turer',
     ikon: '🏆',
-    fordeler: ['Alt i Premium', 'Egne ruter fra GPX med vær og terreng', 'Renn med løype', 'Smørelogg og oppfølging'],
+    fordeler: ['Alt i Premium', 'Egne ruter fra GPX med vær og terreng', 'Renn med løype'],
   },
 ];
 

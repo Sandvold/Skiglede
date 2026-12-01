@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Chip, Kort } from '@/components/ski/ui';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
-import { GLID_VALG, GREP_VALG, lagreLogg, type NyLogg } from '@/data/logg';
+import { GLID_VALG, GREP_VALG, hevAnonymeLogger, lagreLogg, type NyLogg } from '@/data/logg';
 import { usePremium } from '@/data/premium';
 import { useTheme } from '@/hooks/use-theme';
 
-/** Alle innloggede: noter hvordan smøringen gikk. Lagrer også det modellen mente, så vi kan sammenligne modell og utfall senere. */
+/** Alle (også uten innlogging): noter hvordan smøringen gikk. Lagrer også det modellen mente, så vi kan sammenligne modell og utfall senere. */
 export function Loggkort({ grunnlag }: { grunnlag: Omit<NyLogg, 'grep' | 'glid' | 'snotemp_malt' | 'lufttemp_malt' | 'kommentar'> }) {
   const theme = useTheme();
   const router = useRouter();
@@ -22,19 +22,12 @@ export function Loggkort({ grunnlag }: { grunnlag: Omit<NyLogg, 'grep' | 'glid' 
   const [kommentar, setKommentar] = useState('');
   const [status, setStatus] = useState<'' | 'lagrer' | 'lagret' | string>('');
 
-  if (!bruker) {
-    return (
-      <Kort>
-        <Text style={{ color: theme.text, fontWeight: '800', fontSize: 18 }}>Smøreloggen</Text>
-        <ThemedText themeColor="textSecondary">Logg inn for å notere hvordan smøringen gikk (bakglatt, god, klabete), med kommentar. Det hjelper oss å tilpasse rådene.</ThemedText>
-      </Kort>
-    );
-  }
+  useEffect(() => { if (bruker) void hevAnonymeLogger(); }, [bruker]);
   const tall = (t: string) => { const n = parseFloat(t.replace(',', '.')); return Number.isFinite(n) ? n : null; };
   const lagre = async () => {
     if ((skøyting ? false : grep === null) && glid === null && !kommentar.trim()) { setStatus('Velg en vurdering eller skriv en kommentar først.'); return; }
     setStatus('lagrer');
-    const feil = await lagreLogg({ ...grunnlag, grep: skøyting ? null : grep, glid, snotemp_malt: tall(snø), lufttemp_malt: tall(luft), kommentar: kommentar.trim() || null });
+    const feil = await lagreLogg({ ...grunnlag, grep: skøyting ? null : grep, glid, snotemp_malt: tall(snø), lufttemp_malt: tall(luft), kommentar: kommentar.trim() || null }, !!bruker);
     if (feil) { setStatus(feil); return; }
     setStatus('lagret');
     setGrep(null); setGlid(null); setSnø(''); setLuft(''); setKommentar('');
@@ -67,6 +60,7 @@ export function Loggkort({ grunnlag }: { grunnlag: Omit<NyLogg, 'grep' | 'glid' 
         <Chip aktiv onPress={lagre}>{status === 'lagrer' ? 'Lagrer …' : 'Lagre i loggen'}</Chip>
         <Chip aktiv={false} onPress={() => router.push("/logg")}>Se loggen</Chip>
       </View>
+      {!bruker ? <ThemedText type="small" themeColor="textSecondary">{`Du er ikke logget inn. Føringen sendes anonymt (uten navn, med en tilfeldig enhets-ID) og hjelper oss å tilpasse rådene.${Platform.OS === 'web' ? '' : ' Her i appen ligger loggen din bare til appen lukkes; logg inn for å beholde den.'}`}</ThemedText> : null}
       {status === 'lagret' ? <ThemedText type="small" style={{ color: theme.accent }}>✓ Lagret i loggen.</ThemedText> : status && status !== 'lagrer' ? <ThemedText type="small" style={{ color: theme.accent }}>{status}</ThemedText> : null}
     </Kort>
   );
