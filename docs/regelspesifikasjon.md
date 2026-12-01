@@ -229,3 +229,6 @@ Kilde: seNorge snømodell (NVE og Meteorologisk institutt), 1 km-rutenett, dagli
 
 ## Justerbare terskler uten nytt bygg (des 2026)
 Tersklene i `SNØ`, `SKIPARK`, `SONER`, `LAG`, `DEKKE`, `RUBB`, `SKOG_DEMP`, `UTSTRÅLING`, `SKARPHET` og `GRENSER` kan overstyres fra tabellen `regel` i Neon (én rad per gruppe, `verdier` = JSON med bare de tallene som skal endres). Appen (`src/data/regler.ts`), den daglige SEO-jobben og områdesidene leser tabellen ved oppstart og bruker innebygde verdier hvis den ikke svarer. Bare tall og tallpar som finnes fra før godtas; ukjente nøkler og feil typer ignoreres. Eksempel: `update public.regel set verdier = verdier || '{"isRegnMm": 8}', endret = now() where id = 'SNØ'`. Nye regler (logikk) krever ny kode: OTA eller bygg. `LAG.langTur` brukes også i `MAKS_LAG` som leses ved oppstart, så den bør ikke endres her.
+
+## Rode Top Line / T-Line (1. des 2026)
+Seks racing-hardvokser fra Rode er lagt til (skiwax.ca, ikke kontrollert mot etikett): VXPS −3…0, VPS −4…0, VO −5…0, BV15 −5…−1, B17 −12…−4 og B310 −15…−5 (snøtemperatur). De er med i smørelageret, i temperaturtabellen og i merkeoversikten (gruppen «Top Line / T-Line»), men ikke i standardforslaget (Rode P-serien). Fargene er omtrentlige. Fluorfrihet er bekreftet på produktsiden for VXPS og for B-voksene; VO og VPS er antatt fluorfrie (hele Top Line-serien selges fluorfri).

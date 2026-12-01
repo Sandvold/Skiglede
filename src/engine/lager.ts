@@ -1,4 +1,4 @@
-import { ALLE_PRODUKTER, KLISTER_ANDRE, MERKE_IDER, RODE_ANDRE, SWIX, V_LINJE, SYSTEMER, kategori, produkt, type MerkeId, type Produkt, type Smøresystem } from './tabeller';
+import { ALLE_PRODUKTER, KLISTER_ANDRE, MERKE_IDER, RODE_ANDRE, RODE_TOPLINE, SWIX, V_LINJE, SYSTEMER, kategori, produkt, type MerkeId, type Produkt, type Smøresystem } from './tabeller';
 import { byggSmøring } from './stabel';
 import type { Seksjon, SnøAnalyse, Stabel, Stil, Tur } from './typer';
 
@@ -17,7 +17,7 @@ export function systemFraLager(id: MerkeId, lager: string[]): Smøresystem | nul
   const senterOmr = (p: Produkt) => (p.omr[0] + p.omr[1]) / 2;
   // Rode: P32/P38/P46 og K46 ligger utenfor hovedlinja. Universalklistrene (alle merker) teller også som klister.
   const nye = (liste: Produkt[], fra: Produkt[]) => liste.filter((p, i) => !fra.some((x) => x.navn === p.navn) && liste.findIndex((q) => q.navn === p.navn) === i);
-  const ekstraH = id === 'swix' ? nye(V_LINJE, sys.hardvoks) : id === 'rode' ? nye(RODE_ANDRE.filter((p) => p.linje === 'V'), sys.hardvoks) : [];
+  const ekstraH = id === 'swix' ? nye(V_LINJE, sys.hardvoks) : id === 'rode' ? nye([...RODE_ANDRE.filter((p) => p.linje === 'V'), ...RODE_TOPLINE], sys.hardvoks) : [];
   const univ = [sys.universalVarm, sys.universalKald].filter((p): p is Produkt => !!p);
   const ekstraK = nye([...(id === 'swix' ? KLISTER_ANDRE : id === 'rode' ? RODE_ANDRE.filter((p) => p.linje === 'K') : []), ...univ], sys.klister);
   const hardvoks = filtrer([...sys.hardvoks, ...ekstraH]).sort((a, b) => senterOmr(a) - senterOmr(b));

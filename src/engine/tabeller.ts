@@ -131,6 +131,16 @@ export const RODE_ANDRE: Produkt[] = [
   R('Rode P52', 'Rot Extra (P52)', '#C8453A', [0, 2], 'V'),
   R('Rode P60', 'Gul (P60)', '#F2CF3A', [1, 4], 'V', 'Varmeste hardvoks fra Rode'),
 ];
+// Rode Top Line (T-Line, racing-serien; fluorfri). Lagt til 1. des 2026 fra skiwax.ca (oversikt og produktsider; VXPS er merket «100 % fluorfri», B-vokser også). Temperaturene er snøtemperatur etter butikkens/Rodes anbefaling, ikke kontrollert mot etikett.
+// Fargene er omtrentlige (Rode oppgir ikke fargenavn for VO/VPS/VXPS). Disse er raskere og noe mer glatte enn P-serien: de er med i lageret og oversikten, ikke i standardforslaget.
+export const RODE_TOPLINE: Produkt[] = [
+  R('Rode T-Line VXPS', 'Top Line (VXPS)', '#A56BD0', [-3, 0], 'V', 'Rode Top Line (racing): nysnø rett under null, mykest i serien'),
+  R('Rode T-Line VPS', 'Top Line (VPS)', '#8A4FC0', [-4, 0], 'V', 'Rode Top Line (racing): fersk og finkornet snø under null'),
+  R('Rode T-Line VO', 'Top Line (VO)', '#4A8FE0', [-5, 0], 'V', 'Rode Top Line (racing): varm blå, også kunstsnø ned til −6'),
+  R('Rode T-Line BV15', 'Top Line (BV15)', '#5A6FD0', [-5, -1], 'V', 'Rode Top Line (racing): gammel, løs eller kunstig snø'),
+  R('Rode T-Line B17', 'Top Line (B17)', '#2F6FD0', [-12, -4], 'V', 'Rode Top Line (racing): mild til middels kald, fersk og finkornet snø'),
+  R('Rode T-Line B310', 'Top Line (B310)', '#2FA5A5', [-15, -5], 'V', 'Rode Top Line (racing): kald, fersk og finkornet snø'),
+];
 export const RODE_BINDER = R('Rode P70', 'Svart base (P70)', '#2B2B2B', [0, 0], 'V', 'Grunnvoks/binder, alle temperaturer', 'binder');
 export const RODE_KLISTER: Produkt[] = [
   R('Rode K20', 'Blå klister (K20)', '#2F6FD0', [-7, -3], 'K'),
@@ -255,6 +265,7 @@ export const RODE: Smøresystem = {
   kilde: 'skiwax.ca (Rode-oversikt og produktsider), hentet 3. nov og kontrollert 15. nov 2026. Ikke kontrollert mot etikett.',
   oversikt: [
     { tittel: 'Hardvoks (P-serien)', liste: [...RODE_HARDVOKS, ...RODE_ANDRE.filter((p) => p.linje === 'V'), RODE_BINDER] },
+    { tittel: 'Hardvoks Top Line / T-Line (racing, fluorfri)', liste: RODE_TOPLINE },
     { tittel: 'Klister (K-serien)', liste: [...RODE_KLISTER, ...RODE_ANDRE.filter((p) => p.linje === 'K'), RODE_BASEKLISTER, RODE_UNIVERSAL] },
     { tittel: 'Glidevoks R-serien (fluorfri)', liste: RODE_GLIDER },
   ],
