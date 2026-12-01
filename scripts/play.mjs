@@ -3,6 +3,7 @@
 // Uten --skriv gjøres ingen endringer. Bygg lastes ikke opp her (det gjør EAS).
 //
 // Kommandoer:
+//   abonnement                           abonnement (Premium/Pro) som finnes i Play Console
 //   status                               spor (tracks) med versjonskoder og status
 //   hent                                 butikktekster per språk
 //   tekster <fil.json> [språk]           oppdater title, shortDescription, fullDescription (standard språk: no-NO)
@@ -52,6 +53,11 @@ const kommandoer = {
       const t = await api('GET', `edits/${id}/tracks`);
       for (const s of t.tracks ?? []) for (const r of s.releases ?? []) console.log(`spor ${s.track}: ${r.name ?? ''} versjonskoder [${(r.versionCodes ?? []).join(', ')}] status ${r.status}`);
     });
+  },
+  async abonnement() {
+    const r = await api('GET', 'subscriptions');
+    if (!r.subscriptions?.length) console.log('ingen abonnement er opprettet i Play Console');
+    for (const x of r.subscriptions ?? []) console.log(`abonnement ${x.productId}: ${(x.listings ?? []).map((l) => l.title).join(' / ')}; grunnplaner: ${(x.basePlans ?? []).map((b) => `${b.basePlanId} ${b.state} ${b.autoRenewingBasePlanType?.billingPeriodDuration ?? ''}`).join(', ')}`);
   },
   async hent(full) {
     await medEdit(async (id) => {
