@@ -98,7 +98,7 @@ export const TOKO_BINDER = T('Toko Base grønn', 'Nordic Base Wax grønn', '#3DA
 export const TOKO_KLISTER: Produkt[] = [
   T('Toko Klister blå', 'Klister blå', '#2F6FD0', [-30, -7], 'K', 'Isete snø i kulde'),
   T('Toko Klister rød', 'Klister rød', '#D6403A', [-8, -1], 'K', 'Universal for midt i temperaturområdet'),
-  T('Toko Klister gul', 'Klister gul', '#F2CF3A', [-2, 0], 'K', 'Våt snø nær 0 °C'),
+  T('Toko Klister gul', 'Klister gul', '#F2CF3A', [-2, 10], 'K', 'Våt snø og plussgrader (Toko oppgir +10 til −2 °C)'),
 ];
 export const TOKO_BASEKLISTER = T('Toko Base klister grønn', 'Base klister grønn', '#3DA35D', [0, 0], 'K', 'Baseklister (binder) under andre klistere, −30…0 °C');
 export const TOKO_UNIVERSAL = T('Toko Universal klisterspray', 'KlisterSpray Universal', '#C8CDD3', [-30, 0], 'K', 'Spray, enkel å bruke ved skiftende føre');
