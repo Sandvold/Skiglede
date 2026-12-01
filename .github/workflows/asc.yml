@@ -3,8 +3,15 @@ on:
   workflow_dispatch:
     inputs:
       kommando:
-        description: 'Kommando (status)'
+        description: 'status | hent | tekster | appinfo | skjermbilder | bygg | ny-versjon'
         default: status
+      argumenter:
+        description: 'Argumenter, f.eks. "1.0.1" eller "1.0.1 asc/tekster-1.0.1.json"'
+        default: ''
+      skriv:
+        description: 'Utfør endringen (ellers tørrkjøring)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -15,6 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/asc.mjs "${{ github.event.inputs.kommando }}"
+      - run: node scripts/asc.mjs "$KOMMANDO" $ARGUMENTER $SKRIV
         env:
+          KOMMANDO: ${{ github.event.inputs.kommando }}
+          ARGUMENTER: ${{ github.event.inputs.argumenter }}
+          SKRIV: ${{ github.event.inputs.skriv == 'true' && '--skriv' || '' }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
