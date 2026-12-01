@@ -1,6 +1,7 @@
 // Dynamisk «Smøring i dag» på områdesidene: henter vær, løype og prognose i nettleseren og bruker samme motor som appen.
 // Bygges til omrade-live.js (esbuild). Hvis noe feiler, blir det statiske daglige tipset stående.
 import { beregnTips, type Tips } from './tips';
+import { brukRegler } from '../src/engine';
 
 const BASE = 'https://ep-wandering-breeze-b90blxb5';
 const AUTH = `${BASE}.neonauth.c-7.eu-central-1.aws.neon.tech/neondb/auth/token/anonymous`;
@@ -34,6 +35,7 @@ async function kjør() {
   const tok = (await gj(AUTH)).token as string;
   const auth = { Authorization: `Bearer ${tok}` };
   const q = encodeURIComponent(id);
+  try { brukRegler(await gj(`${API}/regel?select=id,verdier`, auth)); } catch { /* innebygde terskler */ }
   const [v, l, m] = await Promise.all([
     gj(`${API}/vaer?select=referansehoyde_m,timer&omrade=eq.${q}`, auth),
     gj(`${API}/loype?select=navn,data&omrade=eq.${q}&variant_av=is.null&order=lengde_m.desc&limit=1`, auth),

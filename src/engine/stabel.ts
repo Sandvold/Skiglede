@@ -25,8 +25,9 @@ export const LANG_TUR_TIMER = 3;
 export const lagGrense = (varm: number, lengdeKm: number, timer = 0) => (varm >= LAG.rundt0Fra ? LAG.rundt0 : lengdeKm >= LAG.langTurKm || timer >= LANG_TUR_TIMER ? LAG.langTur : LAG.kald);
 /** Klister brukes bare når snøen er omdannet/skarp (snøtype styrer). Kaldere enn dette brukes hardvoks med binder [Bruker, Nystad: kaldføre er −8 °C og kaldere]. */
 /** Skarphet (0–100) som regnes som «veldig hard omdannet snø» der isklister (KX30) legges under dagens klister. */
-export const KLISTER_ISHARD = 90;
-export const KLISTER_KALDGRENSE = -8;
+export const GRENSER = { klisterIshard: 90, klisterKald: -8 }; // skarphet som gir isklister, og kuldegrense (°C) for klister
+export const KLISTER_ISHARD = 90; // beholdt for tester: bruk GRENSER.klisterIshard
+export const KLISTER_KALDGRENSE = -8; // beholdt for tester: bruk GRENSER.klisterKald
 /** Et produkt regnes som utenfor området når temperaturen er mer enn dette (°C) utenfor det oppgitte området. Kald side tåles mer (fluorfri voks går ofte kaldere enn etiketten), varm side gir ising/baller. */
 const TOLERANSE_VARM = 1;
 const TOLERANSE_KALD = 2.5;
@@ -99,9 +100,9 @@ export function byggStabel(tur: Tur, snø: SnøAnalyse, seksjoner: Seksjon[], le
 
   const skarpSnø = snø.type === 'omdannet' && (snø.skarphet >= 50 || tur.tMaks >= 0.5);
   // Klister brukes ikke i skikkelig kulde: skarp, iset bane ved −10 er hardvoks over binder (og evt. isklister bare på de verste partiene)
-  const klisterFøre = skarpSnø && tur.tMaks > KLISTER_KALDGRENSE;
+  const klisterFøre = skarpSnø && tur.tMaks > GRENSER.klisterKald;
   if (skarpSnø && !klisterFøre) {
-    begrunnelse.push(`Skarp/omdannet snø, men varmeste del er ${tur.tMaks.toFixed(1).replace('.', ',')} °C (under ${KLISTER_KALDGRENSE} °C): hardvoks over binder, ikke klister.`);
+    begrunnelse.push(`Skarp/omdannet snø, men varmeste del er ${tur.tMaks.toFixed(1).replace('.', ',')} °C (under ${GRENSER.klisterKald} °C): hardvoks over binder, ikke klister.`);
   }
   if (klisterFøre && sys.klister.length) return klisterStabel(tur, snø, { kald, midt, varm }, begrunnelse, advarsler, lett, sys);
   if (!HARDVOKS.length && sys.klister.length) {
@@ -224,7 +225,7 @@ function klisterStabel(tur: Tur, snø: SnøAnalyse, T: { kald: number; midt: num
   const kaldDekke = !!isK && !tur.sludd && !skiftende && tur.tMaks <= 0.5 && T.varm >= isK.omr[0] - 1 && T.varm <= isK.omr[1] + 1;
   const dag = dagP ?? (kaldDekke ? isK! : KLISTER[klisterFor(T.varm, sys)]);
   // KX30 (blå is) er sjelden [Bruker]: bare på veldig hard omdannet snø, som lag under dagens klister. Ellers er vanlig mellomlag (KX35N/KX45N) standard.
-  const hardBane = snø.skarphet >= KLISTER_ISHARD;
+  const hardBane = snø.skarphet >= GRENSER.klisterIshard;
   // Mellomlag bare med vanlig klister som ikke står i utenMellomlag; universal og sludd-klister brukes som ett tykt lag.
   const mellomNavn = sys.mellomKlister?.[T.varm < -3 ? 0 : 1];
   const mellom = dagP || kaldDekke || sys.utenMellomlag.includes(dag.navn) || !mellomNavn ? null : KLISTER.find((k) => k.navn === mellomNavn) ?? null;
@@ -261,7 +262,7 @@ function klisterStabel(tur: Tur, snø: SnøAnalyse, T: { kald: number; midt: num
   );
   const ute = utenfor(dag, T.varm, 'varm del av løypa');
   if (ute) advarsler.push(ute);
-  if (medIs) begrunnelse.push(`Isklister: skarphet ${Math.round(snø.skarphet)} ≥ ${KLISTER_ISHARD} gir veldig hard omdannet snø.`);
+  if (medIs) begrunnelse.push(`Isklister: skarphet ${Math.round(snø.skarphet)} ≥ ${GRENSER.klisterIshard} gir veldig hard omdannet snø.`);
   if (lett) begrunnelse.push('Trening: uten mellomlag.');
   if (tur.sludd && (tur.fryserPå || tur.tMin < -1)) {
     advarsler.push('Sludd og klister: det blir kaldere i høyden eller fryser på under turen, og da isner klisteret. Vurder hardvoks med binder eller felleski.');

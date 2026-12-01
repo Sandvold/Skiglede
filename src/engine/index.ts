@@ -9,3 +9,4 @@ export * from './lager';
 export * from './skipark';
 export * from './pro';
 export * from './underlag';
+export * from './regler';

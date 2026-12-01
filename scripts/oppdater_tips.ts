@@ -2,6 +2,7 @@
 // Bruk: npx tsx scripts/oppdater_tips.ts <ut.json>
 import { writeFileSync } from 'node:fs';
 import { beregnTips, type Tips } from '../web/tips';
+import { brukRegler } from '../src/engine';
 
 const BASE = 'https://ep-wandering-breeze-b90blxb5';
 const AUTH = `${BASE}.neonauth.c-7.eu-central-1.aws.neon.tech/neondb/auth/token/anonymous`;
@@ -24,6 +25,7 @@ async function main() {
   const ut = process.argv[2] ?? 'tips.json';
   const tok = (await json(AUTH)).token as string;
   const auth = { Authorization: `Bearer ${tok}` };
+  try { brukRegler(await json(`${API}/regel?select=id,verdier`, auth)); } catch { /* innebygde terskler */ }
   const omr = (await json(`${API}/omrade?select=id,navn,lat,lon,ref_hoyde_m,vaer&vaer=is.true&limit=2000`, auth)) as { id: string; navn: string; lat: number; lon: number; ref_hoyde_m: number }[];
   const tips: Record<string, Tips> = {};
   let hoppet = 0;
