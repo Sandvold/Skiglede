@@ -78,15 +78,15 @@ def main(ut):
         u = f'{SITE}/omrade/{s}/'
         urls.append(u); liste.append((o['navn'], s, len(ls)))
         km = sum(l['lengde_m'] or 0 for l in ls) / 1000
-        t = f'Skismøring i {o["navn"]} – smøretips for langrenn | Skiglede'
+        t = f'Skismøring i {o["navn"]} – smøretips for langrenn (Swix) | Skiglede'
         th, tkort = tips_html(tipsmap.get(o['id']), None)
-        d = (tkort + '. ' if tkort else '') + f'Hva skal du smøre skiene med i {o["navn"]}? {len(ls)} skiløyper med smøretips ut fra vær og snø. Se dagens smøring i Skiglede.'
+        d = (tkort + '. ' if tkort else '') + f'Skismøring i {o["navn"]}: hva skal du smøre skiene med? Smøretips med Swix hardvoks, klister og glider for {len(ls)} langrennsløyper, ut fra vær og snø.'
         li = ''.join(f'<li>{html.escape(l["navn"])} ({(l["lengde_m"] or 0)/1000:.1f} km)</li>' for l in sorted(ls, key=lambda x: -(x['lengde_m'] or 0))[:40])
         ld = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': t, 'url': u, 'inLanguage': 'nb-NO',
              'about': {'@type': 'Place', 'name': o['navn'], 'geo': {'@type': 'GeoCoordinates', 'latitude': o['lat'], 'longitude': o['lon']}}}, ensure_ascii=False) + '</script>'
         body = (f'<nav><a href="/">Skiglede</a> › <a href="/omrade/">Områder</a> › {html.escape(o["navn"])}</nav><h1>Skismøring i {html.escape(o["navn"])}</h1>'
-                f'<p>Skiglede gir smøretips for {len(ls)} skiløyper i {html.escape(o["navn"])}. Tipset regnes ut fra været og snøen på turen din, med data fra Meteorologisk institutt og NVE.</p>'
-                f'<section id="idag" data-id="{html.escape(o["id"], quote=True)}" data-lat="{o["lat"]}" data-lon="{o["lon"]}" data-h="{o["ref_hoyde_m"] or 0}">{th}</section><h2>Hva skal jeg smøre med?</h2><p>{html.escape(tips(o["vinter_min"], o["vinter_max"]))}</p>{CTA}<h2>Løyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>{CTA}<script defer src="/omrade-live.js"></script>')
+                f'<p>Skiglede gir skismøring og smøretips for {len(ls)} langrennsløyper i {html.escape(o["navn"])}. Tipset regnes ut fra været og snøen på turen din, med data fra Meteorologisk institutt og NVE, og bygger på Swix-produkter: hardvoks, klister og glider. Skiglede er uavhengig og ikke tilknyttet Swix.</p>'
+                f'<section id="idag" data-id="{html.escape(o["id"], quote=True)}" data-lat="{o["lat"]}" data-lon="{o["lon"]}" data-h="{o["ref_hoyde_m"] or 0}">{th}</section><h2>Hva skal jeg smøre med?</h2><p>{html.escape(tips(o["vinter_min"], o["vinter_max"]))}</p>{CTA}<h2>Langrennsløyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>{CTA}<script defer src="/omrade-live.js"></script>')
         d_ = os.path.join(ut, 'omrade', s); os.makedirs(d_, exist_ok=True)
         open(os.path.join(d_, 'index.html'), 'w', encoding='utf-8').write(side(t, d, u, body, ld))
     liste.sort()
@@ -96,8 +96,8 @@ def main(ut):
         subprocess.run(['npx', '--yes', 'esbuild', 'web/omrade-live.ts', '--bundle', '--minify', '--format=iife', '--target=es2019', '--outfile=' + os.path.join(ut, 'omrade-live.js')], cwd=rot, check=True)
     except Exception as e:
         print('ADVARSEL: omrade-live.js ble ikke bygget:', e)
-    t = 'Skismøring per område – smøretips for langrenn | Skiglede'
-    body = '<nav><a href="/">Skiglede</a> › Områder</nav><h1>Skiløyper og smøretips per område</h1><p>Velg område for smøretips ut fra vær og snø.</p>' + CTA + '<ul>' + ''.join(f'<li><a href="/omrade/{s}/">{html.escape(n)}</a> ({k} løyper)</li>' for n, s, k in liste) + '</ul>'
+    t = 'Skismøring per område – smøretips og langrennsløyper | Skiglede'
+    body = '<nav><a href="/">Skiglede</a> › Områder</nav><h1>Langrennsløyper og skismøring per område</h1><p>Velg område for smøretips med Swix-produkter, ut fra vær og snø.</p>' + CTA + '<ul>' + ''.join(f'<li><a href="/omrade/{s}/">{html.escape(n)}</a> ({k} løyper)</li>' for n, s, k in liste) + '</ul>'
     os.makedirs(os.path.join(ut, 'omrade'), exist_ok=True)
     open(os.path.join(ut, 'omrade', 'index.html'), 'w', encoding='utf-8').write(side(t, 'Oversikt over skiområder og skiløyper med smøretips fra Skiglede.', SITE + '/omrade/', body))
     urls += [SITE + '/omrade/', SITE + '/app/']
