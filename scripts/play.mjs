@@ -53,11 +53,11 @@ const kommandoer = {
       for (const s of t.tracks ?? []) for (const r of s.releases ?? []) console.log(`spor ${s.track}: ${r.name ?? ''} versjonskoder [${(r.versionCodes ?? []).join(', ')}] status ${r.status}`);
     });
   },
-  async hent() {
+  async hent(full) {
     await medEdit(async (id) => {
       const l = await api('GET', `edits/${id}/listings`);
       for (const x of l.listings ?? []) {
-        console.log(`${x.language}: tittel "${x.title}" (${(x.title ?? '').length}), kort (${(x.shortDescription ?? '').length}): ${x.shortDescription}, full (${(x.fullDescription ?? '').length}): ${(x.fullDescription ?? '').replace(/\s+/g, ' ').slice(0, 100)} ...`);
+        console.log(`${x.language}: tittel "${x.title}" (${(x.title ?? '').length}), kort (${(x.shortDescription ?? '').length}): ${x.shortDescription}, full (${(x.fullDescription ?? '').length}): ${full ? '\n' + x.fullDescription : (x.fullDescription ?? '').replace(/\s+/g, ' ').slice(0, 100) + ' ...'}`);
         for (const tp of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic', 'icon']) {
           const im = await api('GET', `edits/${id}/listings/${x.language}/${tp}`).catch(() => ({}));
           if (im.images?.length) console.log(`  ${tp}: ${im.images.length} bilder`);
