@@ -98,7 +98,7 @@ export const TOKO_BINDER = T('Toko Base grønn', 'Nordic Base Wax grønn', '#3DA
 export const TOKO_KLISTER: Produkt[] = [
   T('Toko Klister blå', 'Klister blå', '#2F6FD0', [-30, -7], 'K', 'Isete snø i kulde'),
   T('Toko Klister rød', 'Klister rød', '#D6403A', [-8, -1], 'K', 'Universal for midt i temperaturområdet'),
-  T('Toko Klister gul', 'Klister gul', '#F2CF3A', [-2, 10], 'K', 'Våt snø og plussgrader (Toko oppgir +10 til −2 °C)'),
+  T('Toko Klister gul', 'Klister gul', '#F2CF3A', [-2, 0], 'K', 'Våt til fuktig snø. Toko oppgir snø 0…−2 °C og luft +10…−2 °C'),
 ];
 export const TOKO_BASEKLISTER = T('Toko Base klister grønn', 'Base klister grønn', '#3DA35D', [0, 0], 'K', 'Baseklister (binder) under andre klistere, −30…0 °C');
 export const TOKO_UNIVERSAL = T('Toko Universal klisterspray', 'KlisterSpray Universal', '#C8CDD3', [-30, 0], 'K', 'Spray, enkel å bruke ved skiftende føre');
@@ -121,6 +121,7 @@ export const RODE_ANDRE: Produkt[] = [
   R('Rode P32', 'Blå Super (P32)', '#3A7FDB', [-10, -1], 'V', 'Rode oppgir −10…−3 for Nord-Europa og −3…−1 for Mellom-Europa; forhandlere (skiwax.ca) −10…−1. Dekker også −1…−3'),
   R('Rode P38', 'Blå Super Extra (P38)', '#1F4FB5', [-10, -1], 'V', 'Rode oppgir −10…−3 for Nord-Europa og −5…−1 for Mellom-Europa; forhandlere (skiwax.ca) −10…−1. Dekker også −1…−3'),
   R('Rode P46', 'Viola Special Multigrade (P46)', '#9B63CF', [-5, -3], 'V', 'Nord-Europa-område (Rode). Mellom-Europa −2…0'),
+  R('Rode Klister Gialla', 'Gialla klister', '#E0B42A', [0, 2], 'K', 'Etikett: 0…+2 °C (snøtemperatur). Gul klister for våt snø rundt og like over 0 °C'),
   R('Rode K46', 'Rossa Special klister (K46)', '#A81C1C', [0, 3], 'K'),
   // Lagt til 15. nov 2026 fra skiwax.ca produktsider (temperaturområdene er butikkens og Rodes anbefaling, ikke kontrollert mot etikett)
   R('Rode P15', 'Grønn Special (P15)', '#2E8B57', [-30, -10], 'V'),
