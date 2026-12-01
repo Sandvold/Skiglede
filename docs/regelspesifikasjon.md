@@ -233,3 +233,4 @@ Tersklene i `SNØ`, `SKIPARK`, `SONER`, `LAG`, `DEKKE`, `RUBB`, `SKOG_DEMP`, `UT
 ## Rode Top Line / T-Line (1. des 2026)
 Seks racing-hardvokser fra Rode er lagt til (skiwax.ca, ikke kontrollert mot etikett): VXPS −3…0, VPS −4…0, VO −5…0, BV15 −5…−1, B17 −12…−4 og B310 −15…−5 (snøtemperatur). De er med i smørelageret, i temperaturtabellen og i merkeoversikten (gruppen «Top Line / T-Line»), men ikke i standardforslaget (Rode P-serien). Fargene er omtrentlige. Fluorfrihet er bekreftet på produktsiden for VXPS og for B-voksene; VO og VPS er antatt fluorfrie (hele Top Line-serien selges fluorfri).
 Top Line klister (60 g, fluorfrie) er også med: K3 0…+3, KR3 −2…+4, KRS3 −2…+5 og KM3 −6…+6 (multigrade). De er med i lager og oversikt, ikke i standardforslaget.
+Rode Blå Super (P32) og Blå Super Extra (P38) er utvidet til −10…−1 (var −10…−3) etter Kristoffers merknad 1. des 2026, slik at de dekker −1…−3. Kilde: skiwax.ca oppgir −1…−10 for begge.

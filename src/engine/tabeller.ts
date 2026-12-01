@@ -118,8 +118,8 @@ export const RODE_HARDVOKS: Produkt[] = [
   R('Rode P50', 'Rossa (P50)', '#D6403A', [0, 3], 'V'),
 ];
 export const RODE_ANDRE: Produkt[] = [
-  R('Rode P32', 'Blå Super (P32)', '#3A7FDB', [-10, -3], 'V', 'Nord-Europa-område (Rode). Mellom-Europa −3…−1'),
-  R('Rode P38', 'Blå Super Extra (P38)', '#1F4FB5', [-10, -3], 'V', 'Nord-Europa-område (Rode). Mellom-Europa −5…−1'),
+  R('Rode P32', 'Blå Super (P32)', '#3A7FDB', [-10, -1], 'V', 'Rode oppgir −10…−3 for Nord-Europa og −3…−1 for Mellom-Europa; forhandlere (skiwax.ca) −10…−1. Dekker også −1…−3'),
+  R('Rode P38', 'Blå Super Extra (P38)', '#1F4FB5', [-10, -1], 'V', 'Rode oppgir −10…−3 for Nord-Europa og −5…−1 for Mellom-Europa; forhandlere (skiwax.ca) −10…−1. Dekker også −1…−3'),
   R('Rode P46', 'Viola Special Multigrade (P46)', '#9B63CF', [-5, -3], 'V', 'Nord-Europa-område (Rode). Mellom-Europa −2…0'),
   R('Rode K46', 'Rossa Special klister (K46)', '#A81C1C', [0, 3], 'K'),
   // Lagt til 15. nov 2026 fra skiwax.ca produktsider (temperaturområdene er butikkens og Rodes anbefaling, ikke kontrollert mot etikett)
