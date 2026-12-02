@@ -36,3 +36,14 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: python3 -I scripts/oppdater_snoe.py
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: '22'
+      - name: Oppdater snøstatus (skarphet og omdannet/ny, per område)
+        if: always()
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          npm install --no-save --no-package-lock pg tsx
+          npx tsx scripts/oppdater_snostatus.ts
