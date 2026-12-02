@@ -36,7 +36,7 @@ def main():
             print(f"{t['navn']}: målet ligger {m(p[i], mål):.0f} m fra løypa, hopper over")
             continue
         L = p[i][3]
-        pun = [list(q) for q in p[: i + 1]] + [[q[0], q[1], q[2], round(2 * L - q[3]), q[4]] for q in reversed(p[:i])]
+        pun = [list(q) for q in p[: i + 1]] + [[q[0], q[1], q[2], round(2 * L - q[3]), *q[4:]] for q in reversed(p[:i])]
         terr = t.get("terreng") or []
         ter2 = [list(e) for e in terr if e[0] <= L] + [[round(2 * L - e[0]), *e[1:]] for e in reversed([e for e in terr if e[0] < L])]
         r = {k: v for k, v in t.items() if k not in ("punkter", "terreng", "overlapp_pct")}
