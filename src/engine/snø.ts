@@ -1,6 +1,11 @@
 import type { DagsRad, SnøAnalyse, SnøStatus, Vær } from './typer';
 
 const DAG = 86_400_000;
+/** Våtkuletemperatur (°C), Stull (2011), fra temperatur (°C) og relativ fuktighet (0–1). Gyldig for RH ca. 5–99 % og T −20…50. */
+export function våtkule(temp: number, rh: number): number {
+  const R = Math.min(99, Math.max(5, rh * 100));
+  return temp * Math.atan(0.151977 * Math.sqrt(R + 8.313659)) + Math.atan(temp + R) - Math.atan(R - 1.676331) + 0.00391838 * Math.pow(R, 1.5) * Math.atan(0.023101 * R) - 4.686035;
+}
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 
 // Alle terskler her er [Forslag] og skal justeres mot Kristoffers erfaring (åpent punkt 1).
@@ -26,9 +31,8 @@ export const SNØ = {
   isFrostTemp: -0.5, // [Forslag] °C: frost etter regnet (minst isFrostTimer timer under denne) fryser den våte snøen
   isFrostTimer: 3,
   minSum: 0.8, // uvektet tine/frys-sum under dette er ikke nok til å kalle snøen omdannet: én svak mild dag er ikke omdanning, men to moderate eller én sterk er det [Forslag]
-  tørrRh: 0.75, // [Bruker] vindkjøling (fordampning) gjelder bare i tørr luft: full ved relativ fuktighet ≤ 0,75 [Forslag]
-  fuktigRh: 0.9, // ved ≥ 0,9 gir vinden ingen kjøling (kilder: vind øker smeltingen i fuktig luft over 0 °C)
-  vindMåneder: [11, 12, 1, 2, 3], // [Bruker] «inntil mars»: tørr vind ved 1–2 °C gir lite smelting til og med mars; i april tar sola over (soleddet overstyrer uansett på solrike dager)
+  vbFull: -0.5, // [Bruker, erfaring; Forslag tall] våtkuletemperatur (°C) ved dagens varmeste time: ved ≤ dette er luften så tørr at vind kjøler snøen i stedet for å tine den
+  vbIngen: 0.3, // ved ≥ dette (våtkule) gir vinden ingen kjøling; da øker den smeltingen. Erstatter de gamle grensene for fuktighet og måned (nov–mars)
   vindStille: 3, // under dette (m/s, snitt kl. 08-16 UTC) har vinden ingen effekt på smelting
   vindIngenSmelting: 5, // ved dette og over er det nesten ingen smelting når det bare er svakt over null
   vindMaksT: 4, // over denne maks-temperaturen (°C) tiner det uansett, så vinden dempes ikke
@@ -69,10 +73,11 @@ function analyserSnøMed(timer: Vær[], nå: number, forrige: SnøStatus | null 
     if (nattMin !== null) {
       const vind = dagTimer.reduce((a, x) => a + x.vind, 0) / dagTimer.length;
       // 1) Lufttemperatur: tining vokser gradvis fra 0 °C (full ved +3). Vind ved 1–2 °C gir fordampning og kjøling i stedet for smelting [Bruker]; forsvinner ved høyere temperatur.
-      const rh = dagTimer.reduce((a, x) => a + x.rh, 0) / dagTimer.length;
-      const måned = new Date(d * DAG).getUTCMonth() + 1;
-      const tørr = SNØ.vindMåneder.includes(måned) ? clamp((SNØ.fuktigRh - rh) / (SNØ.fuktigRh - SNØ.tørrRh), 0, 1) : 0;
-      // «vindDemp» er egentlig stille-faktoren (1 = ingen vindkjøling). Vindkjølingen (1 − stille) gjelder bare i tørr luft tidlig i sesongen.
+      // Vindkjøling (fordampning) avgjøres av våtkuletemperaturen ved dagens varmeste time: under ca. −0,5 °C er luften så tørr at vind kjøler snøen i stedet for å tine den, uansett måned [Bruker, erfaring].
+      const varmeste = dagTimer.reduce((a, x) => (x.temp > a.temp ? x : a), dagTimer[0]);
+      const vb = våtkule(varmeste.temp, varmeste.rh);
+      const tørr = clamp((SNØ.vbIngen - vb) / (SNØ.vbIngen - SNØ.vbFull), 0, 1);
+      // «vindDemp» er egentlig stille-faktoren (1 = ingen vindkjøling). Vindkjølingen (1 − stille) gjelder bare når våtkulen er under 0 °C (tørr luft).
       const stille = clamp((SNØ.vindIngenSmelting - vind) / (SNØ.vindIngenSmelting - SNØ.vindStille), 0, 1);
       const vindDemp = 1 - (1 - stille) * tørr;
       const tempFri = clamp((maks - (SNØ.vindMaksT - 2)) / 2, 0, 1); // 0 ved ≤2 °C, 1 ved ≥4 °C

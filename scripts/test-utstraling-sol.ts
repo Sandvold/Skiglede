@@ -2,7 +2,7 @@
 // vindkjøling til og med mars, salt-advarsel og merketabeller (Rode-tillegg, Toko mellomlag).
 import trails from '../src/data/trails.json';
 import vaer from '../src/data/vaer-hovden.json';
-import { analyserSnø, byggMedLager, byggSmøring, lagSeksjoner, planTur, medUnderlag, INGEN_UNDERLAG, type Punkt, type Vær, type Underlag } from '../src/engine';
+import { våtkule, analyserSnø, byggMedLager, byggSmøring, lagSeksjoner, planTur, medUnderlag, INGEN_UNDERLAG, type Punkt, type Vær, type Underlag } from '../src/engine';
 import { utstråling, solGrad, SOL_GRAD_PER_500W, SOL_GRAD_OMDANNET_PER_500W } from '../src/engine/tur';
 import { SNØ } from '../src/engine/snø';
 import { SYSTEMER, produkt, RODE } from '../src/engine/tabeller';
@@ -69,7 +69,7 @@ SNØ.solMinTempOmdannet = tidligere;
 ok(medForrige.sykluser > utenUtvidelse.sykluser, `omdannet snø: solskorpe ved maks −4 °C gir flere sykluser (${medForrige.sykluser.toFixed(2)} mot ${utenUtvidelse.sykluser.toFixed(2)} uten utvidelse)`);
 const kaldere = analyserSnø(lagUke(-6, 650, 1, 0.7), nå, omd);
 ok(kaldere.sykluser <= medForrige.sykluser && nær(kaldere.sykluser, utenUtvidelse.sykluser, 1e-9) , 'maks −6 °C gir fortsatt ingen solskorpe (under −5 °C)');
-ok(SNØ.vindMåneder.includes(3) && !SNØ.vindMåneder.includes(4), 'vindkjøling gjelder til og med mars');
+ok(våtkule(2, 0.6) < SNØ.vbFull && våtkule(1, 0.95) > SNØ.vbIngen, 'våtkule: tørr luft ved +2 kjøler, fuktig luft ved +1 gjør ikke');
 
 // --- salt-advarsel
 const dag = timer.filter((x) => x.ts >= Date.parse('2026-11-02T09:00:00Z') - 3 * 3600_000 && x.ts <= Date.parse('2026-11-02T09:00:00Z') + 12 * 3600_000);
