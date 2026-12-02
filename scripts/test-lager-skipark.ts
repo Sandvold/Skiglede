@@ -284,9 +284,16 @@ sjekk('−6 °C med sol gir ingen solskorpe', analyserSnø(dagMed(-6, 1, 2_160_0
 const stKX = byggMedLager('klassisk', tur5(kald), analyserSnø(kald, start), sek, false, ['KB20C', 'KX35N']);
 sjekk('KX35N i stedet for KX30: brukes uten advarsel', stKX.lag.some((l) => l.produkt === 'KX35N') && !stKX.advarsler.some((a) => a.includes('KX30')), true);
 // Isskorpe: regn på snø, så frost [Forslag]
-const regnFrost = (mm: number, frost: number) => serie((ts, d, h) => (d > 1.5 ? { temp: -3 } : d > 0.5 ? { temp: 4.5, nedbor: mm / 24 } : { temp: frost }));
+const regnFrost = (mm: number, frost: number) => serie((ts, d, h) => (d > 1.5 ? { temp: -3 } : d > 0.5 ? { temp: 2, nedbor: mm / 24 } : { temp: frost }));
 sjekk('isskorpe: 9 mm regn + −1,5 °C frost gir skarphet ≥ 70', analyserSnø(regnFrost(9, -1.5), start).skarphet >= 70, true);
 sjekk('isskorpe: 20 mm regn + frost gir full skarphet (isklister)', Math.round(analyserSnø(regnFrost(20, -2), start).skarphet), 100);
 sjekk('isskorpe: regn uten frost etterpå gir ikke gulv', analyserSnø(regnFrost(9, 3), start).skarphet < 70, true);
 sjekk('isskorpe: 3 mm regn er for lite', analyserSnø(regnFrost(3, -2), start).skarphet < 70, true);
+// Smelteskorpe: mange varme timer uten regn, så frost [Forslag]
+const smeltFrost = (varmT: number, frost: number) => serie((ts, d, h) => (d > 1.5 ? { temp: -3 } : d > 0.5 ? { temp: h >= 8 && h < 16 ? varmT : frost } : { temp: frost }));
+sjekk('smelteskorpe: 8 timer +4 °C uten regn, så −2 °C frost, gir skarphet ≥ 60', analyserSnø(smeltFrost(4, -2), start).skarphet >= 60, true);
+sjekk('smelteskorpe: bare +1,5 °C gir ikke gulv', analyserSnø(smeltFrost(1.5, -2), start).skarphet < 60, true);
+sjekk('smelteskorpe: smelting uten frost etterpå utløser ikke regelen', analyserSnø(smeltFrost(4, 2), start).forklaring.some((t) => t.includes('Smelteskorpe')), false);
+sjekk('smelteskorpe: med frost etterpå utløser regelen', analyserSnø(smeltFrost(4, -2), start).forklaring.some((t) => t.includes('Smelteskorpe')), true);
+sjekk('smelteskorpe: gir ikke isklister (under 90) alene', analyserSnø(smeltFrost(6, -3), start).skarphet < 90, true);
 console.log('Kontrollfunn-tester ferdig');

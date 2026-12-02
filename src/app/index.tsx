@@ -14,6 +14,7 @@ import { EgneRuter } from '@/components/ski/egne-ruter';
 import { useEgneRuterIOmråde } from '@/data/egneruter';
 import { Loypevelger } from '@/components/ski/loypevelger';
 import { tellSide } from '@/data/telling';
+import { lesAnonymt } from '@/data/neon';
 import { useSnø, type Snø, type SnøData } from '@/data/snoe';
 import { Oversiktskart } from '@/components/ski/oversiktskart';
 import { MaxContentWidth, Spacing, tempFarge } from '@/constants/theme';
@@ -238,6 +239,21 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
 
   // Sist kjente snøstatus (omdannet/ny) lagres per område, så skorpa huskes selv om beviset er eldre enn værvinduet [Bruker].
   const [snøStatus, setSnøStatus] = useLagret<SnøStatus | null>(`skiglede.snostatus.${område.id}`, null);
+  // Ny enhet, eller en status eldre enn værvinduet: bruk serverens status (regnet ut av værjobben per område), så skorpa og skarpheten er den samme for alle fra første sekund.
+  useEffect(() => {
+    if (snøStatus && Date.now() - snøStatus.ts < 14 * 86400_000) return;
+    let avbrutt = false;
+    lesAnonymt<{ type: 'ny' | 'omdannet'; skarphet: number; ts: string }>(`snostatus?select=type,skarphet,ts&omrade=eq.${encodeURIComponent(område.id)}`)
+      .then((rader) => {
+        const r = rader[0];
+        if (avbrutt || !r) return;
+        const ts = Date.parse(r.ts);
+        if (Number.isFinite(ts)) setSnøStatus({ type: r.type, skarphet: r.skarphet, ts });
+      })
+      .catch(() => undefined); // uten serverstatus brukes bare været i vinduet, som før
+    return () => { avbrutt = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [område.id]);
   useEffect(() => {
     const nåTs = Date.now();
     const sisteH = TIMER[TIMER.length - 1].ts;
@@ -626,6 +642,16 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
           produkter: vis.lag.map((l) => ({ rolle: l.rolle, produkt: l.produkt })),
           modell: {
             tSnitt: r.tur.seksjoner.reduce((a, x) => a + x.tEff, 0) / r.tur.seksjoner.length,
+            // Leddene bak snøtemperaturen, så tersklene kan kalibreres mot opplevd feste: lufttemperatur, soltillegg og utstråling (snitt langs turen), og det som styrer skarpheten
+            tLuft: r.tur.seksjoner.reduce((a, x) => a + x.tLuft, 0) / r.tur.seksjoner.length,
+            tSol: r.tur.seksjoner.reduce((a, x) => a + (x.tSol ?? 0), 0) / r.tur.seksjoner.length,
+            tUtstr: r.tur.seksjoner.reduce((a, x) => a + (x.tUtstr ?? 0), 0) / r.tur.seksjoner.length,
+            swMaks: Math.max(...r.tur.seksjoner.map((x) => x.sw)),
+            regn7: r.snø.regn7,
+            sykluser: r.snø.sykluser,
+            nysnoOppa: r.snø.nysnøOppå,
+            snofall48: r.snø.snøfall48,
+            motorV: 2,
             tMin: r.tur.tMin,
             tMaks: r.tur.tMaks,
             skarphet: r.snø.skarphet,

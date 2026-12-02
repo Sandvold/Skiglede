@@ -9,6 +9,28 @@ export function skogDemping(solH: number): number {
   const f = Math.min(1, Math.max(0, (solH - SKOG_DEMP.hLav) / (SKOG_DEMP.hHøy - SKOG_DEMP.hLav)));
   return SKOG_DEMP.lav + f * (SKOG_DEMP.høy - SKOG_DEMP.lav);
 }
+/**
+ * Demping per skogtype når typen er kjent (AR5 treslag) [Forslag, Gemini-gjennomgang 2. des 2026; kalibreres mot loggen]. Tett barskog (gran) slipper lite sol gjennom også når sola står høyt,
+ * løvskog uten blader (fjellbjørk om vinteren) slipper mye gjennom, blandingsskog ligger imellom. Ukjent type bruker SKOG_DEMP som før.
+ */
+export const SKOG_TYPE = { bar: { lav: 0.9, høy: 0.8 }, lauv: { lav: 0.5, høy: 0.3 }, bland: { lav: 0.82, høy: 0.62 } };
+function skogDempType(solH: number, t: { lav: number; høy: number }): number {
+  const f = Math.min(1, Math.max(0, (solH - SKOG_DEMP.hLav) / (SKOG_DEMP.hHøy - SKOG_DEMP.hLav)));
+  return t.lav + f * (t.høy - t.lav);
+}
+/** Samlet demping for en seksjon: skogandelen, fordelt på skogtypene der de er kjent (resten bruker standardverdien). Gir presis samme tall som før uten typedata. */
+export function skogDempSeksjon(solH: number, s: { skog: number; skogBar?: number; skogLauv?: number; skogBland?: number }): number {
+  const bar = s.skogBar ?? 0, lauv = s.skogLauv ?? 0, bland = s.skogBland ?? 0;
+  const ukjent = Math.max(0, s.skog - bar - lauv - bland);
+  return ukjent * skogDemping(solH) + bar * skogDempType(solH, SKOG_TYPE.bar) + lauv * skogDempType(solH, SKOG_TYPE.lauv) + bland * skogDempType(solH, SKOG_TYPE.bland);
+}
+/** Andeler av skogtyper (bare for punkter med skog og kjent type); undefined hvis ingen har kjent type. */
+function skogTyper(pts: Punkt[]): { skogBar?: number; skogLauv?: number; skogBland?: number } {
+  const n = pts.length || 1;
+  const tell = (k: number) => pts.filter((q) => q[4] > 0 && (q as number[])[5] === k).length / n;
+  const bar = tell(1), lauv = tell(2), bland = tell(3);
+  return bar || lauv || bland ? { skogBar: bar, skogLauv: lauv, skogBland: bland } : {};
+}
 /** Skygge må dekke minst så stor andel av løypa for å telle i temperaturene [Bruker]. */
 export const SKYGGE_MIN_ANDEL = 0.1;
 /**
@@ -37,6 +59,12 @@ export function utstråling(v: { temp: number; rh: number; vind: number; sky?: n
  */
 export const SOL_GRAD_PER_500W = 2.0; // nysnø og finkornet
 export const SOL_GRAD_OMDANNET_PER_500W = 3.5;
+/**
+ * Soltillegget fases ut når lufta er veldig kald: den lille varmen sola gir overflaten tapes straks til kald luft og kald snømasse under [Forslag, Gemini-gjennomgang 2. des 2026; kalibreres mot loggen].
+ * Full effekt ved ≥ `fra` °C, ingen ved ≤ `til` °C, lineært imellom.
+ */
+export const SOL_KALD = { fra: -6, til: -12 };
+export const solKald = (tLuft: number) => Math.min(1, Math.max(0, (tLuft - SOL_KALD.til) / (SOL_KALD.fra - SOL_KALD.til)));
 export const solGrad = (snøType?: 'ny' | 'omdannet') => (snøType === 'omdannet' ? SOL_GRAD_OMDANNET_PER_500W : SOL_GRAD_PER_500W);
 
 /** Lengdevektet persentil (p 0–1): lange strekk teller mer enn korte. */
@@ -65,6 +93,7 @@ export function lagSeksjoner(p: Punkt[], lengde = 250): Seksjon[] {
       s.h1 = p[j][2];
       s.hMid = (s.h0 + s.h1) / 2;
       s.skog = pts.reduce((a, q) => a + q[4], 0) / pts.length;
+      Object.assign(s, skogTyper(pts));
     } else {
       const pts = p.slice(i, j + 1);
       ut.push({
@@ -75,6 +104,7 @@ export function lagSeksjoner(p: Punkt[], lengde = 250): Seksjon[] {
         h1: p[j][2],
         hMid: pts.reduce((a, q) => a + q[2], 0) / pts.length,
         skog: pts.reduce((a, q) => a + q[4], 0) / pts.length,
+        ...skogTyper(pts),
         stigning: (Math.atan2(p[j][2] - p[i][2], L) * 180) / Math.PI,
       });
     }
@@ -119,8 +149,10 @@ export function planTur(args: {
       const sw = Math.max(0, v.sw) / 3600; // J/m² per time -> W/m²
       // Skog demper sola. Terrenget gir skygge (horisonten) og retning (sør-vendt får mer, nord-vendt mindre).
       const tf = terrengFaktor(terrengVed(terreng, (s.startM + s.endM) / 2), tid, sted.lat, sted.lon, ignorerSkygge);
-      const sol = (1 - skogDemping(solHøyde(tid, sted.lat, sted.lon)) * s.skog) * tf.faktor;
-      return { seq: s.seq, tid, tLuft, sw, sol, skygge: tf.skygge, tEff: tLuft + utstråling(v, sw) + solGrad(snøType) * (sw / 500) * sol };
+      const sol = (1 - skogDempSeksjon(solHøyde(tid, sted.lat, sted.lon), s)) * tf.faktor;
+      const tUtstr = utstråling(v, sw);
+      const tSol = solGrad(snøType) * (sw / 500) * sol * solKald(tLuft);
+      return { seq: s.seq, tid, tLuft, sw, sol, skygge: tf.skygge, tUtstr, tSol, tEff: tLuft + tUtstr + tSol };
     });
   const skyggeAndelAv = (u: SeksjonVær[]) => (totalM ? lengder.reduce((a, l, i) => a + (u[i].skygge ? l : 0), 0) / totalM : 0);
   // Skygge teller bare med når den dekker minst 10 % av løypa [Bruker]; ellers regnes sola som uhindret.

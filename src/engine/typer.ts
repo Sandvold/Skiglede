@@ -8,8 +8,8 @@ export type Vær = {
   sky?: number; // skydekke 0–1. Bare Yr-prognosen har det (historikken mangler); brukes til utstråling om natta
 };
 
-/** [lon, lat, høyde m, avstand m, skog 0/1] */
-export type Punkt = [number, number, number, number, number];
+/** [lon, lat, høyde m, avstand m, skog 0/1, skogtype?]. Skogtype (valgfri, bare der skog = 1): 1 barskog, 2 lauvskog, 3 blandingsskog, 0 eller mangler = ukjent. Eldre klienter ser bare de fem første. */
+export type Punkt = [number, number, number, number, number] | [number, number, number, number, number, number];
 
 export type Seksjon = {
   seq: number;
@@ -19,6 +19,10 @@ export type Seksjon = {
   h1: number;
   hMid: number;
   skog: number; // 0-1
+  /** Andel av seksjonen (0-1, delmengder av `skog`) med kjent skogtype: bar-, lauv- og blandingsskog. Mangler når typen er ukjent. */
+  skogBar?: number;
+  skogLauv?: number;
+  skogBland?: number;
   stigning: number; // grader
 };
 
@@ -48,6 +52,9 @@ export type SeksjonVær = {
   tid: number;
   tLuft: number;
   tEff: number;
+  /** Delene av tEff utover lufttemperaturen (°C): soltillegget og utstrålingen (negativ). Lagres i loggen for kalibrering. */
+  tSol?: number;
+  tUtstr?: number;
   sw: number; // W/m²
   sol: number; // eksponering for sol: 1 = åpent og flatt, lavere med skog/skygge, opptil 2 mot sør
   skygge: boolean; // direkte sol blokkert av terrenget

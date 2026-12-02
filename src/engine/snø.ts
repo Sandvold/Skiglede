@@ -30,6 +30,12 @@ export const SNØ = {
   isMinSkarp: 70, // [Forslag] laveste skarphet ved isskorpe (regn = isRegnMm), øker lineært til 100 ved isRegnFull
   isFrostTemp: -0.5, // [Forslag] °C: frost etter regnet (minst isFrostTimer timer under denne) fryser den våte snøen
   isFrostTimer: 3,
+  isVarmTemp: 2.5, // [Forslag, Gemini-gjennomgang 2. des] smelting uten regn: timer over denne temperaturen
+  isVarmTimer: 6, // minst så mange varme timer siste 7 d (etter evt. nysnø) før smeltingen gir isskorpe ved frost
+  isVarmFull: 24, // antall varme timer som gir høyeste gulv for smelteskorpe
+  isSmeltFrostTemp: -1, // °C: frosten som fryser smeltevannet (minst isFrostTimer timer)
+  isSmeltMinSkarp: 60, // gulv ved isVarmTimer varme timer (lavere enn ved regn, siden det ikke tilføres vann)
+  isSmeltMaksSkarp: 85, // gulv ved isVarmFull timer. Under isklister-grensen (90): ren smelting gir hard skare, men ikke blank is
   minSum: 0.8, // uvektet tine/frys-sum under dette er ikke nok til å kalle snøen omdannet: én svak mild dag er ikke omdanning, men to moderate eller én sterk er det [Forslag]
   vbFull: -0.5, // [Bruker, erfaring; Forslag tall] våtkuletemperatur (°C) ved dagens varmeste time: ved ≤ dette er luften så tørr at vind kjøler snøen i stedet for å tine den
   vbIngen: 0.3, // ved ≥ dette (våtkule) gir vinden ingen kjøling; da øker den smeltingen. Erstatter de gamle grensene for fuktighet og måned (nov–mars)
@@ -148,6 +154,20 @@ function analyserSnøMed(timer: Vær[], nå: number, forrige: SnøStatus | null 
       if (gulv > skarphet) {
         skarphet = gulv;
         forklaring.push(`Isskorpe: ${regn7.toFixed(1).replace('.', ',')} mm regn på snø og ${frostTimer} frosttimer etterpå gir skarphet minst ${Math.round(gulv)}.`);
+      }
+    }
+  }
+  // [Forslag] Smelteskorpe: mange timer godt over null etterfulgt av frost fryser smeltevannet til hard skare, også uten regn.
+  const varmTimer = sju.filter(etterBury).filter((x) => x.temp >= SNØ.isVarmTemp);
+  if (varmTimer.length >= SNØ.isVarmTimer) {
+    const sistVarm = varmTimer[varmTimer.length - 1].ts;
+    const smeltFrost = h.filter((x) => x.ts > sistVarm && x.temp <= SNØ.isSmeltFrostTemp).length;
+    if (smeltFrost >= SNØ.isFrostTimer) {
+      const dekke = clamp(snøSiden(sistVarm) / SNØ.begravMm, 0, 1);
+      const gulv = (SNØ.isSmeltMinSkarp + (SNØ.isSmeltMaksSkarp - SNØ.isSmeltMinSkarp) * clamp((varmTimer.length - SNØ.isVarmTimer) / (SNØ.isVarmFull - SNØ.isVarmTimer), 0, 1)) * (1 - dekke);
+      if (gulv > skarphet) {
+        skarphet = gulv;
+        forklaring.push(`Smelteskorpe: ${varmTimer.length} timer over ${SNØ.isVarmTemp.toString().replace('.', ',')} °C og ${smeltFrost} frosttimer etterpå gir skarphet minst ${Math.round(gulv)}.`);
       }
     }
   }

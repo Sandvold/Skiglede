@@ -1,7 +1,7 @@
 import { SNØ } from './snø';
 import { SKIPARK, SONER } from './skipark';
 import { DEKKE, GRENSER, LAG, RUBB } from './stabel';
-import { SKOG_DEMP, UTSTRÅLING } from './tur';
+import { SKOG_DEMP, SOL_KALD, UTSTRÅLING } from './tur';
 import { SKARPHET } from './underlag';
 
 /**
@@ -9,7 +9,7 @@ import { SKARPHET } from './underlag';
  * Bare tall (og tallpar i listen skyTak) som finnes fra før overstyres; ukjente nøkler og feil typer ignoreres.
  * Appen leser tabellen ved oppstart og bruker innebygde verdier hvis det ikke går. Logikk (nye regler) krever fortsatt ny kode (OTA eller bygg).
  */
-export const REGEL_GRUPPER: Record<string, Record<string, unknown>> = { SNØ, SKIPARK, SONER, LAG, DEKKE, RUBB, SKOG_DEMP, UTSTRÅLING, SKARPHET, GRENSER };
+export const REGEL_GRUPPER: Record<string, Record<string, unknown>> = { SNØ, SKIPARK, SONER, LAG, DEKKE, RUBB, SKOG_DEMP, SOL_KALD, UTSTRÅLING, SKARPHET, GRENSER };
 
 const standard: Record<string, string> = Object.fromEntries(Object.entries(REGEL_GRUPPER).map(([k, v]) => [k, JSON.stringify(v)]));
 

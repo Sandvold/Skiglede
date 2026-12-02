@@ -101,3 +101,17 @@ ok(tokoSt.lag.some((l) => l.produkt === 'Toko Rød') || tokoSt.lag.some((l) => l
 
 console.log(feil ? `\n${feil} FEIL` : '\nutstråling/sol/merke-tester ferdig uten feil');
 if (feil) process.exit(1);
+
+// Soltillegget fases ut under −6 °C og er borte ved −12 °C [Forslag]
+import { solKald } from '../src/engine';
+ok(solKald(-3) === 1 && solKald(-6) === 1 && solKald(-9) === 0.5 && solKald(-12) === 0 && solKald(-20) === 0, 'solKald: full ved −6 °C og varmere, halv ved −9, borte ved −12');
+
+// Skogtype (AR5 treslag): uten typedata som før, barskog demper mer og lauvskog mindre [Forslag]
+import { skogDempSeksjon, skogDemping, lagSeksjoner as lagSek } from '../src/engine';
+ok(Math.abs(skogDempSeksjon(30, { skog: 0.6 }) - skogDemping(30) * 0.6) < 1e-9, 'skogtype: uten typedata samme demping som før');
+ok(skogDempSeksjon(40, { skog: 1, skogBar: 1 }) > skogDempSeksjon(40, { skog: 1 }) && skogDempSeksjon(40, { skog: 1, skogLauv: 1 }) < skogDempSeksjon(40, { skog: 1 }), 'skogtype: barskog demper mer og lauvskog mindre enn ukjent skog');
+const pkt = Array.from({ length: 30 }, (_, i) => [8, 60, 500, i * 25, 1, 1] as [number, number, number, number, number, number]);
+const sk = lagSek(pkt, 250)[0];
+ok(sk.skog === 1 && sk.skogBar === 1 && !sk.skogLauv, 'skogtype: seksjonen får andel barskog fra punktenes sjette felt');
+const pkt5 = pkt.map((p) => [p[0], p[1], p[2], p[3], p[4]] as [number, number, number, number, number]);
+ok(lagSek(pkt5, 250)[0].skogBar === undefined, 'skogtype: punkter uten sjette felt (eldre data) fungerer som før');

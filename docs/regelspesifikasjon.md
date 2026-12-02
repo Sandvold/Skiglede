@@ -243,3 +243,18 @@ Smøreloggen er åpen for alle. Uten innlogging lagres føringen lokalt (web) og
 
 ### Vindkjøling styres av våtkuletemperatur (2. des 2026)
 Erstatter de gamle grensene for relativ fuktighet (0,75–0,9) og måned (nov–mars) i smeltingen. Våtkuletemperaturen (Stull) regnes ved dagens varmeste time fra temperatur og fuktighet. Ved ≤ −0,5 °C (`SNØ.vbFull`) er luften så tørr at vind kjøler snøen i stedet for å tine den (full vindkjøling), ved ≥ +0,3 °C (`SNØ.vbIngen`) gir vinden ingen kjøling, lineært imellom [Bruker, erfaring; tall Forslag]. Resten er som før: vinden må være 3–5 m/s, kjølingen forsvinner når maks-temperaturen er 2–4 °C eller høyere, og sola overstyrer på solrike dager. Eksempel: +2 °C og 60 % fuktighet gir våtkule ca. −1,2 °C (kjøling), +1 °C og 95 % gir ca. +0,5 °C (tining). Ingen månedsgrense lenger, så tørr kald luft i april teller også. Tersklene kan justeres i `regel`-tabellen (SNØ). Forslaget kom fra Gemini-gjennomgangen 2. des 2026.
+
+### Smelteskorpe uten regn (2. des 2026)
+Isskorpe kommer nå også av smelting og påfølgende frost. Minst 6 timer over +2,5 °C (`SNØ.isVarmTimer`, full effekt ved 24 timer) fulgt av minst 3 timer under −1 °C (`isSmeltFrostTemp`) gir et skarphetsgulv fra 60 til 85 (`isSmeltMinSkarp`/`isSmeltMaksSkarp`). Ny snø oppå reduserer gulvet som for regnskorpe. Forklaringen vises som «Smelteskorpe: …». Tall er [Forslag] og kan justeres i `regel` (SNØ).
+
+### Sol under −10 °C (2. des 2026)
+Soltillegget fases ut ved kaldt vær: full effekt til −6 °C, null ved −12 °C (`SOL_KALD` = {fra −6, til −12}, funksjon `solKald`). Tillegget er `solGrad × (innstråling/500) × sol × solKald(lufttemp)`. Grunn: på svært kald snø varmes ikke overflaten opp på samme måte, og solstrålingen går mest til å fjerne utstrålingen. Tall [Forslag, skal kalibreres mot loggen]; `SOL_KALD` kan justeres i `regel`.
+
+### Barskog og lauvskog (2. des 2026)
+Punktene kan ha et valgfritt 6. felt med skogtype (1 bar, 2 lauv, 3 blandet; 0/mangler = ukjent). Skog-dempingen av sola følger typen (`SKOG_TYPE`): bar demper mest hele vinteren, lauv mindre (bladløs vinterskog slipper mer lys inn), blandet imellom; ukjent type bruker den gamle verdien (`SKOG_DEMP`). Seksjonene får `skogBar`/`skogLauv`/`skogBland` som andel av biten. Gamle løyper med 5 felt virker uendret. Selve skogtypene (AR5 Treslag fra NIBIO) er ikke lastet inn ennå; motoren er klar.
+
+### Snøstatus på serveren (2. des 2026)
+Tabellen `public.snostatus` (én rad per område: type, skarphet, tidspunkt) fylles av jobben `scripts/oppdater_snostatus.ts`, som kjøres i `oppdater-vaer.yml` etter værsteget hver 6. time (`if: always()`). Appen leser raden (`lesAnonymt`) når den ikke har egen lagret status eller den er eldre enn 14 døgn, slik at skorpa «huskes» også for nye brukere og på mobil uten fast lagring. Tabellen har lesing for alle og skriving bare for `vaer_skriver`.
+
+### Flere felt i smørelogg (2. des 2026)
+Modellen i hver føring inneholder nå også lufttemperatur, soltillegg, utstrålingstillegg, maks innstråling, regn siste 7 døgn, antall tine/frys-sykluser, nysnø oppå, snøfall siste 48 timer og `motorV: 2`, slik at tersklene kan kalibreres mot utfallet.
