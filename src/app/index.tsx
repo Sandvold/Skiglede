@@ -239,6 +239,7 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
 
   // Sist kjente snøstatus (omdannet/ny) lagres per område, så skorpa huskes selv om beviset er eldre enn værvinduet [Bruker].
   const [snøStatus, setSnøStatus] = useLagret<SnøStatus | null>(`skiglede.snostatus.${område.id}`, null);
+  const [serverStatusFerdigFor, setServerStatusFerdigFor] = useState<string | null>(null);
   // Ny enhet, eller en status eldre enn værvinduet: bruk serverens status (regnet ut av værjobben per område), så skorpa og skarpheten er den samme for alle fra første sekund.
   useEffect(() => {
     if (snøStatus && Date.now() - snøStatus.ts < 14 * 86400_000) return;
@@ -250,18 +251,23 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
         const ts = Date.parse(r.ts);
         if (Number.isFinite(ts)) setSnøStatus({ type: r.type, skarphet: r.skarphet, ts });
       })
-      .catch(() => undefined); // uten serverstatus brukes bare været i vinduet, som før
+      .catch(() => undefined) // uten serverstatus brukes bare været i vinduet, som før
+      .finally(() => {
+        if (!avbrutt) setServerStatusFerdigFor(område.id);
+      });
     return () => { avbrutt = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [område.id]);
   useEffect(() => {
     const nåTs = Date.now();
+    // Vent til serverstatus er forsøkt hentet før lokal status lagres, så vi ikke overskriver med lokalt grunnlag ved første besøk.
+    if ((!snøStatus || nåTs - snøStatus.ts >= 14 * 86400_000) && serverStatusFerdigFor !== område.id) return;
     const sisteH = TIMER[TIMER.length - 1].ts;
     const observert = [...TIMER, ...(varsel ? varsel.timer.filter((t) => t.ts > sisteH) : [])].filter((t) => t.ts <= nåTs);
     const ny = analyserSnø(observert, nåTs, snøStatus).status;
     if (!snøStatus || ny.type !== snøStatus.type || Math.abs(ny.ts - snøStatus.ts) > 3600_000) setSnøStatus(ny); // ikke skriv oftere enn hver time
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [TIMER, varsel, snøStatus]);
+  }, [TIMER, varsel, snøStatus, serverStatusFerdigFor, område.id]);
 
   const r = useMemo(() => {
     const seksjoner = lagSeksjoner(løype.punkter);

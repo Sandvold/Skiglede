@@ -217,7 +217,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const byttPremium = useCallback(async () => {
-    if (!bruker) return;
+    if (!bruker || betalingPå) return;
     const ny = !premium;
     const { error } = await neon().from('profil').upsert({ premium: ny, ...(ny ? {} : { pro: false }), oppdatert: new Date().toISOString() }, { onConflict: 'user_id' });
     if (error) setFeil(feilTekst(error));
@@ -225,10 +225,10 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       setPremium(ny);
       if (!ny) setPro(false);
     }
-  }, [bruker, premium]);
+  }, [bruker, betalingPå, premium]);
 
   const byttPro = useCallback(async () => {
-    if (!bruker) return;
+    if (!bruker || betalingPå) return;
     const ny = !(premium && proFlagg);
     // Pro bygger på premium: slås pro på, slås premium på samtidig.
     const { error } = await neon().from('profil').upsert({ pro: ny, ...(ny ? { premium: true } : {}), oppdatert: new Date().toISOString() }, { onConflict: 'user_id' });
@@ -237,7 +237,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       setPro(ny);
       if (ny) setPremium(true);
     }
-  }, [bruker, premium, proFlagg]);
+  }, [bruker, betalingPå, premium, proFlagg]);
 
   const pro = proFlagg;
 
