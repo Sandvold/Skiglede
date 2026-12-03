@@ -1,5 +1,5 @@
 -- Skiglede: Neon (Postgres 17, eu-central-1), prosjekt nameless-brook-61667562.
--- GJELDENDE SKJEMA, lest ut fra den levende databasen 11. nov 2026 (tabeller, nøkler, RLS-policyer og egne funksjoner).
+-- GJELDENDE SKJEMA, lest ut fra den levende databasen 11. nov 2026 og supplert 3. des 2026 ut fra koden (snostatus, regel, app_config, abonnement, anonym logg).
 -- Dette er dokumentasjon av hva som kjører, ikke en migrering som er testet fra scratch. Endringer gjøres i databasen
 -- og denne filen oppdateres etterpå. Roller: anonymous (ikke innlogget), authenticated (innlogget), vaer_skriver (værjobben, GitHub Actions).
 -- Rader per bruker bruker `user_id text default auth.user_id()` og RLS med `user_id = auth.user_id()`.
@@ -35,16 +35,34 @@ CREATE TABLE snoe (
   omrade text NOT NULL, loype_id text NOT NULL, dato date NOT NULL, dybde_cm real, klasse smallint,
   oppdatert timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (omrade, loype_id, dato));
 
+-- Sist kjente snøstatus per område (ny/omdannet + skarphet), skrevet av scripts/oppdater_snostatus.ts etter værjobben.
+CREATE TABLE snostatus (
+  omrade text PRIMARY KEY, type text NOT NULL, skarphet real NOT NULL, ts timestamptz NOT NULL,
+  oppdatert timestamptz NOT NULL DEFAULT now());
+
+-- Overstyring av motorterskler per regelgruppe (SNØ, SKIPARK, SONER, LAG, DEKKE, RUBB, SKOG_DEMP, SOL_KALD, UTSTRÅLING, SKARPHET, GRENSER).
+CREATE TABLE regel (
+  id text PRIMARY KEY, verdier jsonb NOT NULL, endret timestamptz NOT NULL DEFAULT now());
+
+-- Offentlige app-flagg (f.eks. nokkel = 'betaling_pa', verdi = 'true'/'false').
+CREATE TABLE app_config (
+  nokkel text PRIMARY KEY, verdi text NOT NULL, oppdatert timestamptz NOT NULL DEFAULT now());
+
+-- Abonnement oppdatert av RevenueCat-webhooken (server/rcwebhook/index.mjs). Kun server/eier har tilgang.
+CREATE TABLE abonnement (
+  user_id text PRIMARY KEY, pro_utloper timestamptz, premium_utloper timestamptz, siste_hendelse text,
+  oppdatert timestamptz NOT NULL DEFAULT now());
+
 -- Anonym sidetelling (bare web): antall visninger per side per døgn. Ingen ID eller persondata. Skrives bare via funksjonen tell_side()
 -- (security definer, kjent liste over sider); tabellen har RLS uten policyer, så bare eieren leser den (Neon-konsollen).
 CREATE TABLE sidetelling (dag date NOT NULL, side text NOT NULL, antall integer NOT NULL DEFAULT 0, PRIMARY KEY (dag, side));
 -- CREATE FUNCTION public.tell_side(p_side text) ... execute for anonymous, authenticated. Se src/data/telling.ts.
 
 -- ============ Brukerdata (bare eieren, via RLS) ============
-
 -- Premium er foreløpig gratis for alle innloggede (default true). Sett DEFAULT false og betaling når det skal bli betalt.
+-- Endret 3. des 2026: standardverdi for premium er false, og innloggede brukere har bare SELECT og INSERT (se policyene profil_les og profil_ny under).
 CREATE TABLE profil (
-  user_id text PRIMARY KEY DEFAULT auth.user_id(), premium boolean NOT NULL DEFAULT true, pro boolean NOT NULL DEFAULT false,
+  user_id text PRIMARY KEY DEFAULT auth.user_id(), premium boolean NOT NULL DEFAULT false, pro boolean NOT NULL DEFAULT false,
   opprettet timestamptz NOT NULL DEFAULT now(), oppdatert timestamptz NOT NULL DEFAULT now());
 
 -- Synk av lager, skipark, valgte ski, steder m.m. for premium (nøkler `skiglede.*`, se src/data/lagring.ts)
@@ -107,6 +125,10 @@ CREATE POLICY loype_les ON loype FOR SELECT TO anonymous, authenticated USING (t
 CREATE POLICY vaer_les ON vaer FOR SELECT TO anonymous, authenticated USING (true);
 CREATE POLICY snoe_les ON snoe FOR SELECT TO anonymous, authenticated USING (true);
 CREATE POLICY snoe_skriv ON snoe FOR ALL TO vaer_skriver USING (true) WITH CHECK (true);
+CREATE POLICY snostatus_les ON snostatus FOR SELECT TO anonymous, authenticated USING (true);
+CREATE POLICY snostatus_skriv ON snostatus FOR ALL TO vaer_skriver USING (true) WITH CHECK (true);
+CREATE POLICY regel_les ON regel FOR SELECT TO anonymous, authenticated USING (true);
+CREATE POLICY app_config_les ON app_config FOR SELECT TO anonymous, authenticated USING (true);
 CREATE POLICY konkurranse_les ON konkurranse FOR SELECT TO anonymous, authenticated USING (true);
 
 -- Værjobben (vaer_skriver) skriver områder, løyper, vær og rutevær
@@ -116,13 +138,16 @@ CREATE POLICY vaer_skriv ON vaer FOR ALL TO vaer_skriver USING (true) WITH CHECK
 CREATE POLICY rute_vaer_skriver ON rute_vaer FOR ALL TO vaer_skriver USING (true) WITH CHECK (true);
 
 -- Egne rader
-CREATE POLICY profil_egen ON profil FOR ALL TO authenticated USING (user_id = auth.user_id()) WITH CHECK (user_id = auth.user_id());
+-- VIKTIG (produksjon med betaling_pa = 'true'): profil skal IKKE ha FOR ALL for authenticated, ellers kan brukere sette premium/pro selv.
+-- Bruk kun SELECT + INSERT (med premium/pro låst til false), og la bare RevenueCat-webhooken (server/rcwebhook) oppdatere premium/pro.
+CREATE POLICY profil_les ON profil FOR SELECT TO authenticated USING (user_id = auth.user_id());
+CREATE POLICY profil_ny ON profil FOR INSERT TO authenticated WITH CHECK (user_id = auth.user_id() AND NOT premium AND NOT pro);
 CREATE POLICY brukerdata_egen ON brukerdata FOR ALL TO authenticated USING (user_id = auth.user_id()) WITH CHECK (user_id = auth.user_id());
+-- Smørelogg: åpen for alle. Anonyme rader skrives via RPC `logg_anonym(p_enhet, p_rad)` og flyttes ved innlogging via `hev_logg`.
 CREATE POLICY logg_les ON smoring_logg FOR SELECT TO authenticated USING (user_id = auth.user_id());
 CREATE POLICY logg_endre ON smoring_logg FOR UPDATE TO authenticated USING (user_id = auth.user_id()) WITH CHECK (user_id = auth.user_id());
 CREATE POLICY logg_slett ON smoring_logg FOR DELETE TO authenticated USING (user_id = auth.user_id());
-CREATE POLICY logg_ny ON smoring_logg FOR INSERT TO authenticated  -- bare premium kan logge
-  WITH CHECK (user_id = auth.user_id() AND EXISTS (SELECT 1 FROM profil p WHERE p.user_id = auth.user_id() AND p.premium));
+CREATE POLICY logg_ny ON smoring_logg FOR INSERT TO authenticated WITH CHECK (user_id = auth.user_id());
 
 CREATE POLICY rute_les ON bruker_rute FOR SELECT TO authenticated USING (user_id = auth.user_id());
 CREATE POLICY rute_delt_les ON bruker_rute FOR SELECT TO authenticated USING (delt);

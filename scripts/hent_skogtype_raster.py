@@ -62,7 +62,8 @@ def main():
     filer = [os.path.join(DATA, a.fil)] if a.fil else sorted(glob.glob(os.path.join(DATA, 'trails*.json')))
     gjenstår = 0; gjort = 0; samsvar = [0, 0]
     for f in filer:
-        d = json.load(open(f, encoding='utf-8'))
+        with open(f, encoding='utf-8') as fh:
+            d = json.load(fh)
         endret = False
         for t in d:
             ferdig = all(len(p) >= 6 for p in t['punkter'])
@@ -81,7 +82,8 @@ def main():
             endret = True; gjort += 1
         if endret:
             tmp = f + '.tmp'
-            json.dump(d, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            with open(tmp, 'w', encoding='utf-8') as fh:
+                json.dump(d, fh, ensure_ascii=False, separators=(',', ':'))
             os.replace(tmp, f)
             print(os.path.basename(f), 'oppdatert', flush=True)
     if a.sjekk: print('samsvar mot eksisterende 6. felt:', samsvar)
