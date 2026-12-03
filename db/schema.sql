@@ -59,7 +59,6 @@ CREATE TABLE sidetelling (dag date NOT NULL, side text NOT NULL, antall integer 
 -- CREATE FUNCTION public.tell_side(p_side text) ... execute for anonymous, authenticated. Se src/data/telling.ts.
 
 -- ============ Brukerdata (bare eieren, via RLS) ============
-
 -- Premium er foreløpig gratis for alle innloggede (default true). Sett DEFAULT false og betaling når det skal bli betalt.
 -- Endret 3. des 2026: standardverdi for premium er false, og innloggede brukere har bare SELECT og INSERT (se policyene profil_les og profil_ny under).
 CREATE TABLE profil (
