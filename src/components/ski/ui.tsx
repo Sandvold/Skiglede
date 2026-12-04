@@ -14,6 +14,8 @@ export function Chip({ aktiv, onPress, children, liten }: { aktiv: boolean; onPr
   const theme = useTheme();
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: aktiv }}
       onPress={onPress}
       hitSlop={liten ? { top: 8, bottom: 8, left: 4, right: 4 } : undefined} // liten knapp holder seg kompakt, men trykkflaten blir ca. 44 px
       style={[styles.chip, { minHeight: liten ? 28 : 44, justifyContent: 'center' }, liten && { paddingVertical: 5, paddingHorizontal: 11 }, { backgroundColor: aktiv ? theme.accent : theme.backgroundElement, borderColor: aktiv ? theme.accent : theme.border }]}>

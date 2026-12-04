@@ -24,6 +24,7 @@ export function Loypevelger({ løyper, valgt, onVelg, maksListe = 8, favoritter,
         style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: aktiv ? theme.backgroundSelected : 'transparent' }}>
         <Pressable
           accessibilityRole="button"
+          accessibilityState={{ selected: aktiv }}
           onPress={onPress}
           style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, paddingLeft: 14, paddingRight: onFavoritt ? 6 : 14 }}>
           <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: l.farge }} />
@@ -60,7 +61,7 @@ export function Loypevelger({ løyper, valgt, onVelg, maksListe = 8, favoritter,
   const nå = sortert.find((l) => l.id === valgt);
   return (
     <View style={{ gap: 6, zIndex: 10 }}>
-      <Pressable onPress={() => setÅpen(!åpen)} style={[ramme, { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14, gap: 10 }]}>
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: åpen }} onPress={() => setÅpen(!åpen)} style={[ramme, { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 14, gap: 10 }]}>
         {nå ? <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: nå.farge }} /> : null}
         <Text style={{ flex: 1, color: theme.text, fontSize: 16, fontWeight: '700' }} numberOfLines={1}>
           {nå ? `${nå.navn} · ${(nå.lengde_m / 1000).toFixed(1).replace('.', ',')} km` : `Velg løype (${løyper.length})`}
