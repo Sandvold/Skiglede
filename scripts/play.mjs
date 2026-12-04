@@ -5,6 +5,7 @@
 // Kommandoer:
 //   abonnement                           abonnement (Premium/Pro) som finnes i Play Console
 //   status                               spor (tracks) med versjonskoder og status
+//   bildeurler [språk]                   offentlige adresser til oppføringens bilder
 //   hent                                 butikktekster per språk
 //   tekster <fil.json> [språk]           oppdater title, shortDescription, fullDescription (standard språk: no-NO)
 //   skjermbilder <type> <mappe> [språk]  type: phoneScreenshots | sevenInchScreenshots | tenInchScreenshots | featureGraphic | icon; erstatter eksisterende
@@ -68,6 +69,14 @@ const kommandoer = {
           const im = await api('GET', `edits/${id}/listings/${x.language}/${tp}`).catch(() => ({}));
           if (im.images?.length) console.log(`  ${tp}: ${im.images.length} bilder`);
         }
+      }
+    });
+  },
+  async bildeurler(språk = 'no-NO') {
+    await medEdit(async (id) => {
+      for (const tp of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic', 'icon']) {
+        const im = await api('GET', `edits/${id}/listings/${språk}/${tp}`).catch(() => ({}));
+        for (const b of im.images ?? []) console.log(`${tp} ${b.id} ${b.url}`);
       }
     });
   },
