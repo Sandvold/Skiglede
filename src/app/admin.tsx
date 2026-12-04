@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Hero } from '@/components/ski/hero';
-import { Chip, Kort } from '@/components/ski/ui';
+import { Chip, Kort, Sammenleggbar } from '@/components/ski/ui';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { glidTekst, grepTekst, type Logg } from '@/data/logg';
@@ -183,28 +183,45 @@ export default function AdminKalibrering() {
               <Text style={[styles.h3, { color: theme.text }]}>Feste per modelltemperatur</Text>
               {stats.perSone.map((s) => (
                 <View key={s.navn} style={[styles.tabellRad, { borderColor: theme.border }]}>
-                  <Text style={{ flex: 1, color: theme.text, fontWeight: '700' }}>{s.navn}</Text>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {s.n ? `${s.bakglatt} bakglatt · ${s.god} god · ${s.klabb} klabb (n=${s.n})` : 'Ingen data'}
-                  </ThemedText>
+                  <Text style={{ flex: 1, minWidth: 130, color: theme.text, fontWeight: '700' }}>{s.navn}</Text>
+                  {s.n ? (
+                    <View style={styles.rad}>
+                      <View style={[styles.merke, { backgroundColor: '#E3EFFC' }]}><Text style={{ color: '#1B5AA6', fontSize: 12, fontWeight: '700' }}>{`${s.bakglatt} bakglatt`}</Text></View>
+                      <View style={[styles.merke, { backgroundColor: '#E3F5E9' }]}><Text style={{ color: '#1E7A3E', fontSize: 12, fontWeight: '700' }}>{`${s.god} god`}</Text></View>
+                      <View style={[styles.merke, { backgroundColor: '#FDF0DE' }]}><Text style={{ color: '#A35A00', fontSize: 12, fontWeight: '700' }}>{`${s.klabb} klabb`}</Text></View>
+                      <ThemedText type="small" themeColor="textSecondary">{`(n=${s.n})`}</ThemedText>
+                    </View>
+                  ) : (
+                    <ThemedText type="small" themeColor="textSecondary">Ingen data</ThemedText>
+                  )}
                 </View>
               ))}
             </Kort>
 
             {/* Aktive regeloverstyringer */}
-            <Kort style={{ gap: Spacing.two }}>
-              <Text style={[styles.h3, { color: theme.text }]}>Aktive regeloverstyringer (public.regel)</Text>
+            <Sammenleggbar id="admin-regler" tittel={`Regelverdier (${regler.length})`} standardÅpen={false}>
               {regler.length === 0 ? (
-                <ThemedText type="small" themeColor="textSecondary">Ingen overstyringer lagret i tabellen – innebygde verdier gjelder.</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">Ingen rader i public.regel – innebygde verdier gjelder.</ThemedText>
               ) : (
-                regler.map((r) => (
-                  <View key={r.id} style={[styles.tabellRad, { borderColor: theme.border }]}>
-                    <Text style={{ width: 110, color: theme.text, fontWeight: '800' }}>{r.id}</Text>
-                    <Text selectable style={{ flex: 1, color: theme.textSecondary, fontSize: 13 }}>{JSON.stringify(r.verdier)}</Text>
-                  </View>
-                ))
+                <View style={{ gap: 12 }}>
+                  {regler.map((r) => (
+                    <View key={r.id} style={{ borderTopWidth: 1, borderColor: theme.border, paddingTop: 10, gap: 6 }}>
+                      <Text style={{ color: theme.text, fontWeight: '800', fontSize: 14 }}>{r.id}</Text>
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                        {Object.entries(r.verdier ?? {}).map(([k, v]) => (
+                          <View key={k} style={[styles.regelBrikke, { backgroundColor: theme.background, borderColor: theme.border }]}>
+                            <Text style={{ color: theme.textSecondary, fontSize: 12, fontWeight: '600' }}>{k}: </Text>
+                            <Text style={{ color: theme.text, fontSize: 12, fontWeight: '700' }}>
+                              {Array.isArray(v) ? JSON.stringify(v).replace(/,/g, ', ') : String(v)}
+                            </Text>
+                          </View>
+                        ))}
+                      </View>
+                    </View>
+                  ))}
+                </View>
               )}
-            </Kort>
+            </Sammenleggbar>
 
             {/* Detaljliste */}
             <Kort style={{ gap: Spacing.two }}>
@@ -252,4 +269,6 @@ const styles = StyleSheet.create({
   boks: { flex: 1, minWidth: 180, padding: 12, borderRadius: 14, gap: 4 },
   tall: { fontSize: 22, fontWeight: '800' },
   tabellRad: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', borderTopWidth: 1, paddingTop: 8, gap: 8 },
+  merke: { paddingVertical: 3, paddingHorizontal: 10, borderRadius: 999 },
+  regelBrikke: { flexDirection: 'row', flexWrap: 'wrap', paddingVertical: 4, paddingHorizontal: 10, borderRadius: 10, borderWidth: 1, maxWidth: '100%' },
 });
