@@ -210,10 +210,10 @@ export default function AdminKalibrering() {
             <Kort style={{ gap: Spacing.two }}>
               <Text style={[styles.h3, { color: theme.text }]}>Loggføringer ({viste.length})</Text>
               <View style={styles.rad}>
-                <Chip liten aktiv={filter === 'alle'} onPress={() => setFilter('alle')}>Alle ({logger.length})</Chip>
-                <Chip liten aktiv={filter === 'bakglatt'} onPress={() => setFilter('bakglatt')}>Bakglatt ({stats.bakglatt})</Chip>
-                <Chip liten aktiv={filter === 'klabb'} onPress={() => setFilter('klabb')}>Klabb ({stats.klabb})</Chip>
-                <Chip liten aktiv={filter === 'malt'} onPress={() => setFilter('malt')}>Med målt snø ({stats.antallMalt})</Chip>
+                <Chip liten aktiv={filter === 'alle'} onPress={() => setFilter('alle')}>{`Alle (${logger.length})`}</Chip>
+                <Chip liten aktiv={filter === 'bakglatt'} onPress={() => setFilter('bakglatt')}>{`Bakglatt (${stats.bakglatt})`}</Chip>
+                <Chip liten aktiv={filter === 'klabb'} onPress={() => setFilter('klabb')}>{`Klabb (${stats.klabb})`}</Chip>
+                <Chip liten aktiv={filter === 'malt'} onPress={() => setFilter('malt')}>{`Med målt snø (${stats.antallMalt})`}</Chip>
               </View>
               {viste.slice(0, 60).map((l) => {
                 const m = l.modell ?? {};
