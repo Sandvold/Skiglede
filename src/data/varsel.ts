@@ -4,6 +4,9 @@ import type { Område } from '@/data/omrader';
 
 export type Varsel = { timer: Vær[]; oppdatert: string; /** Når appen hentet det (ms) */ hentet: number; /** true: lagret fra en tidligere henting, ikke ferskt */ fraCache: boolean };
 
+/** Lagret prognose kan brukes offline i opptil 48 timer. */
+export const VARSEL_CACHE_MAKS_T = 48;
+
 const cacheNøkkel = (område: Område) => `skiglede.varsel.${område.id}`;
 type Rå = { oppdatert: string; hentet: number; timer: [string, number, number, number, number, number][] };
 
@@ -20,11 +23,14 @@ const tilVarsel = (d: Rå, område: Område, fraCache: boolean): Varsel => {
   };
 };
 
-/** Siste vellykkede prognose lagret på enheten (uten nett i skibilen), eller null. */
+/** Siste vellykkede prognose lagret på enheten (opptil 48 timer, til bruk uten nett i smørebua/skibilen), eller null. */
 export function lesVarselCache(område: Område): Varsel | null {
   try {
     const t = globalThis.localStorage?.getItem(cacheNøkkel(område));
-    return t ? tilVarsel(JSON.parse(t) as Rå, område, true) : null;
+    if (!t) return null;
+    const rå = JSON.parse(t) as Rå;
+    if (!rå?.hentet || Date.now() - rå.hentet > VARSEL_CACHE_MAKS_T * 3600_000) return null;
+    return tilVarsel(rå, område, true);
   } catch {
     return null;
   }

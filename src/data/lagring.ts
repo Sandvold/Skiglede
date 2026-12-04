@@ -28,7 +28,7 @@ export const lesLokal = les;
 
 /** Nøkler som hører til brukerens egne data og synkes til kontoen for premium-brukere. */
 export const erBrukerdata = (n: string) =>
-  /^skiglede\.(lager|skipark|valgte|steder|sted|standardsted|stedomrader|stedpos|brukLager|favoritter|ui)(\.|$)/.test(n);
+  /^skiglede\.(lager|skipark|valgte|steder|sted|standardsted|stedomrader|stedpos|brukLager|favoritter|favorittloyper|ui)(\.|$)/.test(n);
 
 function skriv(nøkkel: string, verdi: string, varsle = true) {
   minne.set(nøkkel, verdi);
@@ -68,6 +68,8 @@ export const NØKKEL_VALGTE = 'skiglede.valgte';
 export const NØKKEL_SKIPARK = 'skiglede.skipark';
 export const TOM_LISTE: never[] = [];
 export const NØKKEL_BRUK_LAGER = 'skiglede.brukLager';
+export type FavorittLøype = { omrade: string; omradeNavn: string; id: string; navn: string; lengde_m: number };
+export const NØKKEL_FAVORITTLØYPER = 'skiglede.favorittloyper';
 
 // ---- Steder: egne smørelager, skipark og valgte ski per sted (f.eks. fjellet og hjemme). Uten ekstra steder er alt samlet på «Standard». ----
 export type Sted = { id: string; navn: string };

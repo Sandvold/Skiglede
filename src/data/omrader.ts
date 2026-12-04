@@ -278,19 +278,52 @@ export function useVær(o: Område): Værdata {
 const værFeilet = new Set<string>();
 const værLyttere = new Set<() => void>();
 const varsleVær = () => værLyttere.forEach((f) => f());
+const VÆR_CACHE_MAKS_MS = 48 * 3600_000;
+const værCacheNøkkel = (id: string) => `skiglede.cache.vaer.${id}`;
 
-/** Henter værhistorikken fra databasen. Gamle data beholdes hvis kallet feiler. */
+function lesVærCache(id: string): { data: Værdata; oppdatert: number } | null {
+  try {
+    const rå = globalThis.localStorage?.getItem(værCacheNøkkel(id));
+    if (!rå) return null;
+    const v = JSON.parse(rå) as { data: Værdata; oppdatert: number; hentet: number };
+    if (!v?.data?.timer?.length || Date.now() - (v.hentet ?? 0) > VÆR_CACHE_MAKS_MS) return null;
+    return { data: v.data, oppdatert: v.oppdatert };
+  } catch {
+    return null;
+  }
+}
+
+function lagreVærCache(id: string, data: Værdata, oppdatert: number) {
+  try {
+    globalThis.localStorage?.setItem(værCacheNøkkel(id), JSON.stringify({ data, oppdatert, hentet: Date.now() }));
+  } catch {
+    // full eller blokkert lagring
+  }
+}
+
+/** Henter værhistorikken fra databasen. Lagres lokalt i 48 timer for bruk uten nett. Gamle data beholdes hvis kallet feiler. */
 async function hentVærFraDb(o: Område): Promise<void> {
+  if (!sisteVær.has(o.id)) {
+    const c = lesVærCache(o.id);
+    if (c) {
+      sisteVær.set(o.id, c);
+      if (c.oppdatert > Date.now() - VÆR_FERSK_DØGN * 86400_000) friskVær.set(o.id, c.data);
+      varsleVær();
+    }
+  }
   try {
     const data = ((await lesAnonymt<{ referansehoyde_m: number; timer: (string | number)[][]; oppdatert: string }>(`vaer?select=referansehoyde_m,timer,oppdatert&omrade=eq.${encodeURIComponent(o.id)}`))[0]) as { referansehoyde_m: number; timer: (string | number)[][]; oppdatert: string } | undefined;
     const timer = data?.timer as (string | number)[][] | undefined;
     if (timer?.length) {
-      sisteVær.set(o.id, { data: { referansehoyde_m: data!.referansehoyde_m, timer }, oppdatert: Date.parse(String(data!.oppdatert)) });
-      if (Date.parse(String(data!.oppdatert)) > Date.now() - VÆR_FERSK_DØGN * 86400_000) friskVær.set(o.id, { referansehoyde_m: data!.referansehoyde_m, timer });
+      const oppdatert = Date.parse(String(data!.oppdatert));
+      const pakke = { referansehoyde_m: data!.referansehoyde_m, timer };
+      sisteVær.set(o.id, { data: pakke, oppdatert });
+      if (oppdatert > Date.now() - VÆR_FERSK_DØGN * 86400_000) friskVær.set(o.id, pakke);
+      lagreVærCache(o.id, pakke, oppdatert);
     }
     værFeilet.delete(o.id);
   } catch {
-    // uten nett eller database brukes den innebygde kopien (hvis den er fersk)
+    // uten nett eller database brukes lokal 48-timers cache eller den innebygde kopien (hvis den er fersk)
     værFeilet.add(o.id);
   }
   værSpurt.add(o.id);

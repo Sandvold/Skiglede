@@ -26,10 +26,10 @@ import { hentVarsel, lesVarselCache, type Varsel } from '@/data/varsel';
 import { usePremium } from '@/data/premium';
 import { osloDato, osloTs, timerI } from '@/data/tid';
 import { Loggkort } from '@/components/ski/loggkort';
-import { NØKKEL_BRUK_LAGER, NØKKEL_LAGER, NØKKEL_SKIPARK, NØKKEL_VALGTE, NØKKEL_VISNING, TOM_LISTE, useLagret, useStedData, type Ski } from '@/data/lagring';
+import { NØKKEL_BRUK_LAGER, NØKKEL_FAVORITTLØYPER, NØKKEL_LAGER, NØKKEL_SKIPARK, NØKKEL_VALGTE, NØKKEL_VISNING, TOM_LISTE, useLagret, useStedData, type FavorittLøype, type Ski } from '@/data/lagring';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { skrivFraKonto } from '@/data/lagring';
-import { SWIX, SYSTEMER, merkeAv, innkjøpsforslag, soneFor, soneVurdering, analyserSnø, produkt, byggMedLager, glideSystemFraLager, lagSeksjoner, forenklet, byggAlternativer, lagreSmøring, planTur, snøMedUnderlag, turMedUnderlag, medUnderlag, INGEN_UNDERLAG, type Underlag, vurderPåfylling, type SnøStatus, type Stabel, type Stil, type Vær } from '@/engine';
+import { SWIX, innkjøpsforslag, lommeTips, soneFor, soneVurdering, analyserSnø, produkt, byggMedLager, glideSystemFraLager, lagSeksjoner, forenklet, byggAlternativer, lagreSmøring, planTur, snøMedUnderlag, turMedUnderlag, medUnderlag, INGEN_UNDERLAG, type Underlag, vurderPåfylling, type SnøStatus, type Stabel, type Stil, type Vær } from '@/engine';
 
 /** Værtimer fra 3 t før start. Dekker været ikke starttiden (utdatert prognose), brukes siste timene i stedet for å krasje. */
 const vindu = (alle: Vær[], startTs: number): Vær[] => {
@@ -340,17 +340,46 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
   const minutter = Math.round((km / tempo[modus]) * 60);
   const stabelVisning = [...(enkel ? forenklet(vis) : vis).lag].filter((l) => !erGlidesone(l)); // første lag øverst, uten glider
   const glidesone = vis.lag.find(erGlidesone);
-  const dagensP = produkt(dagens(vis)?.produkt ?? '');
-  const smøreMerke = dagensP ? SYSTEMER[merkeAv(dagensP)].navn : sys.navn;
+  const lomme = useMemo(() => lommeTips(vis, r.snø.type, sys, lagerBruk), [vis, r.snø.type, sys, lagerBruk]);
+  const [delt, setDelt] = useState(false);
+  const [favLøyper, setFavLøyper] = useLagret<FavorittLøype[]>(NØKKEL_FAVORITTLØYPER, TOM_LISTE);
+  const erFavLøype = (id: string) => favLøyper.some((f) => f.omrade === område.id && f.id === id);
+  const veksleFavLøype = (l: { id: string; navn: string; lengde_m: number }) => {
+    const finnes = erFavLøype(l.id);
+    setFavLøyper(
+      finnes
+        ? favLøyper.filter((f) => !(f.omrade === område.id && f.id === l.id))
+        : [{ omrade: område.id, omradeNavn: område.navn, id: l.id, navn: l.navn, lengde_m: l.lengde_m }, ...favLøyper],
+    );
+  };
+  const favIderHer = useMemo(() => favLøyper.filter((f) => f.omrade === område.id).map((f) => f.id), [favLøyper, område.id]);
 
   const delSmøring = async () => {
-    const dagens_ = dagens(vis)?.produkt;
-    const tekst = `Smøring i dag på ${valgtLøype.navn} (${område.navn}): ${TYPE_NAVN[vis.type]}${dagens_ ? ` – ${dagens_}` : ''}. Sjekk smøretips for din løype i Skiglede: https://skiglede.sandvold.as`;
+    const tSnitt = r.tur.seksjoner.reduce((a, x) => a + x.tEff, 0) / (r.tur.seksjoner.length || 1);
+    const tTekst = `${tSnitt.toFixed(1).replace('.', ',')} °C`;
+    const dag = dagNavn(osloDato(dagIdx), dagIdx);
+    const lagDeler: string[] = [];
+    if (glidesone) lagDeler.push(`${glidesone.produkt} (glider)`);
+    for (const l of stabelVisning) {
+      const f = produkt(l.produkt)?.farge;
+      lagDeler.push(`${l.produkt}${f ? ` ${f}` : ''}${!enkel && l.antall ? ` (${l.antall})` : ''}`);
+    }
+    const linjer = [
+      `${valgtLøype.navn} (${område.navn}) · ${dag} kl. ${klokke(startTime)} · snø ca. ${tTekst}`,
+      `${TYPE_NAVN[vis.type]}: ${lagDeler.join(' · ')}`,
+      ...(lomme ? [`I lomma: ${lomme.bakglatt.split(' (')[0]} (bakglatt) / ${lomme.klabb.split(' (')[0]} (klabb)`] : []),
+      'https://skiglede.sandvold.as/app/',
+    ];
+    const tekst = linjer.join('\n');
     try {
       if (Platform.OS === 'web') {
         const nav = (globalThis as { navigator?: { share?: (d: object) => Promise<void>; clipboard?: { writeText: (t: string) => Promise<void> } } }).navigator;
-        if (nav?.share) await nav.share({ title: 'Skiglede', text: tekst, url: 'https://skiglede.sandvold.as' });
-        else await nav?.clipboard?.writeText(tekst);
+        if (nav?.share) await nav.share({ title: `Skiglede – ${valgtLøype.navn}`, text: tekst, url: 'https://skiglede.sandvold.as/app/' });
+        else if (nav?.clipboard) {
+          await nav.clipboard.writeText(tekst);
+          setDelt(true);
+          setTimeout(() => setDelt(false), 2000);
+        }
       } else {
         await Share.share({ message: tekst });
       }
@@ -367,10 +396,19 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
 
       <View style={styles.innhold}>
         {/* Tilbake og bytte av løype */}
-        <Pressable onPress={onTilbake} style={[styles.chip, { alignSelf: 'flex-start', backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
-          <Text style={{ color: theme.text, fontWeight: '700' }}>← Alle løyper</Text>
-        </Pressable>
-        <Loypevelger løyper={medSnø(LØYPER.filter((l) => !l.variantAv), område.id, snø)} valgt={gruppe} onVelg={onVelg} />
+        <View style={styles.rad}>
+          <Pressable onPress={onTilbake} accessibilityRole="button" style={[styles.chip, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
+            <Text style={{ color: theme.text, fontWeight: '700' }}>← Alle løyper</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => veksleFavLøype({ id: gruppe, navn: valgtLøype.navn, lengde_m: valgtLøype.lengde_m })}
+            accessibilityRole="button"
+            accessibilityLabel={erFavLøype(gruppe) ? 'Fjern fra favorittløyper' : 'Lagre som favorittløype'}
+            style={[styles.chip, { backgroundColor: erFavLøype(gruppe) ? theme.accentSoft : theme.backgroundElement, borderColor: erFavLøype(gruppe) ? theme.accent : theme.border }]}>
+            <Text style={{ color: erFavLøype(gruppe) ? theme.accent : theme.text, fontWeight: '700' }}>{erFavLøype(gruppe) ? '★ Favoritt' : '☆ Favoritt'}</Text>
+          </Pressable>
+        </View>
+        <Loypevelger løyper={medSnø(LØYPER.filter((l) => !l.variantAv), område.id, snø)} valgt={gruppe} onVelg={onVelg} favoritter={favIderHer} onFavoritt={veksleFavLøype} />
         {varianter.length > 1 && (
           <View style={styles.rad}>
             {varianter.map((v) => (
@@ -430,7 +468,7 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
               <Text style={{ color: theme.accent, fontWeight: '700' }}>{TYPE_NAVN[vis.type]}</Text>
             </View>
             <Pressable onPress={delSmøring} accessibilityRole="button" accessibilityLabel="Del smøringen" style={[styles.merke, { backgroundColor: theme.accentSoft }]}>
-              <Text style={{ color: theme.accent, fontWeight: '700' }}>Del</Text>
+              <Text style={{ color: theme.accent, fontWeight: '700' }}>{delt ? 'Kopiert!' : 'Del'}</Text>
             </Pressable>
           </View>
           <Pressable onPress={() => premium && setBrukLager(!brukLager)} style={styles.rad} accessibilityRole="checkbox" accessibilityState={{ checked: brukLager }}>
@@ -487,6 +525,13 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
               </View>
             ))}
           </View>
+          {lomme ? (
+            <View style={{ borderRadius: 14, borderWidth: 1, borderColor: theme.border, backgroundColor: theme.background, padding: Spacing.two, gap: 4 }}>
+              <ThemedText type="smallBold">Ta med i lomma</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary"><Text style={{ fontWeight: '700', color: theme.text }}>Ved bakglatt: </Text>{lomme.bakglatt}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary"><Text style={{ fontWeight: '700', color: theme.text }}>Ved klabb: </Text>{lomme.klabb}</ThemedText>
+            </View>
+          ) : null}
           {!enkel && vis.lag.some((l) => l.rolle === 'Dagens voks') ? <ThemedText type="small" themeColor="textSecondary">Tips: smør som en pyramide. Legg de første lagene lengst, og hvert lag litt kortere, så det blir tykkest under foten.</ThemedText> : null}
           {enkel && baseAnbefaling ? <ThemedText type="small" themeColor="textSecondary">Anbefaling: legg en base ({baseAnbefaling}) i bunn først, spesielt hvis du er usikker på smøring.</ThemedText> : null}
           {vis.alternativer?.map((a, i) => <ThemedText key={i} type="small" themeColor="textSecondary">Alternativ: {a}</ThemedText>)}
@@ -496,9 +541,6 @@ function DetaljMedVær({ løype: valgtLøype, liste, område, onVelg, onTilbake 
             </View>
           ))}
           </>)}
-          <ThemedText type="small" themeColor="textSecondary">
-            Utkast: temperaturområdene er hentet fra produsentene ({smøreMerke}), men tersklene i reglene er foreløpige og justeres mot erfaring.
-          </ThemedText>
         </Kort>
 
         <ThemedText type="small" themeColor="textSecondary">
@@ -704,6 +746,16 @@ function Oversikt({ område, liste, feil, prøvIgjen, onVelg, onVelgNabo, egne }
   const [boks, setBoks] = useState<KartBoks | null>(null);
   const naboer = useNaboløyper(område, useOmråder(), boks);
   const LØYPER = (liste ?? []).filter((l) => !l.variantAv);
+  const [favLøyper, setFavLøyper] = useLagret<FavorittLøype[]>(NØKKEL_FAVORITTLØYPER, TOM_LISTE);
+  const favIderHer = useMemo(() => favLøyper.filter((f) => f.omrade === område.id).map((f) => f.id), [favLøyper, område.id]);
+  const veksleFav = (l: { id: string; navn: string; lengde_m: number }) => {
+    const finnes = favLøyper.some((f) => f.omrade === område.id && f.id === l.id);
+    setFavLøyper(
+      finnes
+        ? favLøyper.filter((f) => !(f.omrade === område.id && f.id === l.id))
+        : [{ omrade: område.id, omradeNavn: område.navn, id: l.id, navn: l.navn, lengde_m: l.lengde_m }, ...favLøyper],
+    );
+  };
   return (
     <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ alignItems: 'center', paddingBottom: Spacing.six }}>
       <Hero />
@@ -712,7 +764,36 @@ function Oversikt({ område, liste, feil, prøvIgjen, onVelg, onVelgNabo, egne }
         <ThemedText themeColor="textSecondary">{LØYPER.length ? 'Trykk på en løype i kartet, eller velg fra lista.' : liste === null ? (feil ? 'Fikk ikke tak i løypene. Sjekk nettforbindelsen og prøv igjen.' : 'Henter løypene …') : 'Løypene for dette området er ikke lagt inn ennå. Kartet viser området.'}</ThemedText>
         {feil && liste === null ? <View style={styles.rad}><Chip aktiv={false} onPress={prøvIgjen}>↻ Prøv igjen</Chip></View> : null}
         <Oversiktskart key={område.id} løyper={LØYPER.map((l) => ({ id: l.id, navn: l.navn, punkter: l.oversikt }))} naboer={naboer} onBoks={setBoks} onVelgNabo={onVelgNabo} visning={område.visning} onVelg={onVelg} />
-        <Loypevelger løyper={medSnø(LØYPER, område.id, snø)} valgt={null} onVelg={onVelg} />
+        {favLøyper.length > 0 ? (
+          <View style={{ gap: 6 }}>
+            <ThemedText type="smallBold" themeColor="textSecondary" style={styles.etikett}>MINE FAVORITTLØYPER</ThemedText>
+            <View style={{ borderRadius: 16, borderWidth: 1, borderColor: theme.border, backgroundColor: theme.backgroundElement, overflow: 'hidden' }}>
+              {favLøyper.map((f) => (
+                <View key={`${f.omrade}:${f.id}`} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => (f.omrade === område.id ? onVelg(f.id) : onVelgNabo(f.omrade, f.id))}
+                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, paddingLeft: 14, paddingRight: 6 }}>
+                    <Text style={{ fontSize: 16, color: '#E5A100' }}>★</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ color: theme.text, fontSize: 16, fontWeight: '700' }} numberOfLines={1}>{f.navn}</Text>
+                      {f.omrade !== område.id ? <Text style={{ color: theme.textSecondary, fontSize: 12 }}>{f.omradeNavn}</Text> : null}
+                    </View>
+                    <Text style={{ color: theme.text, fontSize: 15, fontWeight: '700' }}>{(f.lengde_m / 1000).toFixed(1).replace('.', ',')} km</Text>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Fjern ${f.navn} fra favorittløyper`}
+                    onPress={() => setFavLøyper(favLøyper.filter((x) => !(x.omrade === f.omrade && x.id === f.id)))}
+                    style={{ paddingVertical: 12, paddingHorizontal: 12, minHeight: 44, justifyContent: 'center' }}>
+                    <Text style={{ color: theme.textSecondary, fontSize: 16 }}>✕</Text>
+                  </Pressable>
+                </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
+        <Loypevelger løyper={medSnø(LØYPER, område.id, snø)} valgt={null} onVelg={onVelg} favoritter={favIderHer} onFavoritt={veksleFav} />
         <EgneRuter mine={egne.mine} bruker={egne.bruker} område={område} onVelg={onVelg} />
         <ThemedText type="small" themeColor="textSecondary">Løypedata: Turrutebasen og Kartverket (CC BY 4.0) og © OpenStreetMap-bidragsytere (ODbL).</ThemedText>
       </View>
