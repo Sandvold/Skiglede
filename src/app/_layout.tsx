@@ -3,6 +3,7 @@ import { tellSide } from '@/data/telling';
 import { PremiumProvider } from '@/data/premium';
 import { useEffect } from 'react';
 import { startAnalytics } from '@/data/analytics';
+import { Samtykkebanner } from '@/components/ski/samtykke';
 import { hentRegler, useReglerVersjon } from '@/data/regler';
 import { Platform, ScrollView, Text, Pressable, useColorScheme } from 'react-native';
 
@@ -17,6 +18,7 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <PremiumProvider>
         <Slot key={reglerVersjon} />
+        <Samtykkebanner />
       </PremiumProvider>
     </ThemeProvider>
   );

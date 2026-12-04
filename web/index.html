@@ -21,5 +21,5 @@
 <main id="bounce"><h2>Du er logget inn</h2><p>Går tilbake til appen …</p><a class="k" id="a" href="#">Åpne Skiglede</a></main>
 <script>var m=location.search||'';if(/neon_auth_session_verifier/.test(m)){var t='skiglede://auth'+m;document.getElementById('landing').style.display='none';document.getElementById('bounce').style.display='block';document.getElementById('a').href=t;location.href=t;}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0CRMVVLLVF"></script>
-<script>if(!/neon_auth_session_verifier/.test(location.search)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-0CRMVVLLVF',{anonymize_ip:true});}</script>
+<script>if(!/neon_auth_session_verifier/.test(location.search)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{if(localStorage.getItem('skiglede.samtykke')==='ja')gtag('consent','update',{analytics_storage:'granted'})}catch(e){};gtag('js',new Date());gtag('config','G-0CRMVVLLVF',{anonymize_ip:true});}</script>
 </body></html>
