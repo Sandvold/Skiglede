@@ -1,4 +1,4 @@
-import { SWIX, glideFor, hardvoksFor, hardvoksForSnø, klisterFor, type Produkt, type Smøresystem } from './tabeller';
+import { SWIX, SYSTEMER, glideFor, hardvoksFor, hardvoksForSnø, klisterFor, merkeAv, produkt, type Produkt, type Smøresystem } from './tabeller';
 import type { Lag, Seksjon, SnøAnalyse, Stabel, Stil, Tur } from './typer';
 
 // Tidsgrenser for dekketrinn [Forslag, åpent punkt 2]
@@ -426,4 +426,57 @@ export function byggAlternativer(eier: Stil[], tur: Tur, snø: SnøAnalyse, seks
     if (grunn) ut.push({ stil: 'felle', stabel: byggFelle(tur, sys), grunn: `Felleski er et trygt valg i dag: ${grunn}.` });
   }
   return ut;
+}
+
+export type LommeTips = { bakglatt: string; klabb: string };
+
+/**
+ * «Ta med i lomma»-tips til festesmøring: ett varmere produkt hvis det blir bakglatt, og ett kaldere/dekke hvis det klabber.
+ * Bruker smørelageret først når det er aktivt, ellers merket til dagens smøring (standard Swix). Returnerer null for skøyting/felle/rubb.
+ */
+export function lommeTips(stabel: Stabel, snøType: 'ny' | 'omdannet', sys0: Smøresystem = SWIX, lager: string[] = []): LommeTips | null {
+  if (stabel.type !== 'hardvoks' && stabel.type !== 'klister') return null;
+  const dagLag = stabel.lag.find((l) => l.rolle === 'Dagens voks' || l.rolle === 'Dagens klister');
+  if (!dagLag) return null;
+  const cur = produkt(dagLag.produkt);
+  const sys = cur ? SYSTEMER[merkeAv(cur)] : sys0;
+  const mid = (p: Produkt) => (p.omr[0] + p.omr[1]) / 2;
+  const visNavn = (p: Produkt) => `${p.navn}${p.farge ? ` ${p.farge}` : ''}`;
+  const curMid = cur ? mid(cur) : -3;
+
+  const velg = (alle: Produkt[], retning: 'varmere' | 'kaldere'): Produkt | undefined => {
+    const sorter = (xs: Produkt[]) => [...xs].filter((p) => p.navn !== dagLag.produkt).sort((a, b) => mid(a) - mid(b));
+    const finn = (xs: Produkt[]) =>
+      retning === 'varmere'
+        ? sorter(xs).find((p) => mid(p) > curMid + 0.1)
+        : sorter(xs).reverse().find((p) => mid(p) < curMid - 0.1);
+    if (lager.length) {
+      const iLager = alle.filter((p) => lager.includes(p.navn));
+      const treff = finn(iLager);
+      if (treff) return treff;
+    }
+    return finn(alle);
+  };
+
+  if (stabel.type === 'hardvoks') {
+    const hListe = hardvoksForSnø(sys, snøType === 'omdannet');
+    const varmere = velg(hListe, 'varmere');
+    const kaldere = velg(hListe, 'kaldere');
+    return {
+      bakglatt: varmere ? `${visNavn(varmere)} (varmere, bedre feste)` : 'Kork og 1–2 ekstra lag under foten',
+      klabb: kaldere ? `${visNavn(kaldere)} (kaldere, legg tynt over)` : 'Skrape og kork',
+    };
+  }
+
+  // Klister: varmere klister ved bakglatt; kald hardvoks som dekke (eller kaldere klister) ved klabb
+  const varmereK = velg(sys.klister, 'varmere');
+  const hListe = hardvoksForSnø(sys, snøType === 'omdannet');
+  const kaldDekke =
+    (lager.length ? hListe.find((p) => lager.includes(p.navn) && p.omr[1] <= -2) : undefined) ??
+    hListe.find((p) => p.omr[0] <= -8 && p.omr[1] <= -2) ??
+    velg(sys.klister, 'kaldere');
+  return {
+    bakglatt: varmereK ? `${visNavn(varmereK)} (varmere klister)` : 'Litt tykkere lag i festesonen',
+    klabb: kaldDekke ? `${visNavn(kaldDekke)} + skrape (tynt dekke over klisteret)` : 'Skrape (fjern ising/klabb)',
+  };
 }
