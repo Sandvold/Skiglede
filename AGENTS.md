@@ -40,15 +40,31 @@ Docs: https://docs.expo.dev/eas/index.md
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
-## Parallelt arbeid (Claude og Antigravity jobber i samme repo)
+## Retningslinjer for agenter
 
-Flere agenter og Kristoffer selv endrer dette prosjektet samtidig. Følg alltid dette:
+Kristoffer jobber med flere agenter (Claude og Antigravity/Gemini) i samme repo, samtidig med seg selv. Svar og kommentarer på norsk.
 
-1. **Hent først:** kjør `git pull --rebase --autostash` før du begynner og igjen rett før du committer. Ikke jobb videre på en gammel kopi.
-2. **Små, ofte commits** med tydelig melding om hva som er endret og hvorfor. Commit og push så snart en bit er ferdig, så andre ser endringen.
-3. **Ikke overskriv andres arbeid:** aldri `git push --force`, `git reset --hard` eller `git checkout .` på filer du ikke selv har endret. Ved konflikt: les begge sidene og slå dem sammen, ikke velg en side blindt.
-4. **Hold deg til oppgaven din:** ikke formater om eller omstrukturer filer du ikke trenger å røre (det lager konflikter for den andre). Ikke endre samme fil som en annen agent jobber i uten å hente først.
-5. **Si fra om delte ting:** endringer i datamodell/Neon-tabeller, hemmeligheter, GitHub Actions, regelfiler (`docs/`), og alt som krever nytt native bygg eller OTA, skal stå i commit-meldingen og nevnes for Kristoffer.
-6. **Ingen nye bygg eller utgivelser uten at Kristoffer sier ja** (EAS-bygg, OTA til produksjon, innsending til App Store/Play).
-7. **Hemmeligheter:** aldri lim inn eller commit nøkler, tokens eller passord. Se dem ikke og skriv dem ikke ut.
-8. **Verifiser før du sier ferdig:** kjør tester/typesjekk, og sjekk at `git status` er ren og at push gikk gjennom (`git ls-remote origin main` mot `git rev-parse HEAD`).
+### Gren: alle jobber rett på `main`
+
+- Ingen egne `dev`-grener (`claude-dev`, `gemini-dev` og lignende finnes ikke). Commit og push rett til `main`. Går noe i stykker, reverterer vi etterpå.
+- Kortlevd gren bare for store eller risikable endringer. Merge og slett den samme dag.
+- Når Kristoffer har sagt «bygg» eller «publiser»: merk versjonen med en tag (for eksempel `v1.1`).
+
+### Parallelt arbeid
+
+1. **Hent først:** `git pull --rebase --autostash origin main` før du begynner og igjen rett før du committer og pusher.
+2. **Én agent per fil om gangen.** To agenter redigerer aldri samme fil samtidig. Er du usikker, hent og les siste commits, eller spør Kristoffer.
+3. **Små, hyppige commits** med tydelig melding om hva og hvorfor. Push så snart en bit er ferdig.
+4. **Ikke overskriv andres arbeid:** aldri `git push --force`, `git reset --hard` eller `git checkout .` på filer du ikke selv har endret. Ved konflikt: les begge sidene og slå dem sammen.
+5. **Hold deg til oppgaven:** ikke formater om eller omstrukturer filer du ikke trenger å røre.
+6. **Delte ting** (database, konfigurasjon, innloggingsoppsett, nye pakker): skriv det i commit-meldingen og si fra til Kristoffer, siden det kan kreve nytt bygg eller deploy.
+7. **Utgivelser og alt som koster penger eller byggkreditter** (bygg, innsending til butikk, deploy): ikke start uten at Kristoffer sier ja.
+8. **Hemmeligheter:** aldri lim inn, les opp eller commit nøkler, tokens, passord eller nøkkelfiler.
+9. **Verifiser før du sier ferdig:** kjør tester/typesjekk som finnes, sjekk at `git status` er ren og at pushen gikk gjennom (`git ls-remote origin main` mot `git rev-parse HEAD`).
+
+### Prosjektspesifikt (Skiglede)
+
+- **Tester og kontroller:** `npm test`, `npm run kontroller` og `npx tsc --noEmit`.
+- **Nettside og deploy:** GitHub Pages på grenen `gh-pages` (`https://skiglede.sandvold.as/app/`, publisert via `scripts/deploy_pages.sh`; `gh-pages` skal aldri slettes). Netlify bygger fra `main` (styrt av `netlify.toml`).
+- **Skybygg og butikk:** EAS (`eas.json`, `app.json`) og GitHub Actions (`play.yml`, `asc.yml`) – kjøres kun når Kristoffer sier ja.
+- **Delte filer/ressurser:** `db/schema.sql` (Neon), `docs/regelspesifikasjon.md`, `app.json`, `package.json`, `.github/workflows/*` og `src/data/omrader.sql` / `src/data/trails*.json`.
