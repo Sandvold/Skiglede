@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       kommando:
-        description: 'status | hent | tekster | appinfo | skjermbilder | bygg | ny-versjon'
+        description: 'status | hent | tekster | appinfo | skjermbilder | slett-skjermbildesett | bygg | ny-versjon'
         default: status
       argumenter:
         description: 'Argumenter, f.eks. "1.0.1" eller "1.0.1 asc/tekster-1.0.1.json"'

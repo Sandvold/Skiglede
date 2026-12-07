@@ -8,6 +8,7 @@
 //   tekster <versjon> <fil.json>             oppdater tekster (description, keywords, whatsNew, promotionalText, marketingUrl, supportUrl)
 //   appinfo <fil.json>                       oppdater navn og undertittel (name, subtitle)
 //   skjermbilder <versjon> <visningstype> <mappe> [--erstatt]   last opp PNG/JPG fra mappen (sortert på filnavn)
+//   slett-skjermbildesett <versjon> <visningstype>   slett hele skjermbildesettet (f.eks. gammelt APP_IPHONE_61)
 //   bygg <versjon> <byggnummer>              velg bygg for versjonen
 //   ny-versjon <versjon>                     lag ny versjon (manuell utgivelse)
 // Innsending til review gjøres ikke her.
@@ -157,7 +158,19 @@ async function nyVersjon(v) {
   console.log('versjon laget');
 }
 
+async function slettSett(v, type) {
+  const { ver, rad } = await lokalisering(v);
+  if (!redigerbar(ver.attributes.appStoreState)) throw new Error(`Versjon ${v} er ${ver.attributes.appStoreState} og kan ikke redigeres`);
+  const sett = await les(`appStoreVersionLocalizations/${rad.id}/appScreenshotSets`);
+  const s = sett.data.find((x) => x.attributes.screenshotDisplayType === type);
+  if (!s) throw new Error(`Fant ikke skjermbildesettet ${type} på versjon ${v}`);
+  for (const g of (await les(`appScreenshotSets/${s.id}/appScreenshots`)).data) { console.log('sletter ' + g.attributes.fileName); if (SKRIV) await api('DELETE', `appScreenshots/${g.id}`); }
+  if (!SKRIV) return tørr('ingenting slettet');
+  await api('DELETE', `appScreenshotSets/${s.id}`);
+  console.log(`settet ${type} er slettet fra versjon ${v}`);
+}
+
 const [kommando, ...rest] = args;
-const tabell = { status: () => status(), hent: () => hent(rest[0]), tekster: () => tekster(rest[0], rest[1]), appinfo: () => appinfo(rest[0]), skjermbilder: () => skjermbilder(rest[0], rest[1], rest[2]), bygg: () => bygg(rest[0], rest[1]), 'ny-versjon': () => nyVersjon(rest[0]) };
+const tabell = { status: () => status(), hent: () => hent(rest[0]), tekster: () => tekster(rest[0], rest[1]), appinfo: () => appinfo(rest[0]), 'slett-skjermbildesett': () => slettSett(rest[0], rest[1]), skjermbilder: () => skjermbilder(rest[0], rest[1], rest[2]), bygg: () => bygg(rest[0], rest[1]), 'ny-versjon': () => nyVersjon(rest[0]) };
 if (!tabell[kommando || 'status']) { console.error('Ukjent kommando: ' + kommando); process.exit(1); }
 try { await tabell[kommando || 'status'](); } catch (e) { console.error('FEIL: ' + e.message.replace(/Bearer [\w.-]+/g, 'Bearer ***')); process.exit(1); }
