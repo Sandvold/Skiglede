@@ -1,6 +1,6 @@
 // Google Play Developer API for Skiglede. Bruk: node scripts/play.mjs <kommando> [argumenter] [--skriv]
 // Nøkkelen (JSON for tjenestekonto) kommer fra miljøvariabelen PLAY_SA_JSON (GitHub-hemmelighet) og skrives aldri ut.
-// Uten --skriv gjøres ingen endringer. Bygg lastes ikke opp her (det gjør EAS).
+// Uten --skriv gjøres ingen endringer.
 //
 // Kommandoer:
 //   abonnement                           abonnement (Premium/Pro) som finnes i Play Console
@@ -8,6 +8,7 @@
 //   bildeurler [språk]                   offentlige adresser til oppføringens bilder
 //   hent                                 butikktekster per språk
 //   tekster <fil.json> [språk]           oppdater title, shortDescription, fullDescription (standard språk: no-NO)
+//   bunt <url til .aab på expo.dev> <spor> [status] [notatfil.txt]   last opp bygget og lag en utgivelse (standard status: draft = utkast, ingen utrulling)
 //   skjermbilder <type> <mappe> [språk]  type: phoneScreenshots | sevenInchScreenshots | tenInchScreenshots | featureGraphic | icon; erstatter eksisterende
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -49,6 +50,25 @@ async function medEdit(f, commit) {
 }
 
 const kommandoer = {
+  async bunt(url, spor = 'production', status = 'draft', notatfil) {
+    if (!/^https:\/\/expo\.dev\/artifacts\/eas\/[\w-]+\.aab$/.test(url || '')) throw new Error('Gi adressen til en .aab fra expo.dev/artifacts/eas/');
+    if (!['draft', 'completed'].includes(status)) throw new Error('status må være draft eller completed');
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('Nedlasting feilet: HTTP ' + r.status);
+    const data = Buffer.from(await r.arrayBuffer());
+    console.log(`lastet ned ${(data.length / 1048576).toFixed(1)} MB; spor ${spor}, status ${status}`);
+    if (!SKRIV) return console.log('tørrkjøring: ingenting lastet opp (bruk --skriv)');
+    const notater = notatfil ? readFileSync(notatfil, 'utf8').trim() : '';
+    await medEdit(async (id) => {
+      const b = await api('POST', `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${PAKKE}/edits/${id}/bundles?uploadType=media`, data, 'application/octet-stream');
+      console.log('bunt lastet opp, versionCode ' + b.versionCode);
+      const rel = { name: `${b.versionCode}`, versionCodes: [String(b.versionCode)], status, ...(notater ? { releaseNotes: [{ language: 'no-NO', text: notater }] } : {}) };
+      const nå = await api('GET', `edits/${id}/tracks/${spor}`).catch(() => ({ releases: [] }));
+      const beholdt = (nå.releases ?? []).filter((x) => !(x.versionCodes ?? []).includes(String(b.versionCode)) && x.status !== 'draft');
+      await api('PUT', `edits/${id}/tracks/${spor}`, { track: spor, releases: [...beholdt, rel] });
+      console.log(`utgivelse lagt på spor ${spor} som ${status}`);
+    }, true);
+  },
   async status() {
     await medEdit(async (id) => {
       const t = await api('GET', `edits/${id}/tracks`);

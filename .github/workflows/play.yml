@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       kommando:
-        description: 'status | hent | tekster | skjermbilder'
+        description: 'status | hent | tekster | skjermbilder | bunt'
         default: status
       argumenter:
         description: 'Argumenter, f.eks. "asc/play-tekster.json"'
