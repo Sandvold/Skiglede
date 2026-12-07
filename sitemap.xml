@@ -17,6 +17,7 @@
   <url><loc>https://skiglede.sandvold.as/omrade/bjornasen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/blafjellhuken/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/blakollkoia/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/bodomarka/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/bolsrudasen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/bossvika/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/bottsaetri/</loc></url>
@@ -30,6 +31,7 @@
   <url><loc>https://skiglede.sandvold.as/omrade/brutjernskoia/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/bubakken/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/buhovda/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/bykle/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/balhammaren/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/batsfjord/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/baerumsmarka/</loc></url>
@@ -137,10 +139,12 @@
   <url><loc>https://skiglede.sandvold.as/omrade/hita/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/hjellhoi/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/hol/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/hole/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/holeberg/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/holseter/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/homvassheia/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/hornindal-skisenter/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/horten/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/hovden/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/hustveitasen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/hatveitgrendi/</loc></url>
@@ -158,6 +162,7 @@
   <url><loc>https://skiglede.sandvold.as/omrade/jakobsasen-hyttegrend/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/jarnsverknausen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/jennvollasen/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/jessheim/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/julvollhytta/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/kaldasen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/kaltbergtarnet/</loc></url>
@@ -314,14 +319,6 @@
   <url><loc>https://skiglede.sandvold.as/omrade/skarpasen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/skarslia/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/skihytta/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-59-09-9-68/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-59-12-9-67/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-59-36-7-33/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-59-41-10-44/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-60-10-10-26/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-60-15-11-19/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-67-30-14-54/</loc></url>
-  <url><loc>https://skiglede.sandvold.as/omrade/skiomrade-68-44-17-49/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/skirvedalen-fjellstove/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/skjotingen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/skodan/</loc></url>
@@ -370,6 +367,7 @@
   <url><loc>https://skiglede.sandvold.as/omrade/storsten/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/strandafjellet-skisenter/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/strandagutten/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/stridsklev/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/sundmyr/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/surenasen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/svana/</loc></url>
@@ -406,6 +404,7 @@
   <url><loc>https://skiglede.sandvold.as/omrade/tveit/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/tverrfjellet/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/tammastjonna/</loc></url>
+  <url><loc>https://skiglede.sandvold.as/omrade/tottadalen/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/ufohytta/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/urdin/</loc></url>
   <url><loc>https://skiglede.sandvold.as/omrade/valdskra/</loc></url>
