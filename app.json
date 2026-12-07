@@ -2,7 +2,7 @@
   "expo": {
     "name": "Skiglede",
     "slug": "skiglede",
-    "version": "1.0.1",
+    "version": "1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "skiglede",
@@ -11,7 +11,7 @@
       "bundleIdentifier": "no.sandvold.skiglede",
       "icon": "./assets/images/icon.png",
       "supportsTablet": true,
-      "buildNumber": "8",
+      "buildNumber": "9",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -25,7 +25,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "no.sandvold.skiglede",
-      "versionCode": 6
+      "versionCode": 7
     },
     "web": {
       "output": "static",
