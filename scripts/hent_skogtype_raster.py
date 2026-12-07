@@ -79,6 +79,7 @@ def main():
                 continue
             for p, v in zip(t['punkter'], k):
                 del p[5:]; p.append(v)
+                if v > 0: p[4] = 1  # AR5 sier skog: det gamle skogfeltet skal samsvare
             endret = True; gjort += 1
         if endret:
             tmp = f + '.tmp'
