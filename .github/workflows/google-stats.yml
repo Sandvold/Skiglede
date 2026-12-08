@@ -1,0 +1,28 @@
+name: Hent Analytics og Search Console
+
+# Henter tall for skiglede.sandvold.as fra Google Analytics 4 og Search Console og lagrer dem i Neon (tabellen ekstern_stats), slik at /stats/ kan vise dem.
+# Krever hemmelighetene GOOGLE_SA_JSON (nøkkel for tjenestekonto) og DATABASE_URL (finnes fra før).
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Hent tall
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          npm install --no-save --no-package-lock pg
+          node scripts/google-stats.mjs

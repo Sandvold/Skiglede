@@ -20,6 +20,11 @@ type Stats = {
   appvisninger: { dag: string; antall: number }[];
 };
 
+type GaData = { feil?: string; per_dag: { dag: string; brukere: number; okter: number; visninger: number }[]; kilder: { kilde: string; okter: number; brukere: number }[]; sider: { side: string; visninger: number; brukere: number }[] };
+type ScRad = { klikk: number; visninger: number; ctr: number; posisjon: number };
+type ScData = { feil?: string; site: string; per_dag: ({ dag: string } & ScRad)[]; sok: ({ sok: string } & ScRad)[]; sider: ({ side: string } & ScRad)[] };
+type Ekstern = { ga?: { hentet: string; data: GaData }; sc?: { hentet: string; data: ScData } };
+
 const PERIODER = [7, 30, 90] as const;
 const tidTekst = (iso: string) =>
   new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' }).format(Date.parse(iso));
@@ -31,6 +36,7 @@ export default function StatsSide() {
   const { klar, bruker } = usePremium();
   const [dager, setDager] = useState<number>(30);
   const [data, setData] = useState<Stats | null>(null);
+  const [ekstern, setEkstern] = useState<Ekstern>({});
   const [laster, setLaster] = useState(false);
   const [feil, setFeil] = useState('');
   const [ikkeAdmin, setIkkeAdmin] = useState(false);
@@ -44,6 +50,8 @@ export default function StatsSide() {
       const { data: d, error } = await neon().rpc('stats_besok', { p_dager: dager });
       if (error) throw error;
       setData(d as Stats);
+      const ext = await neon().rpc('stats_ekstern');
+      if (!ext.error && ext.data) setEkstern(ext.data as Ekstern);
     } catch (e) {
       const m = String((e as Error)?.message ?? e);
       if (/ikke admin/i.test(m)) setIkkeAdmin(true);
@@ -164,9 +172,47 @@ export default function StatsSide() {
                   <ThemedText type="small" themeColor="textSecondary">Visninger inne i appen (den eldre telleren): {data.appvisninger.reduce((s, r) => s + r.antall, 0)}</ThemedText>
                 </Kort>
 
-                <Kort>
-                  <Text style={[styles.h3, { color: theme.text }]}>Google Analytics</Text>
-                  <ThemedText type="small" themeColor="textSecondary">Kobles på her når Analytics-API-et er satt opp (måle-ID G-0CRMVVLLVF).</ThemedText>
+                <Kort style={{ gap: 6 }}>
+                  <Text style={[styles.h3, { color: theme.text }]}>Google Analytics (siste 30 dager)</Text>
+                  {!ekstern.ga ? <ThemedText type="small" themeColor="textSecondary">Ikke hentet ennå. Jobben «Hent Analytics og Search Console» kjører daglig i GitHub.</ThemedText> : ekstern.ga.data.feil ? (
+                    <ThemedText type="small" style={{ color: '#C0392B' }}>Feil ved henting: {ekstern.ga.data.feil}</ThemedText>
+                  ) : (
+                    <>
+                      <View style={styles.rad}>
+                        <Boks tittel="Brukere" verdi={ekstern.ga.data.per_dag.reduce((s, r) => s + r.brukere, 0)} />
+                        <Boks tittel="Økter" verdi={ekstern.ga.data.per_dag.reduce((s, r) => s + r.okter, 0)} />
+                        <Boks tittel="Sidevisninger" verdi={ekstern.ga.data.per_dag.reduce((s, r) => s + r.visninger, 0)} />
+                      </View>
+                      {ekstern.ga.data.kilder.map((r) => (
+                        <View key={r.kilde} style={[styles.tabellRad, { borderTopColor: theme.backgroundSelected }]}>
+                          <ThemedText type="small" style={{ flex: 1 }}>{r.kilde}</ThemedText>
+                          <ThemedText type="small">{r.okter} økter</ThemedText>
+                        </View>
+                      ))}
+                      <ThemedText type="small" themeColor="textSecondary">Hentet {tidTekst(ekstern.ga.hentet)}. Analytics teller bare de som har sagt ja til informasjonskapsler, så tallene er lavere enn egen telling over.</ThemedText>
+                    </>
+                  )}
+                </Kort>
+
+                <Kort style={{ gap: 6 }}>
+                  <Text style={[styles.h3, { color: theme.text }]}>Google-søk (Search Console)</Text>
+                  {!ekstern.sc ? <ThemedText type="small" themeColor="textSecondary">Ikke hentet ennå.</ThemedText> : ekstern.sc.data.feil ? (
+                    <ThemedText type="small" style={{ color: '#C0392B' }}>Feil ved henting: {ekstern.sc.data.feil}</ThemedText>
+                  ) : (
+                    <>
+                      <View style={styles.rad}>
+                        <Boks tittel="Klikk fra søk" verdi={ekstern.sc.data.per_dag.reduce((s, r) => s + r.klikk, 0)} />
+                        <Boks tittel="Visninger i søk" verdi={ekstern.sc.data.per_dag.reduce((s, r) => s + r.visninger, 0)} />
+                      </View>
+                      {ekstern.sc.data.sok.map((r) => (
+                        <View key={r.sok} style={[styles.tabellRad, { borderTopColor: theme.backgroundSelected }]}>
+                          <ThemedText type="small" style={{ flex: 1 }}>{r.sok}</ThemedText>
+                          <ThemedText type="small">{r.klikk} klikk · {r.visninger} vis. · pos. {String(r.posisjon).replace('.', ',')}</ThemedText>
+                        </View>
+                      ))}
+                      <ThemedText type="small" themeColor="textSecondary">Hentet {tidTekst(ekstern.sc.hentet)}. Search Console henger 2 dager etter.</ThemedText>
+                    </>
+                  )}
                 </Kort>
               </>
             ) : null}
