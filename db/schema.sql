@@ -182,3 +182,8 @@ AS $$ select exists (select 1 from public.loype l where abs((l.start->>1)::float
 CREATE OR REPLACE FUNCTION public.bruker_rute_sjekk()
  RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
 AS $$ begin if new.navn is null or length(btrim(new.navn)) = 0 then raise exception 'Ruten må ha et navn.'; end if; if length(new.navn) > 80 then raise exception 'Navnet kan ha opptil 80 tegn.'; end if; if tg_op = 'INSERT' and (select count(*) from public.bruker_rute where user_id = new.user_id) >= 50 then raise exception 'Du kan ha opptil 50 egne ruter. Slett noen først.'; end if; if new.delt and not public.er_kjent_utfartssted(new.start_lat, new.start_lon) then raise exception 'Ruten kan bare deles når den starter ved et kjent utfartssted. Den kan lagres privat.'; end if; return new; end $$;
+
+-- Besøkslogg (7. des 2026): anonym, uten cookies/IP/bruker-ID. Skrives bare via logg_besok(...) (security definer, anonymous + authenticated),
+-- leses bare via stats_besok(p_dager) (security definer, kun admin). Tabellen har RLS uten policyer og alle rettigheter trukket tilbake.
+-- CREATE TABLE besok (id bigint identity PK, tid timestamptz default now(), sti text, kilde text, medium text, kampanje text, innhold text, referrer text, fbclid boolean, enhet text);
+-- Klienter: web/besok.js (forside, områdesider, /go/ios og /go/android), src/data/telling.ts (appen), admin-siden src/app/stats.tsx (nås på /stats/).

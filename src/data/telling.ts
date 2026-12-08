@@ -34,4 +34,28 @@ export function tellSide(side: string): void {
     return;
   }
   rpcAnonymt('tell_side', { p_side: side }).catch(() => undefined);
+  loggBesok();
+}
+
+let besokSendt = false;
+/** Logger inngangen til appen én gang per økt: sti, utm-parametre, fbclid og henviser-vert. Ingen cookies, IP eller bruker-ID. */
+function loggBesok(): void {
+  if (besokSendt) return;
+  besokSendt = true;
+  try {
+    const g = globalThis as { location?: { pathname?: string; search?: string }; document?: { referrer?: string }; navigator?: { userAgent?: string }; sessionStorage?: Storage };
+    if (g.sessionStorage?.getItem('skiglede.besok.app')) return;
+    g.sessionStorage?.setItem('skiglede.besok.app', '1');
+    const p = new URLSearchParams(g.location?.search ?? '');
+    let ref = '';
+    try { ref = g.document?.referrer ? new URL(g.document.referrer).hostname : ''; } catch { ref = ''; }
+    const u = g.navigator?.userAgent ?? '';
+    const enhet = /iPad|Tablet/i.test(u) ? 'nettbrett' : /Mobi|Android|iPhone/i.test(u) ? 'mobil' : 'pc';
+    rpcAnonymt('logg_besok', {
+      p_sti: g.location?.pathname || '/', p_source: p.get('utm_source') ?? '', p_medium: p.get('utm_medium') ?? '', p_kampanje: p.get('utm_campaign') ?? '',
+      p_innhold: p.get('utm_content') ?? '', p_ref: ref, p_fbclid: p.has('fbclid'), p_enhet: enhet,
+    }).catch(() => undefined);
+  } catch {
+    /* ignoreres */
+  }
 }
