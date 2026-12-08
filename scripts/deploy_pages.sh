@@ -15,12 +15,13 @@ touch "$TMP/.nojekyll"
 cp web/index.html "$TMP/index.html"
 cp web/besok.js "$TMP/besok.js"
 # Korte lenker som teller klikk (/go/ios, /go/android) og /stats/ (sender videre til admin-siden i appen)
-rm -rf "$TMP/go" "$TMP/stats"
+rm -rf "$TMP/go" "$TMP/fb" "$TMP/stats"
 cp -r web/go "$TMP/go"
+cp -r web/fb "$TMP/fb"
 cp -r web/stats "$TMP/stats"
 # Områdesidene (/omrade/, sitemap) lages daglig av .github/workflows/oppdater-seo.yml. Her bare om de mangler.
 [ -d "$TMP/omrade" ] || python3 scripts/bygg_seo_sider.py "$TMP"
-printf 'User-agent: *\nDisallow: /go/\nDisallow: /stats/\nAllow: /\nSitemap: https://skiglede.sandvold.as/sitemap.xml\n' > "$TMP/robots.txt"
+printf 'User-agent: *\nDisallow: /go/\nDisallow: /fb/\nDisallow: /stats/\nAllow: /\nSitemap: https://skiglede.sandvold.as/sitemap.xml\n' > "$TMP/robots.txt"
 cd "$TMP"
 git add -A
 if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
