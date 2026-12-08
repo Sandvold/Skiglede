@@ -20,9 +20,11 @@ type Stats = {
   appvisninger: { dag: string; antall: number }[];
 };
 
-type GaData = { feil?: string; per_dag: { dag: string; brukere: number; okter: number; visninger: number }[]; kilder: { kilde: string; okter: number; brukere: number }[]; sider: { side: string; visninger: number; brukere: number }[] };
+type GaData = { feil?: string; per_dag: { dag: string; brukere: number; okter: number; visninger: number }[]; kilder: { kilde: string; okter: number; brukere: number }[]; sider: { side: string; visninger: number; brukere: number }[]; land?: Gr[]; byer?: Gr[]; enheter?: Gr[]; ny_gjenbruk?: Gr[]; nedlastinger?: { navn: string; antall: number }[]; aktive_na?: number };
+type Gr = { navn: string; okter: number; brukere: number };
+type ScGr = { navn: string } & ScRad;
 type ScRad = { klikk: number; visninger: number; ctr: number; posisjon: number };
-type ScData = { feil?: string; site: string; per_dag: ({ dag: string } & ScRad)[]; sok: ({ sok: string } & ScRad)[]; sider: ({ side: string } & ScRad)[] };
+type ScData = { feil?: string; site: string; per_dag: ({ dag: string } & ScRad)[]; sok: ({ sok: string } & ScRad)[]; sider: ({ side: string } & ScRad)[]; lav_ctr?: ({ sok: string } & ScRad)[]; omrader?: ({ side: string } & ScRad)[]; land?: ScGr[]; enheter?: ScGr[]; sitemaps?: { side: string; sendt: number; indeksert: number; feil: number; advarsler: number; sist: string | null }[] };
 type Ekstern = { ga?: { hentet: string; data: GaData }; sc?: { hentet: string; data: ScData } };
 
 const PERIODER = [7, 30, 90] as const;
@@ -189,6 +191,12 @@ export default function StatsSide() {
                           <ThemedText type="small">{r.okter} økter</ThemedText>
                         </View>
                       ))}
+                      <Gruppe tittel="Aktive akkurat nå" rader={[[String(ekstern.ga.data.aktive_na ?? 0), '']]} />
+                      <Gruppe tittel="Nedlastingsknapper (klikk)" rader={(ekstern.ga.data.nedlastinger ?? []).map((r) => [r.navn === 'ios' ? 'App Store' : r.navn === 'android' ? 'Google Play' : r.navn, String(r.antall)])} tom="Ingen klikk ennå (krever samtykke til informasjonskapsler)." />
+                      <Gruppe tittel="Land" rader={(ekstern.ga.data.land ?? []).map((r) => [r.navn, `${r.okter} økter`])} />
+                      <Gruppe tittel="By" rader={(ekstern.ga.data.byer ?? []).map((r) => [r.navn, `${r.okter} økter`])} />
+                      <Gruppe tittel="Enhet" rader={(ekstern.ga.data.enheter ?? []).map((r) => [r.navn, `${r.okter} økter`])} />
+                      <Gruppe tittel="Nye mot tilbakevendende" rader={(ekstern.ga.data.ny_gjenbruk ?? []).map((r) => [r.navn, `${r.brukere} brukere`])} />
                       <ThemedText type="small" themeColor="textSecondary">Hentet {tidTekst(ekstern.ga.hentet)}. Analytics teller bare de som har sagt ja til informasjonskapsler, så tallene er lavere enn egen telling over.</ThemedText>
                     </>
                   )}
@@ -210,6 +218,11 @@ export default function StatsSide() {
                           <ThemedText type="small">{r.klikk} klikk · {r.visninger} vis. · pos. {String(r.posisjon).replace('.', ',')}</ThemedText>
                         </View>
                       ))}
+                      <Gruppe tittel="Mange visninger, få klikk (forbedre tittel/beskrivelse)" rader={(ekstern.sc.data.lav_ctr ?? []).map((r) => [r.sok, `${r.visninger} vis. · ${String(r.ctr).replace('.', ',')} % · pos. ${String(r.posisjon).replace('.', ',')}`])} tom="Ingen ennå." />
+                      <Gruppe tittel="Områdesider i søk" rader={(ekstern.sc.data.omrader ?? []).map((r) => [r.side.replace(/^https?:\/\/[^/]+/, ''), `${r.klikk} klikk · ${r.visninger} vis.`])} tom="Ingen områdesider i søk ennå." />
+                      <Gruppe tittel="Land" rader={(ekstern.sc.data.land ?? []).map((r) => [r.navn.toUpperCase(), `${r.klikk} klikk · ${r.visninger} vis.`])} />
+                      <Gruppe tittel="Enhet" rader={(ekstern.sc.data.enheter ?? []).map((r) => [r.navn.toLowerCase(), `${r.klikk} klikk · ${r.visninger} vis.`])} />
+                      <Gruppe tittel="Sitemap (sendt inn / indeksert)" rader={(ekstern.sc.data.sitemaps ?? []).map((r) => [r.side.replace(/^https?:\/\/[^/]+/, ''), `${r.sendt} / ${r.indeksert}${r.feil ? ` · ${r.feil} feil` : ''}`])} tom="Ingen sitemap sendt inn i Search Console ennå." />
                       <ThemedText type="small" themeColor="textSecondary">Hentet {tidTekst(ekstern.sc.hentet)}. Search Console henger 2 dager etter.</ThemedText>
                     </>
                   )}
@@ -220,6 +233,23 @@ export default function StatsSide() {
         )}
       </View>
     </ScrollView>
+  );
+}
+
+function Gruppe({ tittel, rader, tom }: { tittel: string; rader: [string, string][]; tom?: string }) {
+  const theme = useTheme();
+  if (rader.length === 0 && !tom) return null;
+  return (
+    <View style={{ gap: 4, marginTop: 8 }}>
+      <Text style={[styles.h3, { color: theme.text, fontSize: 14 }]}>{tittel}</Text>
+      {rader.length === 0 ? <ThemedText type="small" themeColor="textSecondary">{tom}</ThemedText> : null}
+      {rader.map(([a, b], i) => (
+        <View key={i} style={[styles.tabellRad, { borderTopColor: theme.backgroundSelected }]}>
+          <ThemedText type="small" style={{ flex: 1 }}>{a}</ThemedText>
+          {b ? <ThemedText type="small">{b}</ThemedText> : null}
+        </View>
+      ))}
+    </View>
   );
 }
 

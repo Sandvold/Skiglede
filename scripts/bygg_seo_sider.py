@@ -32,7 +32,7 @@ HEAD = '''<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name=
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});try{{if(localStorage.getItem('skiglede.samtykke')==='ja')gtag('consent','update',{{analytics_storage:'granted'}})}}catch(e){{}};gtag('js',new Date());gtag('config','{ga}',{{anonymize_ip:true}});</script>
 <script src="/besok.js"></script>
 </head><body><main>'''
-CTA = '<p><a class="k" href="/app/">Åpne Skiglede (nett)</a><a class="k s" href="https://apps.apple.com/no/app/skiglede/id6837495352">App Store</a></p>'
+CTA = '<p><a class="k" href="/app/">Åpne Skiglede (nett)</a><a class="k s" href="/go/ios/" onclick="window.gtag&&gtag(\'event\',\'last_ned_ios\')">App Store</a><a class="k s" href="/go/android/" onclick="window.gtag&&gtag(\'event\',\'last_ned_android\')">Google Play</a></p>'
 
 def side(t, d, u, body, ld=''):
     return HEAD.format(t=html.escape(t), d=html.escape(d), u=u, ld=ld, ga=GA) + body + '</main></body></html>'

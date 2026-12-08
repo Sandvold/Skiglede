@@ -35,34 +35,64 @@ async function post(url, tok, body) {
 }
 
 async function ga(tok) {
-  const url = `https://analyticsdata.googleapis.com/v1beta/properties/${GA_PROPERTY}:runReport`;
+  const base = `https://analyticsdata.googleapis.com/v1beta/properties/${GA_PROPERTY}`;
+  const url = `${base}:runReport`;
   const dateRanges = [{ startDate: '30daysAgo', endDate: 'today' }];
   const rad = (j) => (j.rows ?? []).map((r) => [...r.dimensionValues.map((d) => d.value), ...r.metricValues.map((m) => Number(m.value))]);
   const metrics = [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }];
-  const [dag, kilde, side] = await Promise.all([
+  const topp = (dim, metric = 'sessions', limit = 10) => post(url, tok, { dateRanges, dimensions: dim.map((name) => ({ name })), metrics: [{ name: metric }, { name: 'activeUsers' }], orderBys: [{ metric: { metricName: metric }, desc: true }], limit });
+  const [dag, kilde, side, land, by, enhet, nyGammel, nedlast, nå] = await Promise.all([
     post(url, tok, { dateRanges, dimensions: [{ name: 'date' }], metrics, orderBys: [{ dimension: { dimensionName: 'date' } }] }),
-    post(url, tok, { dateRanges, dimensions: [{ name: 'sessionSourceMedium' }], metrics: [{ name: 'sessions' }, { name: 'activeUsers' }], orderBys: [{ metric: { metricName: 'sessions' }, desc: true }], limit: 15 }),
-    post(url, tok, { dateRanges, dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 15 }),
+    topp(['sessionSourceMedium'], 'sessions', 15),
+    topp(['pagePath'], 'screenPageViews', 15),
+    topp(['country']),
+    topp(['city']),
+    topp(['deviceCategory', 'operatingSystem']),
+    topp(['newVsReturning']),
+    post(url, tok, { dateRanges, dimensions: [{ name: 'eventName' }], metrics: [{ name: 'eventCount' }], dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: ['last_ned_ios', 'last_ned_android'] } } } }),
+    post(`${base}:runRealtimeReport`, tok, { metrics: [{ name: 'activeUsers' }] }),
   ]);
-  return { property: GA_PROPERTY, per_dag: rad(dag).map(([d, brukere, okter, visninger]) => ({ dag: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, brukere, okter, visninger })),
-    kilder: rad(kilde).map(([k, okter, brukere]) => ({ kilde: k, okter, brukere })), sider: rad(side).map(([s, visninger, brukere]) => ({ side: s, visninger, brukere })) };
+  return { property: GA_PROPERTY,
+    per_dag: rad(dag).map(([d, brukere, okter, visninger]) => ({ dag: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, brukere, okter, visninger })),
+    kilder: rad(kilde).map(([k, okter, brukere]) => ({ kilde: k, okter, brukere })),
+    sider: rad(side).map(([s, visninger, brukere]) => ({ side: s, visninger, brukere })),
+    land: rad(land).map(([k, okter, brukere]) => ({ navn: k, okter, brukere })),
+    byer: rad(by).map(([k, okter, brukere]) => ({ navn: k, okter, brukere })),
+    enheter: rad(enhet).map(([k, os, okter, brukere]) => ({ navn: `${k} ${os}`, okter, brukere })),
+    ny_gjenbruk: rad(nyGammel).map(([k, okter, brukere]) => ({ navn: k, okter, brukere })),
+    nedlastinger: rad(nedlast).map(([k, antall]) => ({ navn: k.replace('last_ned_', ''), antall })),
+    aktive_na: Number(nå.rows?.[0]?.metricValues?.[0]?.value ?? 0) };
 }
 
 async function sc(tok) {
   let sisteFeil;
   for (const site of SC_SITER) {
     try {
-      const url = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`;
-      const base = { startDate: dagerSiden(30), endDate: dagerSiden(2), dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'contains', expression: VERT }] }] };
+      const enc = encodeURIComponent(site);
+      const url = `https://www.googleapis.com/webmasters/v3/sites/${enc}/searchAnalytics/query`;
+      const filt = (...ekstra) => [{ filters: [{ dimension: 'page', operator: 'contains', expression: VERT }, ...ekstra] }];
+      const base = { startDate: dagerSiden(30), endDate: dagerSiden(2), dimensionFilterGroups: filt() };
       const rad = (j, f) => (j.rows ?? []).map((r) => f(r));
       const tall = (r) => ({ klikk: r.clicks, visninger: r.impressions, ctr: Math.round(r.ctr * 1000) / 10, posisjon: Math.round(r.position * 10) / 10 });
-      const [dag, sok, side] = await Promise.all([
+      const [dag, sok, side, omr, land, enhet, kart] = await Promise.all([
         post(url, tok, { ...base, dimensions: ['date'], rowLimit: 60 }),
-        post(url, tok, { ...base, dimensions: ['query'], rowLimit: 15 }),
+        post(url, tok, { ...base, dimensions: ['query'], rowLimit: 250 }),
         post(url, tok, { ...base, dimensions: ['page'], rowLimit: 15 }),
+        post(url, tok, { ...base, dimensionFilterGroups: filt({ dimension: 'page', operator: 'contains', expression: '/omrade/' }), dimensions: ['page'], rowLimit: 15 }),
+        post(url, tok, { ...base, dimensions: ['country'], rowLimit: 10 }),
+        post(url, tok, { ...base, dimensions: ['device'], rowLimit: 5 }),
+        fetch(`https://www.googleapis.com/webmasters/v3/sites/${enc}/sitemaps`, { headers: { Authorization: `Bearer ${tok}` } }).then((r) => r.json()).catch(() => ({})),
       ]);
-      return { site, per_dag: rad(dag, (r) => ({ dag: r.keys[0], ...tall(r) })).sort((a, b) => a.dag.localeCompare(b.dag)),
-        sok: rad(sok, (r) => ({ sok: r.keys[0], ...tall(r) })), sider: rad(side, (r) => ({ side: r.keys[0], ...tall(r) })) };
+      const alleSok = rad(sok, (r) => ({ sok: r.keys[0], ...tall(r) }));
+      return { site,
+        per_dag: rad(dag, (r) => ({ dag: r.keys[0], ...tall(r) })).sort((a, b) => a.dag.localeCompare(b.dag)),
+        sok: alleSok.slice(0, 15),
+        lav_ctr: alleSok.filter((r) => r.visninger >= 3 && r.ctr < 5).sort((a, b) => b.visninger - a.visninger).slice(0, 10),
+        sider: rad(side, (r) => ({ side: r.keys[0], ...tall(r) })),
+        omrader: rad(omr, (r) => ({ side: r.keys[0], ...tall(r) })),
+        land: rad(land, (r) => ({ navn: r.keys[0], ...tall(r) })),
+        enheter: rad(enhet, (r) => ({ navn: r.keys[0], ...tall(r) })),
+        sitemaps: (kart.sitemap ?? []).map((s) => ({ side: s.path, sendt: (s.contents ?? []).reduce((t, c) => t + Number(c.submitted ?? 0), 0), indeksert: (s.contents ?? []).reduce((t, c) => t + Number(c.indexed ?? 0), 0), feil: Number(s.errors ?? 0), advarsler: Number(s.warnings ?? 0), sist: s.lastDownloaded ?? null })) };
     } catch (e) { sisteFeil = e; if (e.status !== 403 && e.status !== 404) break; }
   }
   throw sisteFeil;
