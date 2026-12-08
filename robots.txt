@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /go/
+Disallow: /fb/
 Disallow: /stats/
 Allow: /
 Sitemap: https://skiglede.sandvold.as/sitemap.xml

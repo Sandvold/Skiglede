@@ -26,11 +26,12 @@
   function refHost() {
     try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { return ''; }
   }
+  function std(p, k) { return p.get(k) || (window.SKIGLEDE_STANDARD || {})[k] || ''; }
   function send(sti, innhold) {
     var p = new URLSearchParams(location.search);
     var body = JSON.stringify({
-      p_sti: sti, p_source: p.get('utm_source') || '', p_medium: p.get('utm_medium') || '', p_kampanje: p.get('utm_campaign') || '',
-      p_innhold: innhold || p.get('utm_content') || '', p_ref: refHost(), p_fbclid: p.has('fbclid'), p_enhet: enhet()
+      p_sti: sti, p_source: std(p, 'utm_source'), p_medium: std(p, 'utm_medium'), p_kampanje: std(p, 'utm_campaign'),
+      p_innhold: innhold || std(p, 'utm_content'), p_ref: refHost(), p_fbclid: p.has('fbclid'), p_enhet: enhet()
     });
     return fetch(AUTH + '/token/anonymous', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
