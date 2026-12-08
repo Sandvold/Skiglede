@@ -27,6 +27,8 @@ type ScRad = { klikk: number; visninger: number; ctr: number; posisjon: number }
 type ScData = { feil?: string; site: string; per_dag: ({ dag: string } & ScRad)[]; sok: ({ sok: string } & ScRad)[]; sider: ({ side: string } & ScRad)[]; lav_ctr?: ({ sok: string } & ScRad)[]; omrader?: ({ side: string } & ScRad)[]; land?: ScGr[]; enheter?: ScGr[]; sitemaps?: { side: string; sendt: number; indeksert: number; feil: number; advarsler: number; sist: string | null }[] };
 type Ekstern = { ga?: { hentet: string; data: GaData }; sc?: { hentet: string; data: ScData } };
 
+type Nedlast = { ios_facebook: number; ios_nettside: number; android_facebook: number; android_nettside: number };
+
 const PERIODER = [7, 30, 90] as const;
 const tidTekst = (iso: string) =>
   new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' }).format(Date.parse(iso));
@@ -38,6 +40,7 @@ export default function StatsSide() {
   const { klar, bruker } = usePremium();
   const [dager, setDager] = useState<number>(30);
   const [data, setData] = useState<Stats | null>(null);
+  const [nedlast, setNedlast] = useState<Nedlast | null>(null);
   const [ekstern, setEkstern] = useState<Ekstern>({});
   const [laster, setLaster] = useState(false);
   const [feil, setFeil] = useState('');
@@ -52,6 +55,8 @@ export default function StatsSide() {
       const { data: d, error } = await neon().rpc('stats_besok', { p_dager: dager });
       if (error) throw error;
       setData(d as Stats);
+      const nl = await neon().rpc('stats_nedlast', { p_dager: dager });
+      if (!nl.error && nl.data) setNedlast(nl.data as Nedlast);
       const ext = await neon().rpc('stats_ekstern');
       if (!ext.error && ext.data) setEkstern(ext.data as Ekstern);
     } catch (e) {
@@ -105,6 +110,19 @@ export default function StatsSide() {
                   <ThemedText type="small" themeColor="textSecondary">
                     Ett besøk telles én gang per side per økt. Facebook gjenkjennes på fbclid, utm_source=facebook eller henviser. Ingen cookies, IP eller bruker-ID lagres.
                   </ThemedText>
+                </Kort>
+
+                <Kort style={{ gap: Spacing.two }}>
+                  <Text style={[styles.h3, { color: theme.text }]}>Klikk på nedlastingslenkene, siste {dager} dager</Text>
+                  <View style={styles.rad}>
+                    <Boks tittel="App Store fra Facebook" verdi={nedlast?.ios_facebook ?? 0} />
+                    <Boks tittel="Google Play fra Facebook" verdi={nedlast?.android_facebook ?? 0} />
+                  </View>
+                  <View style={styles.rad}>
+                    <Boks tittel="App Store fra nettsiden" verdi={nedlast?.ios_nettside ?? 0} />
+                    <Boks tittel="Google Play fra nettsiden" verdi={nedlast?.android_nettside ?? 0} />
+                  </View>
+                  <ThemedText type="small" themeColor="textSecondary">Klikk på lenkene, ikke fullførte nedlastinger. «Nettsiden» er knappene på forsiden og områdesidene.</ThemedText>
                 </Kort>
 
                 <Kort style={{ gap: 6 }}>
