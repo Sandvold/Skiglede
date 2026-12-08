@@ -24,5 +24,10 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          npm install --no-save --no-package-lock pg
-          node scripts/google-stats.mjs
+          # pg installeres i en egen mappe, så prosjektets pakkekonflikter (expo) ikke kommer i veien
+          mkdir "$RUNNER_TEMP/g"
+          cp scripts/google-stats.mjs "$RUNNER_TEMP/g/"
+          cd "$RUNNER_TEMP/g"
+          npm init -y >/dev/null
+          npm install pg
+          node google-stats.mjs
