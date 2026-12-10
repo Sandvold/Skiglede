@@ -1,0 +1,1778 @@
+{
+"aengasen": {
+"fylke": "Trøndelag",
+"kommune": "Høylandet"
+},
+"akersaetra": {
+"fylke": "Innlandet",
+"kommune": "Ringsaker"
+},
+"almenningsheia": {
+"fylke": "Agder",
+"kommune": "Gjerstad"
+},
+"andorsrud": {
+"fylke": "Buskerud",
+"kommune": "Drammen"
+},
+"anegga": {
+"fylke": "Trøndelag",
+"kommune": "Rennebu"
+},
+"apposborri": {
+"fylke": "Finnmark",
+"kommune": "Unjárga"
+},
+"aunegrenda": {
+"fylke": "Trøndelag",
+"kommune": "Holtålen"
+},
+"baerumsmarka": {
+"fylke": "Akershus",
+"kommune": "Bærum"
+},
+"balhammaren": {
+"fylke": "Trøndelag",
+"kommune": "Stjørdal"
+},
+"batsfjord": {
+"fylke": "Finnmark",
+"kommune": "Båtsfjord"
+},
+"beisfjord": {
+"fylke": "Nordland",
+"kommune": "Narvik"
+},
+"bergan": {
+"fylke": "Vestfold",
+"kommune": "Tønsberg"
+},
+"bergsnaua": {
+"fylke": "Troms",
+"kommune": "Målselv"
+},
+"berseskallen": {
+"fylke": "Sverige",
+"kommune": null
+},
+"bjerkvik": {
+"fylke": "Nordland",
+"kommune": "Narvik"
+},
+"bjorgan": {
+"fylke": "Trøndelag",
+"kommune": "Grong"
+},
+"bjorkevollen": {
+"fylke": "Agder",
+"kommune": "Kristiansand"
+},
+"bjornasen": {
+"fylke": "Agder",
+"kommune": "Evje og Hornnes"
+},
+"bjornevatn": {
+"fylke": "Finnmark",
+"kommune": "Sør-Varanger"
+},
+"bjornhaugen": {
+"fylke": "Troms",
+"kommune": "Kvæfjord"
+},
+"bjornskartinden": {
+"fylke": "Nordland",
+"kommune": "Meløy"
+},
+"blafjellhuken": {
+"fylke": "Telemark",
+"kommune": "Siljan"
+},
+"blakollkoia": {
+"fylke": "Troms",
+"kommune": "Tromsø"
+},
+"bodomarka": {
+"fylke": "Nordland",
+"kommune": "Bodø"
+},
+"bolsrudasen": {
+"fylke": "Buskerud",
+"kommune": "Sigdal"
+},
+"bossvika": {
+"fylke": "Agder",
+"kommune": "Risør"
+},
+"bottsaetri": {
+"fylke": "Innlandet",
+"kommune": "Skjåk"
+},
+"boverfjorden": {
+"fylke": "Møre og Romsdal",
+"kommune": "Surnadal"
+},
+"brannashytta": {
+"fylke": "Vestfold",
+"kommune": "Holmestrand"
+},
+"brasethovde": {
+"fylke": "Innlandet",
+"kommune": "Nordre Land"
+},
+"brattasen": {
+"fylke": "Trøndelag",
+"kommune": "Rennebu"
+},
+"brattashogda": {
+"fylke": "Innlandet",
+"kommune": "Gjøvik"
+},
+"brattstolheisen": {
+"fylke": "Innlandet",
+"kommune": "Nord-Aurdal"
+},
+"brende-heie": {
+"fylke": "Agder",
+"kommune": "Sirdal"
+},
+"brufoss": {
+"fylke": "Innlandet",
+"kommune": "Ringsaker"
+},
+"brutjernskoia": {
+"fylke": "Innlandet",
+"kommune": "Grue"
+},
+"bubakken": {
+"fylke": "Trøndelag",
+"kommune": "Trondheim"
+},
+"buhovda": {
+"fylke": "Buskerud",
+"kommune": "Ål"
+},
+"bykle": {
+"fylke": "Agder",
+"kommune": "Bykle"
+},
+"dahlheim": {
+"fylke": "Innlandet",
+"kommune": "Ringsaker"
+},
+"dal-hoppbakke": {
+"fylke": "Akershus",
+"kommune": "Eidsvoll"
+},
+"dalabygdi": {
+"fylke": "Vestland",
+"kommune": "Alver"
+},
+"dalanuten": {
+"fylke": "Rogaland",
+"kommune": "Gjesdal"
+},
+"dalseter-hogfjellshotell": {
+"fylke": "Innlandet",
+"kommune": "Sør-Fron"
+},
+"damasen": {
+"fylke": "Telemark",
+"kommune": "Skien"
+},
+"damslett": {
+"fylke": "Buskerud",
+"kommune": "Drammen"
+},
+"danebu": {
+"fylke": "Innlandet",
+"kommune": "Nord-Aurdal"
+},
+"daurmalsfjellet": {
+"fylke": "Møre og Romsdal",
+"kommune": "Fjord"
+},
+"deanusaldi": {
+"fylke": "Finnmark",
+"kommune": "Deatnu"
+},
+"den-brente-kollen": {
+"fylke": "Telemark",
+"kommune": "Kviteseid"
+},
+"denstad": {
+"fylke": "Trøndelag",
+"kommune": "Indre Fosen"
+},
+"dikemark": {
+"fylke": "Akershus",
+"kommune": "Asker"
+},
+"djupasen": {
+"fylke": "Vestland",
+"kommune": "Voss"
+},
+"djupdalsasen": {
+"fylke": "Buskerud",
+"kommune": "Sigdal"
+},
+"dolmset": {
+"fylke": "Trøndelag",
+"kommune": "Åfjord"
+},
+"dorodalen": {
+"fylke": "Trøndelag",
+"kommune": "Orkland"
+},
+"eidsvoll-verk-skistadion": {
+"fylke": "Akershus",
+"kommune": "Eidsvoll"
+},
+"eikhaugene": {
+"fylke": "Akershus",
+"kommune": "Asker"
+},
+"ekne": {
+"fylke": "Trøndelag",
+"kommune": "Levanger"
+},
+"elgshogdbua": {
+"fylke": "Trøndelag",
+"kommune": "Skaun"
+},
+"emblem": {
+"fylke": "Møre og Romsdal",
+"kommune": "Ålesund"
+},
+"engasen": {
+"fylke": "Buskerud",
+"kommune": "Modum"
+},
+"ertehytta": {
+"fylke": "Østfold",
+"kommune": "Halden"
+},
+"ertevannhytta": {
+"fylke": "Østfold",
+"kommune": "Indre Østfold"
+},
+"espet": {
+"fylke": "Trøndelag",
+"kommune": "Selbu"
+},
+"fagerliraen": {
+"fylke": "Telemark",
+"kommune": "Hjartdal"
+},
+"feasen": {
+"fylke": "Buskerud",
+"kommune": "Modum"
+},
+"fet-skistadion": {
+"fylke": "Akershus",
+"kommune": "Lillestrøm"
+},
+"finngammhogda": {
+"fylke": "Troms",
+"kommune": "Dielddanuorri"
+},
+"finstadbru-stadion": {
+"fylke": "Akershus",
+"kommune": "Aurskog-Høland"
+},
+"fjellgardan": {
+"fylke": "Trøndelag",
+"kommune": "Steinkjer"
+},
+"fjellhaugen-skisenter": {
+"fylke": "Vestland",
+"kommune": "Kvinnherad"
+},
+"fjelli": {
+"fylke": "Vestland",
+"kommune": "Stryn"
+},
+"fjellsaetra": {
+"fylke": "Møre og Romsdal",
+"kommune": "Sykkylven"
+},
+"fjellstad": {
+"fylke": "Telemark",
+"kommune": "Vinje"
+},
+"fjellstolen-turisthytte": {
+"fylke": "Innlandet",
+"kommune": "Sør-Aurdal"
+},
+"flagligrende": {
+"fylke": "Buskerud",
+"kommune": "Flå"
+},
+"flatasen": {
+"fylke": "Nordland",
+"kommune": "Hadsel"
+},
+"folldal": {
+"fylke": "Innlandet",
+"kommune": "Folldal"
+},
+"fonhuskoia": {
+"fylke": "Buskerud",
+"kommune": "Nesbyen"
+},
+"formokampen": {
+"fylke": "Innlandet",
+"kommune": "Sel"
+},
+"forset": {
+"fylke": "Innlandet",
+"kommune": "Gausdal"
+},
+"fossejuv": {
+"fylke": "Buskerud",
+"kommune": "Hol"
+},
+"fosterlagen-hytteomrade": {
+"fylke": "Møre og Romsdal",
+"kommune": "Gjemnes"
+},
+"frolfjellstuggu": {
+"fylke": "Trøndelag",
+"kommune": "Levanger"
+},
+"frosetmarka-skianlegg": {
+"fylke": "Trøndelag",
+"kommune": "Midtre Gauldal"
+},
+"froystaul": {
+"fylke": "Telemark",
+"kommune": "Tinn"
+},
+"fugleleiken": {
+"fylke": "Telemark",
+"kommune": "Skien"
+},
+"furuholmen": {
+"fylke": "Akershus",
+"kommune": "Bærum"
+},
+"furustad": {
+"fylke": "Vestfold",
+"kommune": "Sandefjord"
+},
+"gammeltommerasen": {
+"fylke": "Trøndelag",
+"kommune": "Inderøy"
+},
+"gardsknappen": {
+"fylke": "Innlandet",
+"kommune": "Åsnes"
+},
+"gauteheia-hyttefelt": {
+"fylke": "Telemark",
+"kommune": "Nissedal"
+},
+"geilo-hyttegrend": {
+"fylke": "Buskerud",
+"kommune": "Hol"
+},
+"geiteryggen": {
+"fylke": "Buskerud",
+"kommune": "Kongsberg"
+},
+"gjerdssata": {
+"fylke": "Vestland",
+"kommune": "Samnanger"
+},
+"glofoklia": {
+"fylke": "Innlandet",
+"kommune": "Engerdal"
+},
+"graftasen": {
+"fylke": "Trøndelag",
+"kommune": "Holtålen"
+},
+"granavollen": {
+"fylke": "Innlandet",
+"kommune": "Gran"
+},
+"grandehaugen": {
+"fylke": "Møre og Romsdal",
+"kommune": "Stranda"
+},
+"granhaughovet": {
+"fylke": "Telemark",
+"kommune": "Hjartdal"
+},
+"gravasen": {
+"fylke": "Innlandet",
+"kommune": "Øyer"
+},
+"grenaderen": {
+"fylke": "Agder",
+"kommune": "Evje og Hornnes"
+},
+"grenda": {
+"fylke": "Vestland",
+"kommune": "Stryn"
+},
+"grindasen": {
+"fylke": "Vestland",
+"kommune": "Bergen"
+},
+"gronelegene": {
+"fylke": "Vestland",
+"kommune": "Kvam"
+},
+"gronhovd": {
+"fylke": "Buskerud",
+"kommune": "Nesbyen"
+},
+"gronlihogdi": {
+"fylke": "Telemark",
+"kommune": "Hjartdal"
+},
+"gronlio": {
+"fylke": "Buskerud",
+"kommune": "Gol"
+},
+"grotli": {
+"fylke": "Innlandet",
+"kommune": "Skjåk"
+},
+"grytdalskjolen": {
+"fylke": "Trøndelag",
+"kommune": "Rindal"
+},
+"gullbotten-leirsted": {
+"fylke": "Vestland",
+"kommune": "Bergen"
+},
+"gullbring": {
+"fylke": "Telemark",
+"kommune": "Midt-Telemark"
+},
+"gullingen": {
+"fylke": "Rogaland",
+"kommune": "Suldal"
+},
+"guovdageaidnu": {
+"fylke": "Finnmark",
+"kommune": "Guovdageaidnu"
+},
+"gvelven": {
+"fylke": "Buskerud",
+"kommune": "Flesberg"
+},
+"haldstranda": {
+"fylke": "Nordland",
+"kommune": "Sortland"
+},
+"hallbjornsekken": {
+"fylke": "Telemark",
+"kommune": "Tokke"
+},
+"hallem": {
+"fylke": "Trøndelag",
+"kommune": "Verdal"
+},
+"hallingby": {
+"fylke": "Buskerud",
+"kommune": "Ringerike"
+},
+"haralokka-idrettsanlegg": {
+"fylke": "Akershus",
+"kommune": "Lørenskog"
+},
+"harbekkasen": {
+"fylke": "Innlandet",
+"kommune": "Trysil"
+},
+"harholtlia": {
+"fylke": "Møre og Romsdal",
+"kommune": "Molde"
+},
+"harpefossen": {
+"fylke": "Vestland",
+"kommune": "Stad"
+},
+"hatveitgrendi": {
+"fylke": "Telemark",
+"kommune": "Kviteseid"
+},
+"haugland": {
+"fylke": "Telemark",
+"kommune": "Drangedal"
+},
+"haukeligrend": {
+"fylke": "Telemark",
+"kommune": "Vinje"
+},
+"havikskogen": {
+"fylke": "Buskerud",
+"kommune": "Krødsherad"
+},
+"heggdalshornet": {
+"fylke": "Møre og Romsdal",
+"kommune": "Molde"
+},
+"heia": {
+"fylke": "Møre og Romsdal",
+"kommune": "Gjemnes"
+},
+"heibua": {
+"fylke": "Trøndelag",
+"kommune": "Indre Fosen"
+},
+"heimdal-idrettsanlegg": {
+"fylke": "Trøndelag",
+"kommune": "Trondheim"
+},
+"heimre-kjolafjellet": {
+"fylke": "Innlandet",
+"kommune": "Øystre Slidre"
+},
+"heimsteskorene": {
+"fylke": "Møre og Romsdal",
+"kommune": "Fjord"
+},
+"helsingset": {
+"fylke": "Buskerud",
+"kommune": "Ål"
+},
+"hemfjellet": {
+"fylke": "Trøndelag",
+"kommune": "Rosse"
+},
+"herkules-idrettspark": {
+"fylke": "Telemark",
+"kommune": "Skien"
+},
+"hermstad": {
+"fylke": "Trøndelag",
+"kommune": "Indre Fosen"
+},
+"hestasen": {
+"fylke": "Innlandet",
+"kommune": "Rendalen"
+},
+"hillestadheia": {
+"fylke": "Agder",
+"kommune": "Åmli"
+},
+"hita": {
+"fylke": "Innlandet",
+"kommune": "Øyer"
+},
+"hjellhoi": {
+"fylke": "Innlandet",
+"kommune": "Dovre"
+},
+"hogas": {
+"fylke": "Østfold",
+"kommune": "Indre Østfold"
+},
+"hogasen": {
+"fylke": "Innlandet",
+"kommune": "Sør-Odal"
+},
+"hogasen-bodo": {
+"fylke": "Nordland",
+"kommune": "Bodø"
+},
+"hogbrenna": {
+"fylke": "Innlandet",
+"kommune": "Gjøvik"
+},
+"hogevarde": {
+"fylke": "Buskerud",
+"kommune": "Sigdal"
+},
+"hol": {
+"fylke": "Nordland",
+"kommune": "Vestvågøy"
+},
+"holand-stadion": {
+"fylke": "Akershus",
+"kommune": "Aurskog-Høland"
+},
+"hole": {
+"fylke": "Buskerud",
+"kommune": "Hole"
+},
+"holeberg": {
+"fylke": "Vestland",
+"kommune": "Voss"
+},
+"holseter": {
+"fylke": "Akershus",
+"kommune": "Eidsvoll"
+},
+"homvassheia": {
+"fylke": "Agder",
+"kommune": "Åseral"
+},
+"hornindal-skisenter": {
+"fylke": "Møre og Romsdal",
+"kommune": "Volda"
+},
+"horten": {
+"fylke": "Vestfold",
+"kommune": "Horten"
+},
+"hovden": {
+"fylke": "Agder",
+"kommune": "Bykle"
+},
+"hoyanger": {
+"fylke": "Vestland",
+"kommune": "Høyanger"
+},
+"hustveitasen": {
+"fylke": "Telemark",
+"kommune": "Notodden"
+},
+"idrettsplass": {
+"fylke": "Buskerud",
+"kommune": "Krødsherad"
+},
+"indre-torvfjellet": {
+"fylke": "Finnmark",
+"kommune": "Sør-Varanger"
+},
+"innstua": {
+"fylke": "Trøndelag",
+"kommune": "Verdal"
+},
+"iveland": {
+"fylke": "Agder",
+"kommune": "Iveland"
+},
+"jakobsasen-hyttegrend": {
+"fylke": "Innlandet",
+"kommune": "Os"
+},
+"jarnsverknausen": {
+"fylke": "Agder",
+"kommune": "Valle"
+},
+"jennvollasen": {
+"fylke": "Trøndelag",
+"kommune": "Trondheim"
+},
+"jessheim": {
+"fylke": "Akershus",
+"kommune": "Ullensaker"
+},
+"julvollhytta": {
+"fylke": "Trøndelag",
+"kommune": "Orkland"
+},
+"kaja": {
+"fylke": "Innlandet",
+"kommune": "Nord-Fron"
+},
+"kaldasen": {
+"fylke": "Innlandet",
+"kommune": "Alvdal"
+},
+"kaltbergtarnet": {
+"fylke": "Innlandet",
+"kommune": "Tynset"
+},
+"kamben": {
+"fylke": "Møre og Romsdal",
+"kommune": "Rauma"
+},
+"kamben-ulvik": {
+"fylke": "Vestland",
+"kommune": "Ulvik"
+},
+"keiptuva": {
+"fylke": "Troms",
+"kommune": "Tromsø"
+},
+"kilbotn": {
+"fylke": "Troms",
+"kommune": "Harstad"
+},
+"kirkebylia": {
+"fylke": "Akershus",
+"kommune": "Gjerdrum"
+},
+"klanten": {
+"fylke": "Buskerud",
+"kommune": "Hemsedal"
+},
+"kleppdalen": {
+"fylke": "Innlandet",
+"kommune": "Lom"
+},
+"klimpheia": {
+"fylke": "Trøndelag",
+"kommune": "Heim"
+},
+"klokkarasen": {
+"fylke": "Nordland",
+"kommune": "Brønnøy"
+},
+"klungset-indre": {
+"fylke": "Nordland",
+"kommune": "Fauske"
+},
+"knapen": {
+"fylke": "Agder",
+"kommune": "Evje og Hornnes"
+},
+"knappassaetran": {
+"fylke": "Innlandet",
+"kommune": "Tolga"
+},
+"kne": {
+"fylke": "Trøndelag",
+"kommune": "Steinkjer"
+},
+"kneppasen": {
+"fylke": "Innlandet",
+"kommune": "Stor-Elvdal"
+},
+"knutehytta": {
+"fylke": "Buskerud",
+"kommune": "Kongsberg"
+},
+"kokkelasen": {
+"fylke": "Nordland",
+"kommune": "Bodø"
+},
+"korgfjellet": {
+"fylke": "Nordland",
+"kommune": "Hemnes"
+},
+"kroktjernsroet": {
+"fylke": "Akershus",
+"kommune": "Lunner"
+},
+"krullen": {
+"fylke": "Trøndelag",
+"kommune": "Rosse"
+},
+"kvale": {
+"fylke": "Agder",
+"kommune": "Hægebostad"
+},
+"kvennabakkan-skianlegg": {
+"fylke": "Trøndelag",
+"kommune": "Melhus"
+},
+"lagasen": {
+"fylke": "Vestland",
+"kommune": "Bjørnafjorden"
+},
+"langbakken": {
+"fylke": "Innlandet",
+"kommune": "Ringebu"
+},
+"langengasen": {
+"fylke": "Trøndelag",
+"kommune": "Grong"
+},
+"langesund-bad": {
+"fylke": "Telemark",
+"kommune": "Bamble"
+},
+"langfjellet": {
+"fylke": "Trøndelag",
+"kommune": "Lierne"
+},
+"langfjellet-rana": {
+"fylke": "Nordland",
+"kommune": "Rana"
+},
+"langmyra-skianlegg": {
+"fylke": "Trøndelag",
+"kommune": "Melhus"
+},
+"langvasshogda": {
+"fylke": "Nordland",
+"kommune": "Narvik"
+},
+"lappgjerdhogda": {
+"fylke": "Nordland",
+"kommune": "Hábmer"
+},
+"lauvasen": {
+"fylke": "Innlandet",
+"kommune": "Nord-Fron"
+},
+"lauvasen-bygland": {
+"fylke": "Agder",
+"kommune": "Bygland"
+},
+"lauvvikfjellet": {
+"fylke": "Buskerud",
+"kommune": "Hol"
+},
+"lebbhogda": {
+"fylke": "Innlandet",
+"kommune": "Sør-Fron"
+},
+"leikanger": {
+"fylke": "Vestland",
+"kommune": "Sogndal"
+},
+"leikvoll": {
+"fylke": "Møre og Romsdal",
+"kommune": "Sunndal"
+},
+"leirasbakken": {
+"fylke": "Nordland",
+"kommune": "Leirfjord"
+},
+"lemonsjo-fjellstue": {
+"fylke": "Innlandet",
+"kommune": "Vågå"
+},
+"lia-gardan": {
+"fylke": "Trøndelag",
+"kommune": "Oppdal"
+},
+"liabygda": {
+"fylke": "Møre og Romsdal",
+"kommune": "Rauma"
+},
+"lian": {
+"fylke": "Trøndelag",
+"kommune": "Steinkjer"
+},
+"liertoppen-skisenter": {
+"fylke": "Innlandet",
+"kommune": "Ringsaker"
+},
+"lifjellstua": {
+"fylke": "Telemark",
+"kommune": "Notodden"
+},
+"liland": {
+"fylke": "Nordland",
+"kommune": "Vestvågøy"
+},
+"lillesand-stadion": {
+"fylke": "Agder",
+"kommune": "Lillesand"
+},
+"limsteinasen": {
+"fylke": "Trøndelag",
+"kommune": "Stjørdal"
+},
+"lindalsbakken": {
+"fylke": "Agder",
+"kommune": "Birkenes"
+},
+"lindvollsasen": {
+"fylke": "Rogaland",
+"kommune": "Sauda"
+},
+"lio": {
+"fylke": "Buskerud",
+"kommune": "Hemsedal"
+},
+"lisleasen": {
+"fylke": "Agder",
+"kommune": "Lindesnes"
+},
+"litjfjellet": {
+"fylke": "Trøndelag",
+"kommune": "Midtre Gauldal"
+},
+"litltommerasen": {
+"fylke": "Trøndelag",
+"kommune": "Verdal"
+},
+"ljosland-fjellstove": {
+"fylke": "Agder",
+"kommune": "Åseral"
+},
+"ljostjennvarden": {
+"fylke": "Agder",
+"kommune": "Froland"
+},
+"lodingen": {
+"fylke": "Nordland",
+"kommune": "Lødingen"
+},
+"longum": {
+"fylke": "Agder",
+"kommune": "Arendal"
+},
+"lortseterasen": {
+"fylke": "Buskerud",
+"kommune": "Øvre Eiker"
+},
+"lygna": {
+"fylke": "Innlandet",
+"kommune": "Gran"
+},
+"lyngseidet": {
+"fylke": "Troms",
+"kommune": "Lyngen"
+},
+"lysgardslia": {
+"fylke": "Akershus",
+"kommune": "Hurdal"
+},
+"lysloype": {
+"fylke": "Nordland",
+"kommune": "Aarborte"
+},
+"maerraholet": {
+"fylke": "Innlandet",
+"kommune": "Kongsvinger"
+},
+"marikanken": {
+"fylke": "Innlandet",
+"kommune": "Trysil"
+},
+"markahovda": {
+"fylke": "Innlandet",
+"kommune": "Øystre Slidre"
+},
+"marsteinsvola": {
+"fylke": "Trøndelag",
+"kommune": "Verdal"
+},
+"mauseidvag-stadion": {
+"fylke": "Møre og Romsdal",
+"kommune": "Sula"
+},
+"merkebakken": {
+"fylke": "Vestland",
+"kommune": "Sunnfjord"
+},
+"minnesund": {
+"fylke": "Akershus",
+"kommune": "Eidsvoll"
+},
+"mjuken": {
+"fylke": "Trøndelag",
+"kommune": "Orkland"
+},
+"moen": {
+"fylke": "Troms",
+"kommune": "Dyrøy"
+},
+"molokka": {
+"fylke": "Buskerud",
+"kommune": "Modum"
+},
+"monreset": {
+"fylke": "Agder",
+"kommune": "Vennesla"
+},
+"moreggfjellet": {
+"fylke": "Trøndelag",
+"kommune": "Midtre Gauldal"
+},
+"myklebusthornet": {
+"fylke": "Møre og Romsdal",
+"kommune": "Fjord"
+},
+"myrkdalen-fjellandsby": {
+"fylke": "Vestland",
+"kommune": "Voss"
+},
+"namdalseid": {
+"fylke": "Trøndelag",
+"kommune": "Namsos"
+},
+"namsos-ridesenter": {
+"fylke": "Trøndelag",
+"kommune": "Namsos"
+},
+"navarsete": {
+"fylke": "Vestland",
+"kommune": "Luster"
+},
+"nes-verk-golfpark": {
+"fylke": "Agder",
+"kommune": "Tvedestrand"
+},
+"nesbyen": {
+"fylke": "Buskerud",
+"kommune": "Nesbyen"
+},
+"nonsasen": {
+"fylke": "Trøndelag",
+"kommune": "Inderøy"
+},
+"nordbotn": {
+"fylke": "Troms",
+"kommune": "Tromsø"
+},
+"norderasbakken": {
+"fylke": "Akershus",
+"kommune": "Ås"
+},
+"nordmarka": {
+"fylke": "Oslo",
+"kommune": "Oslo"
+},
+"nordre-bolsjo": {
+"fylke": "Innlandet",
+"kommune": "Våler"
+},
+"nordstrand": {
+"fylke": "Akershus",
+"kommune": "Lunner"
+},
+"nybergsund": {
+"fylke": "Innlandet",
+"kommune": "Trysil"
+},
+"nydalshytta": {
+"fylke": "Akershus",
+"kommune": "Nittedal"
+},
+"nytromoen": {
+"fylke": "Innlandet",
+"kommune": "Tynset"
+},
+"oksakleivi": {
+"fylke": "Vestland",
+"kommune": "Voss"
+},
+"okshammaren": {
+"fylke": "Trøndelag",
+"kommune": "Rosse"
+},
+"olalihytta": {
+"fylke": "Rogaland",
+"kommune": "Vindafjord"
+},
+"olstadasen": {
+"fylke": "Innlandet",
+"kommune": "Kongsvinger"
+},
+"omdalshamn": {
+"fylke": "Telemark",
+"kommune": "Skien"
+},
+"ononuten": {
+"fylke": "Vestfold",
+"kommune": "Larvik"
+},
+"oppvestby": {
+"fylke": "Akershus",
+"kommune": "Rælingen"
+},
+"orsta-skisenter": {
+"fylke": "Møre og Romsdal",
+"kommune": "Ørsta"
+},
+"osbakkfjellet": {
+"fylke": "Nordland",
+"kommune": "Beiarn"
+},
+"oset-hoyfjellshotell": {
+"fylke": "Buskerud",
+"kommune": "Gol"
+},
+"ospehaugrinden": {
+"fylke": "Vestland",
+"kommune": "Sunnfjord"
+},
+"ostby": {
+"fylke": "Trøndelag",
+"kommune": "Tydal"
+},
+"osterkloft": {
+"fylke": "Nordland",
+"kommune": "Fauske"
+},
+"ottobyen": {
+"fylke": "Trøndelag",
+"kommune": "Trondheim"
+},
+"ovre-stromme": {
+"fylke": "Agder",
+"kommune": "Kristiansand"
+},
+"ovremo": {
+"fylke": "Møre og Romsdal",
+"kommune": "Ørsta"
+},
+"palset-hyttegrend": {
+"fylke": "Innlandet",
+"kommune": "Nord-Aurdal"
+},
+"pemyrasen": {
+"fylke": "Trøndelag",
+"kommune": "Snåase"
+},
+"petter-northug-stadion": {
+"fylke": "Trøndelag",
+"kommune": "Inderøy"
+},
+"pienehytta": {
+"fylke": "Trøndelag",
+"kommune": "Skaun"
+},
+"pippira-sijda": {
+"fylke": "Nordland",
+"kommune": "Narvik"
+},
+"presteheia-kunstgressbane": {
+"fylke": "Agder",
+"kommune": "Kristiansand"
+},
+"presteseter": {
+"fylke": "Buskerud",
+"kommune": "Kongsberg"
+},
+"pusrud": {
+"fylke": "Innlandet",
+"kommune": "Nordre Land"
+},
+"rabban": {
+"fylke": "Trøndelag",
+"kommune": "Rosse"
+},
+"raigeaja": {
+"fylke": "Finnmark",
+"kommune": "Porsanger"
+},
+"raipas": {
+"fylke": "Finnmark",
+"kommune": "Alta"
+},
+"randabygda": {
+"fylke": "Vestland",
+"kommune": "Stryn"
+},
+"ratasen": {
+"fylke": "Trøndelag",
+"kommune": "Selbu"
+},
+"rauddalsnatten": {
+"fylke": "Buskerud",
+"kommune": "Gol"
+},
+"rauland-hogfjellshotell": {
+"fylke": "Telemark",
+"kommune": "Vinje"
+},
+"renafjellet": {
+"fylke": "Innlandet",
+"kommune": "Rendalen"
+},
+"reppanipa": {
+"fylke": "Vestland",
+"kommune": "Sogndal"
+},
+"rodasen": {
+"fylke": "Troms",
+"kommune": "Loabák"
+},
+"rode-kors-hytta": {
+"fylke": "Vestfold",
+"kommune": "Holmestrand"
+},
+"rode-kors-hytta-2": {
+"fylke": "Troms",
+"kommune": "Harstad"
+},
+"rodsand": {
+"fylke": "Finnmark",
+"kommune": "Sør-Varanger"
+},
+"rognasen": {
+"fylke": "Innlandet",
+"kommune": "Gjøvik"
+},
+"rommegrotkleivasen": {
+"fylke": "Akershus",
+"kommune": "Asker"
+},
+"rondetunet": {
+"fylke": "Innlandet",
+"kommune": "Stor-Elvdal"
+},
+"ronningen": {
+"fylke": "Trøndelag",
+"kommune": "Nærøysund"
+},
+"rota": {
+"fylke": "Møre og Romsdal",
+"kommune": "Vanylven"
+},
+"rovangen": {
+"fylke": "Møre og Romsdal",
+"kommune": "Aure"
+},
+"rubben": {
+"fylke": "Trøndelag",
+"kommune": "Namsskogan"
+},
+"rundehogde": {
+"fylke": "Buskerud",
+"kommune": "Gol"
+},
+"rypfjellet": {
+"fylke": "Innlandet",
+"kommune": "Gausdal"
+},
+"sagasen": {
+"fylke": "Trøndelag",
+"kommune": "Rindal"
+},
+"salljadievva": {
+"fylke": "Troms",
+"kommune": "Dielddanuorri"
+},
+"saltsletta": {
+"fylke": "Innlandet",
+"kommune": "Sør-Fron"
+},
+"samsjolia-hyttefelt": {
+"fylke": "Trøndelag",
+"kommune": "Melhus"
+},
+"sandbankan": {
+"fylke": "Trøndelag",
+"kommune": "Rennebu"
+},
+"sandkleiv": {
+"fylke": "Agder",
+"kommune": "Grimstad"
+},
+"sandrep": {
+"fylke": "Agder",
+"kommune": "Vennesla"
+},
+"sandtjonnlia": {
+"fylke": "Telemark",
+"kommune": "Nissedal"
+},
+"sandviksfjellet": {
+"fylke": "Vestland",
+"kommune": "Bergen"
+},
+"saudasjoen": {
+"fylke": "Rogaland",
+"kommune": "Sauda"
+},
+"seimsasen": {
+"fylke": "Vestland",
+"kommune": "Årdal"
+},
+"seljestad": {
+"fylke": "Vestland",
+"kommune": "Ullensvang"
+},
+"semsasen": {
+"fylke": "Trøndelag",
+"kommune": "Verdal"
+},
+"sessakersaetra-hytteomrade": {
+"fylke": "Trøndelag",
+"kommune": "Oppdal"
+},
+"sigridplassen": {
+"fylke": "Nordland",
+"kommune": "Rana"
+},
+"sjetnmyra": {
+"fylke": "Trøndelag",
+"kommune": "Melhus"
+},
+"sjusjoen": {
+"fylke": "Innlandet",
+"kommune": "Ringsaker"
+},
+"skades-skibakke": {
+"fylke": "Telemark",
+"kommune": "Nome"
+},
+"skaftet": {
+"fylke": "Innlandet",
+"kommune": "Elverum"
+},
+"skarbakken": {
+"fylke": "Møre og Romsdal",
+"kommune": "Molde"
+},
+"skarpasen": {
+"fylke": "Innlandet",
+"kommune": "Tynset"
+},
+"skarslia": {
+"fylke": "Buskerud",
+"kommune": "Ål"
+},
+"skihytta": {
+"fylke": "Nordland",
+"kommune": "Fauske"
+},
+"skirvedalen-fjellstove": {
+"fylke": "Buskerud",
+"kommune": "Rollag"
+},
+"skjotingen": {
+"fylke": "Trøndelag",
+"kommune": "Levanger"
+},
+"skodan": {
+"fylke": "Agder",
+"kommune": "Vennesla"
+},
+"skorgedalsbu": {
+"fylke": "Møre og Romsdal",
+"kommune": "Rauma"
+},
+"skramstadsaetra": {
+"fylke": "Innlandet",
+"kommune": "Åmot"
+},
+"skredfjellet": {
+"fylke": "Vestland",
+"kommune": "Stryn"
+},
+"skrimsletta": {
+"fylke": "Buskerud",
+"kommune": "Kongsberg"
+},
+"skutsgardstjorni": {
+"fylke": "Vestland",
+"kommune": "Voss"
+},
+"slalombakke": {
+"fylke": "Vestfold",
+"kommune": "Sandefjord"
+},
+"sleggeberga": {
+"fylke": "Buskerud",
+"kommune": "Sigdal"
+},
+"slettasen": {
+"fylke": "Agder",
+"kommune": "Vegårshei"
+},
+"slettasen-orland": {
+"fylke": "Trøndelag",
+"kommune": "Ørland"
+},
+"slettfjellet": {
+"fylke": "Innlandet",
+"kommune": "Rendalen"
+},
+"smalifjellet": {
+"fylke": "Trøndelag",
+"kommune": "Selbu"
+},
+"smatindan": {
+"fylke": "Troms",
+"kommune": "Loabák"
+},
+"smatjonnin-hytteomrade": {
+"fylke": "Trøndelag",
+"kommune": "Raarvihke"
+},
+"smedmyrkoia": {
+"fylke": "Oslo",
+"kommune": "Oslo"
+},
+"smorkleppgrendi": {
+"fylke": "Telemark",
+"kommune": "Tokke"
+},
+"snaase": {
+"fylke": "Trøndelag",
+"kommune": "Snåase"
+},
+"snarhol": {
+"fylke": "Innlandet",
+"kommune": "Våler"
+},
+"snofjellet": {
+"fylke": "Vestland",
+"kommune": "Gloppen"
+},
+"sognefjellshytta": {
+"fylke": "Innlandet",
+"kommune": "Lom"
+},
+"solbakken": {
+"fylke": "Innlandet",
+"kommune": "Gjøvik"
+},
+"sollihogda": {
+"fylke": "Trøndelag",
+"kommune": "Rindal"
+},
+"sollisaetra": {
+"fylke": "Møre og Romsdal",
+"kommune": "Ålesund"
+},
+"solvoll-idrettsplass": {
+"fylke": "Innlandet",
+"kommune": "Vestre Toten"
+},
+"sondre-bjoraa": {
+"fylke": "Innlandet",
+"kommune": "Stor-Elvdal"
+},
+"songeheia": {
+"fylke": "Agder",
+"kommune": "Froland"
+},
+"sonstebygrenda": {
+"fylke": "Innlandet",
+"kommune": "Vestre Toten"
+},
+"sor-skei": {
+"fylke": "Innlandet",
+"kommune": "Gausdal"
+},
+"sore-brekkom": {
+"fylke": "Innlandet",
+"kommune": "Ringebu"
+},
+"sore-kyrkjistolsnose": {
+"fylke": "Innlandet",
+"kommune": "Vang"
+},
+"sorens-hogg": {
+"fylke": "Vestfold",
+"kommune": "Larvik"
+},
+"sostugrenda": {
+"fylke": "Innlandet",
+"kommune": "Elverum"
+},
+"sota-saeter": {
+"fylke": "Innlandet",
+"kommune": "Skjåk"
+},
+"spatind": {
+"fylke": "Innlandet",
+"kommune": "Etnedal"
+},
+"spillumsaksla": {
+"fylke": "Trøndelag",
+"kommune": "Namsos"
+},
+"stangfjellet": {
+"fylke": "Nordland",
+"kommune": "Rana"
+},
+"stemnetten": {
+"fylke": "Telemark",
+"kommune": "Kviteseid"
+},
+"stenfjellhytta": {
+"fylke": "Innlandet",
+"kommune": "Løten"
+},
+"stensli": {
+"fylke": "Trøndelag",
+"kommune": "Holtålen"
+},
+"sterkerud": {
+"fylke": "Akershus",
+"kommune": "Nordre Follo"
+},
+"sterrishovden": {
+"fylke": "Vestland",
+"kommune": "Luster"
+},
+"stigedalshytta": {
+"fylke": "Vestland",
+"kommune": "Stad"
+},
+"store-guovlloaivi": {
+"fylke": "Finnmark",
+"kommune": "Vadsø"
+},
+"storengasen": {
+"fylke": "Trøndelag",
+"kommune": "Grong"
+},
+"storenut": {
+"fylke": "Telemark",
+"kommune": "Seljord"
+},
+"storforsheia": {
+"fylke": "Nordland",
+"kommune": "Rana"
+},
+"storhaug": {
+"fylke": "Vestland",
+"kommune": "Luster"
+},
+"storligrenda": {
+"fylke": "Trøndelag",
+"kommune": "Oppdal"
+},
+"storliheia": {
+"fylke": "Trøndelag",
+"kommune": "Åfjord"
+},
+"stormyrasen": {
+"fylke": "Nordland",
+"kommune": "Hemnes"
+},
+"storsten": {
+"fylke": "Innlandet",
+"kommune": "Engerdal"
+},
+"strandafjellet-skisenter": {
+"fylke": "Møre og Romsdal",
+"kommune": "Stranda"
+},
+"strandagutten": {
+"fylke": "Nordland",
+"kommune": "Narvik"
+},
+"stridsklev": {
+"fylke": "Telemark",
+"kommune": "Porsgrunn"
+},
+"sundmyr": {
+"fylke": "Rogaland",
+"kommune": "Lund"
+},
+"surenasen": {
+"fylke": "Troms",
+"kommune": "Kvæfjord"
+},
+"svana": {
+"fylke": "Nordland",
+"kommune": "Vågan"
+},
+"svartaksla": {
+"fylke": "Finnmark",
+"kommune": "Sør-Varanger"
+},
+"svartloken": {
+"fylke": "Møre og Romsdal",
+"kommune": "Ålesund"
+},
+"svarttjennet": {
+"fylke": "Innlandet",
+"kommune": "Grue"
+},
+"svarttjonnbua": {
+"fylke": "Trøndelag",
+"kommune": "Steinkjer"
+},
+"svarverudkollen": {
+"fylke": "Buskerud",
+"kommune": "Lier"
+},
+"svinessaga": {
+"fylke": "Vestfold",
+"kommune": "Sandefjord"
+},
+"svingen": {
+"fylke": "Telemark",
+"kommune": "Tokke"
+},
+"tammastjonna": {
+"fylke": "Sverige",
+"kommune": null
+},
+"tangensaetra": {
+"fylke": "Innlandet",
+"kommune": "Alvdal"
+},
+"teiet": {
+"fylke": "Akershus",
+"kommune": "Eidsvoll"
+},
+"teveldalshytta": {
+"fylke": "Trøndelag",
+"kommune": "Meråker"
+},
+"tippen": {
+"fylke": "Trøndelag",
+"kommune": "Meråker"
+},
+"tjonnegrend": {
+"fylke": "Telemark",
+"kommune": "Vinje"
+},
+"tjonnsaeterfjellet": {
+"fylke": "Innlandet",
+"kommune": "Nord-Fron"
+},
+"tolverasen": {
+"fylke": "Buskerud",
+"kommune": "Ringerike"
+},
+"tonstad": {
+"fylke": "Agder",
+"kommune": "Sirdal"
+},
+"torsetlia": {
+"fylke": "Buskerud",
+"kommune": "Nore og Uvdal"
+},
+"toten-hotel-sillongen": {
+"fylke": "Innlandet",
+"kommune": "Vestre Toten"
+},
+"tottadalen": {
+"fylke": "Nordland",
+"kommune": "Narvik"
+},
+"trippestad": {
+"fylke": "Østfold",
+"kommune": "Indre Østfold"
+},
+"tromsohallen": {
+"fylke": "Troms",
+"kommune": "Tromsø"
+},
+"trysilfjellet": {
+"fylke": "Innlandet",
+"kommune": "Trysil"
+},
+"trysilknuts-fjellverden": {
+"fylke": "Innlandet",
+"kommune": "Trysil"
+},
+"turistheimen": {
+"fylke": "Buskerud",
+"kommune": "Sigdal"
+},
+"tveit": {
+"fylke": "Agder",
+"kommune": "Åmli"
+},
+"tverrfjellet": {
+"fylke": "Troms",
+"kommune": "Bardu"
+},
+"ufohytta": {
+"fylke": "Trøndelag",
+"kommune": "Holtålen"
+},
+"urdin": {
+"fylke": "Buskerud",
+"kommune": "Hemsedal"
+},
+"vaektarstua-hotell": {
+"fylke": "Trøndelag",
+"kommune": "Tydal"
+},
+"valaugmoen": {
+"fylke": "Akershus",
+"kommune": "Nannestad"
+},
+"valbyen": {
+"fylke": "Innlandet",
+"kommune": "Våler"
+},
+"valdskra": {
+"fylke": "Trøndelag",
+"kommune": "Grong"
+},
+"vang-skiarena": {
+"fylke": "Møre og Romsdal",
+"kommune": "Surnadal"
+},
+"vangberghalla": {
+"fylke": "Trøndelag",
+"kommune": "Frosta"
+},
+"vangshaugen": {
+"fylke": "Møre og Romsdal",
+"kommune": "Sunndal"
+},
+"vardabrotet": {
+"fylke": "Vestland",
+"kommune": "Stord"
+},
+"vardehomperne": {
+"fylke": "Nordland",
+"kommune": "Rana"
+},
+"vartun-stadion": {
+"fylke": "Trøndelag",
+"kommune": "Levanger"
+},
+"vass-skilhamran": {
+"fylke": "Møre og Romsdal",
+"kommune": "Molde"
+},
+"vassasen": {
+"fylke": "Møre og Romsdal",
+"kommune": "Kristiansund"
+},
+"vassenden": {
+"fylke": "Innlandet",
+"kommune": "Gausdal"
+},
+"vasslifjellet": {
+"fylke": "Vestland",
+"kommune": "Ullensvang"
+},
+"vassnebba": {
+"fylke": "Møre og Romsdal",
+"kommune": "Sunndal"
+},
+"vesle-kalvemellen": {
+"fylke": "Innlandet",
+"kommune": "Øystre Slidre"
+},
+"vesltjonnvola": {
+"fylke": "Innlandet",
+"kommune": "Alvdal"
+},
+"vesteras": {
+"fylke": "Innlandet",
+"kommune": "Østre Toten"
+},
+"vestfjellhytta": {
+"fylke": "Innlandet",
+"kommune": "Gausdal"
+},
+"vetlevasshaugen": {
+"fylke": "Vestland",
+"kommune": "Kvam"
+},
+"vik-skisenter": {
+"fylke": "Vestland",
+"kommune": "Vik"
+},
+"vimrehaugan": {
+"fylke": "Telemark",
+"kommune": "Kviteseid"
+},
+"vingelssaetra": {
+"fylke": "Innlandet",
+"kommune": "Tolga"
+},
+"vinne-skisenter": {
+"fylke": "Trøndelag",
+"kommune": "Verdal"
+},
+"volda-skisenter": {
+"fylke": "Møre og Romsdal",
+"kommune": "Volda"
+},
+"vollan-hyttefelt": {
+"fylke": "Møre og Romsdal",
+"kommune": "Tingvoll"
+},
+"vollshagen": {
+"fylke": "Vestfold",
+"kommune": "Holmestrand"
+},
+"vormdal": {
+"fylke": "Trøndelag",
+"kommune": "Orkland"
+},
+"vormsund": {
+"fylke": "Akershus",
+"kommune": "Nes"
+}
+}

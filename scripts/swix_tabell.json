@@ -1,0 +1,362 @@
+{
+ "hardvoks": [
+  {
+   "navn": "VP30",
+   "farge": "Pro lyseblå",
+   "hex": "#8FC8F0",
+   "omr": [
+    -16,
+    -8
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP40",
+   "farge": "Pro blå",
+   "hex": "#2F6FD0",
+   "omr": [
+    -10,
+    -4
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP45",
+   "farge": "Pro blå/fiolett",
+   "hex": "#5B63D6",
+   "omr": [
+    -5,
+    -1
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP50",
+   "farge": "Pro lys fiolett",
+   "hex": "#B9A6E4",
+   "omr": [
+    -3,
+    0
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP55",
+   "farge": "Pro fiolett",
+   "hex": "#8A4FC0",
+   "omr": [
+    -2,
+    1
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP60",
+   "farge": "Pro fiolett/rød",
+   "hex": "#B54A8E",
+   "omr": [
+    -1,
+    2
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP65",
+   "farge": "Pro svart/rød",
+   "hex": "#6B2E3E",
+   "omr": [
+    0,
+    2
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "VP70",
+   "farge": "Pro gul",
+   "hex": "#F2CF3A",
+   "omr": [
+    0,
+    3
+   ],
+   "merknad": null
+  }
+ ],
+ "v": [
+  {
+   "navn": "V05",
+   "farge": "Polar",
+   "hex": "#DCEBF7",
+   "omr": [
+    -25,
+    -12
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V20",
+   "farge": "Grønn",
+   "hex": "#3DA35D",
+   "omr": [
+    -15,
+    -8
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V30",
+   "farge": "Blå",
+   "hex": "#3A7FDB",
+   "omr": [
+    -10,
+    -2
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V40",
+   "farge": "Blå Extra",
+   "hex": "#1F4FB5",
+   "omr": [
+    -7,
+    -1
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V45",
+   "farge": "Fiolett Special",
+   "hex": "#7A3FB0",
+   "omr": [
+    -3,
+    0
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V50",
+   "farge": "Fiolett",
+   "hex": "#9B63CF",
+   "omr": [
+    0,
+    0
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V55",
+   "farge": "Rød Special",
+   "hex": "#D0383A",
+   "omr": [
+    0,
+    1
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "V60",
+   "farge": "Rød/sølv",
+   "hex": "#C9A9A9",
+   "omr": [
+    0,
+    3
+   ],
+   "merknad": null
+  }
+ ],
+ "binder": [
+  {
+   "navn": "VG30",
+   "farge": "Basevoks blå",
+   "hex": "#4E8FDB",
+   "omr": [
+    0,
+    0
+   ],
+   "merknad": "Bindervoks for mild snø"
+  },
+  {
+   "navn": "VG35",
+   "farge": "Bindervoks grønn",
+   "hex": "#3DA35D",
+   "omr": [
+    0,
+    0
+   ],
+   "merknad": "Binder for skarp/omdannet snø og lange turer"
+  }
+ ],
+ "klister": [
+  {
+   "navn": "KX30",
+   "farge": "Blå is",
+   "hex": "#3A78D6",
+   "omr": [
+    -12,
+    0
+   ],
+   "merknad": "Isklister, for hard og isete bane"
+  },
+  {
+   "navn": "KX35N",
+   "farge": "Blå Extra",
+   "hex": "#1F4FB5",
+   "omr": [
+    -8,
+    0
+   ],
+   "merknad": "Mellomlag på kald/hard bane (eldre KX35: +1/−4)"
+  },
+  {
+   "navn": "KX45N",
+   "farge": "Fiolett Special",
+   "hex": "#7A3FB0",
+   "omr": [
+    -4,
+    1
+   ],
+   "merknad": "Mellomlag og allround"
+  },
+  {
+   "navn": "KX40S",
+   "farge": "Sølv",
+   "hex": "#B6BEC8",
+   "omr": [
+    -4,
+    2
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "KX65",
+   "farge": "Rød",
+   "hex": "#D6403A",
+   "omr": [
+    1,
+    5
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "KX75",
+   "farge": "Rød Extra Wet",
+   "hex": "#A81C1C",
+   "omr": [
+    2,
+    15
+   ],
+   "merknad": "Våt snø og slaps"
+  },
+  {
+   "navn": "KN33",
+   "farge": "Nero",
+   "hex": "#4A4A4F",
+   "omr": [
+    -7,
+    1
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "KX55",
+   "farge": "Fiolett Extra",
+   "hex": "#8E5BC9",
+   "omr": [
+    -6,
+    4
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "K21S",
+   "farge": "Universal sølv",
+   "hex": "#C8CDD3",
+   "omr": [
+    -5,
+    3
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "K22",
+   "farge": "Universal VM",
+   "hex": "#D9B84A",
+   "omr": [
+    -3,
+    10
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "KN44",
+   "farge": "Nero",
+   "hex": "#5A5A60",
+   "omr": [
+    -3,
+    5
+   ],
+   "merknad": "Racingklister for skiftende føre: tar mindre skitt og ising enn vanlige klistere og holder seg i festesonen (swixsport.com, −3…+5 °C). Ligner KN45"
+  }
+ ],
+ "glider": [
+  {
+   "navn": "HS5",
+   "farge": "Turkis",
+   "hex": "#1FB5B0",
+   "omr": [
+    -18,
+    -10
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "HS6",
+   "farge": "Blå",
+   "hex": "#2F6FD0",
+   "omr": [
+    -12,
+    -6
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "HS7",
+   "farge": "Fiolett",
+   "hex": "#7A3FB0",
+   "omr": [
+    -8,
+    -2
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "HS8",
+   "farge": "Rød",
+   "hex": "#D6403A",
+   "omr": [
+    -4,
+    4
+   ],
+   "merknad": null
+  },
+  {
+   "navn": "HS10",
+   "farge": "Gul",
+   "hex": "#F2CF3A",
+   "omr": [
+    0,
+    10
+   ],
+   "merknad": null
+  }
+ ],
+ "baseklister": {
+  "navn": "KB20C",
+  "farge": "Grønn base (spray)",
+  "hex": "#3DA35D",
+  "omr": [
+   0,
+   0
+  ],
+  "merknad": "Baseklister, svært tynt"
+ }
+}

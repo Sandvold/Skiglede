@@ -1,7 +1,7 @@
 name: Oppdater SEO-sider (daglig smøring)
 
 # Hver morgen: regner ut dagens smøretips per område med samme motor som appen (scripts/oppdater_tips.ts),
-# bygger områdesidene på nytt (scripts/bygg_seo_sider.py) og publiserer dem til gh-pages (skiglede.sandvold.as/omrade/).
+# bygger områdesidene (/omrade/), fylkessidene (/fylke/) og smøreguidene (/smoring/) på nytt (scripts/bygg_seo_sider.py) og publiserer dem til gh-pages.
 # Appen (/app/) og forsiden røres ikke. Mislykkes tipsjobben, beholdes forrige sider.
 on:
   schedule:
@@ -36,7 +36,7 @@ jobs:
           path: gh-pages
       - name: Bygg områdesider
         run: |
-          rm -rf gh-pages/omrade
+          rm -rf gh-pages/omrade gh-pages/fylke gh-pages/smoring
           TIPS="$RUNNER_TEMP/tips.json" python3 scripts/bygg_seo_sider.py gh-pages
       - name: Publiser
         working-directory: gh-pages

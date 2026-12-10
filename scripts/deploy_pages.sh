@@ -19,8 +19,8 @@ rm -rf "$TMP/go" "$TMP/fb" "$TMP/stats"
 cp -r web/go "$TMP/go"
 cp -r web/fb "$TMP/fb"
 cp -r web/stats "$TMP/stats"
-# Områdesidene (/omrade/, sitemap) lages daglig av .github/workflows/oppdater-seo.yml. Her bare om de mangler.
-[ -d "$TMP/omrade" ] || python3 scripts/bygg_seo_sider.py "$TMP"
+# Områdesidene (/omrade/, /fylke/, /smoring/, sitemap) lages daglig av .github/workflows/oppdater-seo.yml. Her bare om de mangler.
+[ -d "$TMP/omrade" ] && [ -d "$TMP/fylke" ] && [ -d "$TMP/smoring" ] || python3 scripts/bygg_seo_sider.py "$TMP"
 printf 'User-agent: *\nDisallow: /go/\nDisallow: /fb/\nDisallow: /stats/\nAllow: /\nSitemap: https://skiglede.sandvold.as/sitemap.xml\n' > "$TMP/robots.txt"
 cd "$TMP"
 git add -A

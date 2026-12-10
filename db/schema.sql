@@ -187,3 +187,6 @@ AS $$ begin if new.navn is null or length(btrim(new.navn)) = 0 then raise except
 -- leses bare via stats_besok(p_dager) (security definer, kun admin). Tabellen har RLS uten policyer og alle rettigheter trukket tilbake.
 -- CREATE TABLE besok (id bigint identity PK, tid timestamptz default now(), sti text, kilde text, medium text, kampanje text, innhold text, referrer text, fbclid boolean, enhet text);
 -- Klienter: web/besok.js (forside, områdesider, /go/ios og /go/android), src/data/telling.ts (appen), admin-siden src/app/stats.tsx (nås på /stats/).
+
+-- SEO-sider (scripts/bygg_seo_sider.py): omrade_fakta() gir per område antall løyper, km, høyde min/maks, skog-andel og stigning på lengste løype.
+-- security definer, execute for anonymous/authenticated/vaer_skriver. Tar ca. 3 s (leser løypedata). Kjør update_data_api etter endringer.
