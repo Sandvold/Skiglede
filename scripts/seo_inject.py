@@ -1,11 +1,12 @@
 # Legger SEO-metatags inn i dist/index.html (og andre html-filer) uten å røre utseendet.
 import sys, pathlib
 URL = 'https://skiglede.sandvold.as/app/'
-T = 'Skiglede – skismøring og smøretips for langrenn (Swix) ut fra vær og snø'
-D = 'Skismøring for langrenn: se hva du bør smøre skiene med i dag, med Swix hardvoks, klister og glider. Smøretips for langrennsløyper over hele Norge, regnet ut fra vær og snø fra Meteorologisk institutt og NVE.'
+OG_IMG = 'https://skiglede.sandvold.as/og-image.png'
+T = 'Åpne Skiglede – velg løype og få dagens smøretips'
+D = 'Velg langrennsløype i kartet og få smøretips lag for lag med Swix hardvoks, klister og glider. Regnet ut fra vær, høyde, sol og snøforhold.'
 LD = '{"@context":"https://schema.org","@type":"WebApplication","name":"Skiglede","url":"%s","description":"%s","applicationCategory":"SportsApplication","operatingSystem":"Web, iOS, Android","inLanguage":"nb-NO","offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}' % (URL, D)
 GA = "G-0CRMVVLLVF"
-META = f'''<meta name="description" content="{D}"/><meta name="robots" content="index, follow, max-image-preview:large"/><link rel="canonical" href="{URL}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Skiglede"/><meta property="og:locale" content="nb_NO"/><meta property="og:title" content="{T}"/><meta property="og:description" content="{D}"/><meta property="og:url" content="{URL}"/><meta name="twitter:card" content="summary"/><meta name="apple-itunes-app" content="app-id=6837495352"/><script type="application/ld+json">{LD}</script>'''
+META = f'''<meta name="description" content="{D}"/><meta name="robots" content="index, follow, max-image-preview:large"/><link rel="canonical" href="{URL}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Skiglede"/><meta property="og:locale" content="nb_NO"/><meta property="og:title" content="{T}"/><meta property="og:description" content="{D}"/><meta property="og:url" content="{URL}"/><meta property="og:image" content="{OG_IMG}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="{OG_IMG}"/><meta name="apple-itunes-app" content="app-id=6837495352"/><script type="application/ld+json">{LD}</script>'''
 NOSCRIPT = '<noscript><h1>Skiglede: smøretips for langrenn</h1><p>' + D + '</p></noscript>'
 for f in [pathlib.Path(sys.argv[1]) / 'index.html']:
     h = f.read_text(encoding='utf-8')

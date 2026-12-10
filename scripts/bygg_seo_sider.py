@@ -2,7 +2,7 @@
 """Lager statiske søkemotorsider: /omrade/<id>/ (en per område) + /omrade/ (oversikt) + sitemap-filer.
 Leser offentlige data fra Neon Data API (anonym token). Bruk: python3 scripts/bygg_seo_sider.py <utmappe>
 Utmappen er roten på nettstedet (skiglede.sandvold.as). Appen røres ikke."""
-import datetime, html, json, math, os, re, subprocess, sys, urllib.request
+import datetime, html, json, math, os, re, shutil, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://ep-wandering-breeze-b90blxb5.c-7.eu-central-1.aws.neon.tech/neondb'
 AUTH = BASE.replace('ep-wandering-breeze-b90blxb5.', 'ep-wandering-breeze-b90blxb5.neonauth.') + '/auth/token/anonymous'
@@ -27,7 +27,7 @@ def tips(vmin, vmax):
 
 HEAD = '''<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{u}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Skiglede"><meta property="og:locale" content="nb_NO"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Skiglede"><meta property="og:locale" content="nb_NO"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="https://skiglede.sandvold.as/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://skiglede.sandvold.as/og-image.png">
 <meta name="apple-itunes-app" content="app-id=6837495352">{ld}
 <style>body{{font-family:system-ui,sans-serif;background:#eaf2fb;color:#12335f;margin:0;padding:32px 20px;line-height:1.55}}main{{max-width:680px;margin:0 auto}}h1{{font-size:30px;margin:0 0 12px}}a{{color:#1f63b0}}a.k{{display:inline-block;margin:6px 8px 6px 0;background:#2f80d6;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700}}a.s{{background:#12335f}}ul{{padding-left:20px}}nav{{font-size:14px;margin-bottom:16px}}table{{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}}th,td{{border-bottom:1px solid #c5d6ea;padding:6px 8px;text-align:left;vertical-align:top}}.chip{{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid #0003}}footer{{margin-top:32px;font-size:14px;border-top:1px solid #c5d6ea;padding-top:12px}}h2{{margin-top:28px}}h3{{margin:18px 0 4px;font-size:17px}}.rel li{{margin:4px 0}}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});try{{if(localStorage.getItem('skiglede.samtykke')==='ja')gtag('consent','update',{{analytics_storage:'granted'}})}}catch(e){{}};gtag('js',new Date());gtag('config','{ga}',{{anonymize_ip:true}});</script>
@@ -156,15 +156,15 @@ def omradetekst(o, f, sted, ls, tips_dag, nabo):
     # nabo
     nb = ''
     if nabo:
-        nb = '<h2>Skiområder i nærheten</h2><ul class="rel">' + ''.join(f'<li><a href="/omrade/{s}/">Skismøring i {html.escape(nn)}</a> ({d:.0f} km unna)</li>' for nn, s, d in nabo) + '</ul>'
+        nb = '<h2>Skiområder i nærheten</h2><ul class="rel">' + ''.join(f'<li><a href="/omrade/{s}/">Skismøring – {html.escape(nn)}</a> ({d:.0f} km unna)</li>' for nn, s, d in nabo) + '</ul>'
     body = f'<p>{html.escape(p1)}</p><p>{html.escape(p2)}</p>' + (f'<p>{html.escape(p3)}</p>' if p3 else '')
     # FAQ (alt står også synlig på siden)
-    faq = [(f'Hva skal jeg smøre skiene med i {navn} i dag?',
+    faq = [(f'Hva er dagens smøretips for {navn}?',
             (tips_dag if tips_dag else 'Det avhenger av snøtemperatur og snøtype. Skiglede regner det ut fra været og snøen på turen din.') + ' Åpne appen for din løype, dag og stil.'),
-           (f'Hvor mange løyper og hvor lange er de i {navn}?',
-            f'{antall_t}. De varierer fra {km(korteste)} til {km(lengste_m)}.' if n > 1 else f'Skiglede har én løype i {navn}, på {km(lengste_m)}.')]
+           (f'Hvor mange løyper og hvor lange er de ved {navn}?',
+            f'{antall_t}. De varierer fra {km(korteste)} til {km(lengste_m)}.' if n > 1 else f'Skiglede har én løype her, på {km(lengste_m)}.')]
     if f and f.get('hmin') is not None:
-        faq.append((f'Hvor høyt ligger løypene i {navn}?', f'Løypene ligger mellom {round(f["hmin"])} og {round(f["hmaks"])} moh.' + (f' Den lengste løypa har omtrent {f["stigning_lengste"]} m samlet stigning.' if f.get('stigning_lengste') else '')))
+        faq.append((f'Hvor høyt ligger løypene ved {navn}?', f'Løypene ligger mellom {round(f["hmin"])} og {round(f["hmaks"])} moh.' + (f' Den lengste løypa har omtrent {f["stigning_lengste"]} m samlet stigning.' if f.get('stigning_lengste') else '')))
     return body, p4, nb, faq
 
 def main(ut):
@@ -205,9 +205,9 @@ def main(ut):
         s = o['slug']; u = f'{SITE}/omrade/{s}/'
         urls.append((u, idag)); liste.append((o['navn'], s, len(ls)))
         st = steder.get(o['id']) or {}
-        t = f'Skismøring i {o["navn"]} – smøretips for langrenn (Swix) | Skiglede'
+        t = f'Skismøring {o["navn"]} – dagens smøretips | Skiglede'
         th, tkort = tips_html(tipsmap.get(o['id']), None)
-        d = (tkort + '. ' if tkort else '') + f'Skismøring i {o["navn"]}: hva skal du smøre skiene med? Smøretips med Swix hardvoks, klister og glider for {len(ls)} langrennsløyper, ut fra vær og snø.'
+        d = (tkort + '. ' if tkort else '') + f'Smøretips for {len(ls)} langrennsløyper ved {o["navn"]}: hardvoks, klister og glider ut fra vær og snø.'
         tips_dag = None
         if tipsmap.get(o['id']):
             tt = tipsmap[o['id']]
@@ -220,10 +220,10 @@ def main(ut):
         ld = ld_tag({'@type': 'WebPage', 'name': t, 'url': u, 'inLanguage': 'nb-NO', 'dateModified': idag,
                      'about': {'@type': 'Place', 'name': o['navn'], 'geo': {'@type': 'GeoCoordinates', 'latitude': o['lat'], 'longitude': o['lon']}}}, bc(crumbs), faq_ld(faq))
         navl = f'<nav><a href="/">Skiglede</a> › <a href="/omrade/">Områder</a> › ' + (f'<a href="/fylke/{fslug}/">{html.escape(fylke)}</a> › ' if fslug else '') + f'{html.escape(o["navn"])}</nav>'
-        body = (navl + f'<h1>Skismøring i {html.escape(o["navn"])}</h1>' + body_t
+        body = (navl + f'<h1>Skismøring – {html.escape(o["navn"])}</h1>' + body_t
                 + f'<section id="idag" data-id="{html.escape(o["id"], quote=True)}" data-lat="{o["lat"]}" data-lon="{o["lon"]}" data-h="{o["ref_hoyde_m"] or 0}">{th}</section>'
                 + f'<h2>Hva skal jeg smøre med?</h2><p>{p_smoring}</p><p>Værdata kommer fra Meteorologisk institutt og NVE, og anbefalingene bygger på Swix-produkter: hardvoks, klister og glider. Skiglede er uavhengig og ikke tilknyttet Swix.</p>'
-                + GUIDE_LENKER + CTA + f'<h2>Langrennsløyper i {html.escape(o["navn"])}</h2><ul>{li}</ul>' + nb + faq_html(faq) + CTA + '<script defer src="/omrade-live.js"></script>')
+                + GUIDE_LENKER + CTA + f'<h2>Langrennsløyper – {html.escape(o["navn"])}</h2><ul>{li}</ul>' + nb + faq_html(faq) + CTA + '<script defer src="/omrade-live.js"></script>')
         d_ = os.path.join(ut, 'omrade', s); os.makedirs(d_, exist_ok=True)
         open(os.path.join(d_, 'index.html'), 'w', encoding='utf-8').write(side(t, d, u, body, ld))
     liste.sort()
@@ -291,7 +291,7 @@ def main(ut):
         rel = ''.join(f'<li><a href="/smoring/{x}/">{html.escape(gm[x]["h1"])}</a></li>' for x in g['relatert'] if x in gm)
         body = (f'<nav><a href="/">Skiglede</a> › <a href="/smoring/">Smøreguider</a> › {html.escape(g["h1"])}</nav><h1>{html.escape(g["h1"])}</h1>' + g['body']
                 + faq_html(g['faq']) + CTA + f'<h2>Flere guider</h2><ul class="rel">{rel}<li><a href="/omrade/">Finn smøretips for ditt skiområde</a></li></ul>')
-        ld = ld_tag({'@type': 'Article', 'headline': g['tittel'], 'description': g['beskr'], 'inLanguage': 'nb-NO', 'url': u, 'dateModified': sg.GUIDE_DATO, 'datePublished': sg.GUIDE_DATO,
+        ld = ld_tag({'@type': 'Article', 'headline': g['tittel'], 'description': g['beskr'], 'inLanguage': 'nb-NO', 'url': u, 'dateModified': sg.GUIDE_DATO, 'datePublished': sg.GUIDE_PUBLISERT,
                      'author': {'@type': 'Organization', 'name': 'Skiglede', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'Skiglede', 'url': SITE + '/'}},
                     bc([('Skiglede', SITE + '/'), ('Smøreguider', SITE + '/smoring/'), (g['h1'], u)]), faq_ld(g['faq']))
         d_ = os.path.join(ut, 'smoring', g['slug']); os.makedirs(d_, exist_ok=True)
@@ -305,6 +305,9 @@ def main(ut):
          ld_tag({'@type': 'CollectionPage', 'name': t, 'url': u, 'inLanguage': 'nb-NO', 'dateModified': sg.GUIDE_DATO}, bc([('Skiglede', SITE + '/'), ('Smøreguider', u)]))))
     urls.append((u, sg.GUIDE_DATO))
     urls.append((SITE + '/app/', idag))
+    og_src = os.path.join(rot, 'web', 'og-image.png')
+    if os.path.exists(og_src):
+        shutil.copy2(og_src, os.path.join(ut, 'og-image.png'))
     open(os.path.join(ut, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
     print(len(liste), 'områdesider,', len(guider), 'guider,', len([g for g in grupper if g not in ('Sverige', 'Andre')]), 'fylkessider')
 

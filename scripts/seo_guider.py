@@ -3,6 +3,7 @@ dumpet fra src/engine/tabeller.ts av scripts/dump_swix.ts). Ingen sider her er a
 Endrer du teksten: oppdater GUIDE_DATO."""
 import html
 
+GUIDE_PUBLISERT = '2026-12-10'
 GUIDE_DATO = '2026-12-10'
 
 

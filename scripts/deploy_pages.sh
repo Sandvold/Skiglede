@@ -14,6 +14,7 @@ cp -r dist/. "$TMP/app/"
 touch "$TMP/.nojekyll"
 cp web/index.html "$TMP/index.html"
 cp web/besok.js "$TMP/besok.js"
+[ -f web/og-image.png ] && cp web/og-image.png "$TMP/og-image.png"
 # Korte lenker som teller klikk (/go/ios, /go/android) og /stats/ (sender videre til admin-siden i appen)
 rm -rf "$TMP/go" "$TMP/fb" "$TMP/stats"
 cp -r web/go "$TMP/go"
