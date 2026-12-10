@@ -47,6 +47,10 @@ def les_tips():
         except Exception: return None
     return None
 
+def hvorfor_html(t):
+    hv = (t or {}).get('hvorfor') or []
+    return ('<h3>Hvorfor?</h3><ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in hv) + '</ul>') if hv else ''
+
 def tips_html(t, t_laget):
     if not t: return '', ''
     nm = {'hardvoks': 'hardvoks', 'klister': 'klister', 'glider': 'glider', 'felle': 'felleski', 'rubb': 'rubbski'}.get(t['type'], t['type'])
@@ -64,6 +68,7 @@ def tips_html(t, t_laget):
     h = (f'<h2>Smøring i dag ({dato})</h2><p><strong>{html.escape(nm.capitalize())}{html.escape(prod)}</strong> for klassisk, tur kl. 10 på {html.escape(t.get("loype", "områdets lengste løype"))}. '
          f'Snøen regnes som {snø}, og temperaturen på turen ligger rundt {temp}.</p>'
          + (f'<ul>{adv}</ul>' if adv else '')
+         + hvorfor_html(t)
          + '<p style="font-size:14px">Generelt tips for området, regnet ut av Skiglede fra værdata fra Meteorologisk institutt. Åpne appen for din egen løype, dag og stil.</p>')
     return h, kort
 
@@ -207,7 +212,7 @@ def main(ut):
         if tipsmap.get(o['id']):
             tt = tipsmap[o['id']]
             tips_dag = (f'I dag er det mildvær over null rundt {n1(tt["tMin"], 0)} til {n1(tt["tMaks"], 0)} °C. Sjekk føret, og bruk klister hvis det ligger snø.' if tt['tMin'] > 1
-                        else f'Dagens tips for {tt.get("loype", "den lengste løypa")} er {tipsnavn(tt)}, for klassisk tur.')
+                        else f'Dagens tips for {tt.get("loype", "den lengste løypa")} er {tipsnavn(tt)}, for klassisk tur.' + ' ' + ' '.join(tt.get('hvorfor', [])[:2]))
         body_t, p_smoring, nb, faq = omradetekst(o, fakta.get(o['id']), st, ls, tips_dag, nabo.get(o['id']))
         li = ''.join(f'<li>{html.escape(l["navn"])} ({(l["lengde_m"] or 0)/1000:.1f} km, {"tur-retur" if l["type"] == "retur" else "sløyfe"})</li>' for l in sorted(ls, key=lambda x: -(x['lengde_m'] or 0))[:40])
         fylke = st.get('fylke'); fslug = slug(fylke) if fylke and fylke != 'Sverige' else None

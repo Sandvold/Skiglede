@@ -14,6 +14,8 @@ const gj = async (u: string, h: Record<string, string> = {}) => {
   return r.json();
 };
 
+const hv = (t: Tips) => (t.hvorfor?.length ? `<h3>Hvorfor?</h3><ul>${t.hvorfor.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+
 function visning(t: Tips, loype: string): string {
   const nm = ({ hardvoks: 'hardvoks', klister: 'klister', glider: 'glider', felle: 'felleski', rubb: 'rubbski' } as Record<string, string>)[t.type] ?? t.type;
   const [y, m, d] = t.dato.split('-');
@@ -25,7 +27,7 @@ function visning(t: Tips, loype: string): string {
   }
   const prod = t.produkt ? ` (${esc(t.produkt)}${t.antall ? ', ' + esc(t.antall) : ''})` : '';
   const snø = t.snø === 'ny' ? 'nysnø' : 'omdannet snø';
-  return `<h2>Smøring i dag (${dato})</h2><p><strong>${esc(nm.charAt(0).toUpperCase() + nm.slice(1))}${prod}</strong> for klassisk, tur kl. 10 på ${esc(loype)}. Snøen regnes som ${snø}, og temperaturen på turen ligger rundt ${temp}.</p>${adv ? `<ul>${adv}</ul>` : ''}<p style="font-size:14px">Beregnet nå av Skiglede fra værdata fra Meteorologisk institutt. Åpne appen for din egen løype, dag og stil.</p>`;
+  return `<h2>Smøring i dag (${dato})</h2><p><strong>${esc(nm.charAt(0).toUpperCase() + nm.slice(1))}${prod}</strong> for klassisk, tur kl. 10 på ${esc(loype)}. Snøen regnes som ${snø}, og temperaturen på turen ligger rundt ${temp}.</p>${adv ? `<ul>${adv}</ul>` : ''}${hv(t)}<p style="font-size:14px">Beregnet nå av Skiglede fra værdata fra Meteorologisk institutt. Åpne appen for din egen løype, dag og stil.</p>`;
 }
 
 async function kjør() {
