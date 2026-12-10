@@ -44,6 +44,8 @@ function loggBesok(): void {
   besokSendt = true;
   try {
     const g = globalThis as { location?: { pathname?: string; search?: string }; document?: { referrer?: string }; navigator?: { userAgent?: string }; sessionStorage?: Storage };
+    const sti = g.location?.pathname ?? '/';
+    if (/\/(stats|admin)\/?$/.test(sti)) return; // adminsidene teller ikke (de er bare eierens)
     if (g.sessionStorage?.getItem('skiglede.besok.app')) return;
     g.sessionStorage?.setItem('skiglede.besok.app', '1');
     const p = new URLSearchParams(g.location?.search ?? '');
