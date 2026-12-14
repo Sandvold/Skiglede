@@ -45,5 +45,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          npm install --no-save --no-package-lock pg tsx
-          npx tsx scripts/oppdater_snostatus.ts
+          # pg og tsx installeres i en egen mappe: en installasjon i rota feilet med ERESOLVE (peer-konflikt i expo-router/@expo/ui) og tok 15 minutter
+          mkdir "$RUNNER_TEMP/g" && (cd "$RUNNER_TEMP/g" && npm init -y >/dev/null && npm install --silent pg tsx)
+          ln -s "$RUNNER_TEMP/g/node_modules" node_modules
+          "$RUNNER_TEMP/g/node_modules/.bin/tsx" scripts/oppdater_snostatus.ts
