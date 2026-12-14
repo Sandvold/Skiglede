@@ -26,6 +26,7 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy pyproj psycopg2-binary netCDF4 eccodes
       - name: Oppdater værhistorikk
+        timeout-minutes: 25  # data er skrevet etter ca. 8 min; hengende steg stoppes så snøstatus-steget får sin tur
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}  # valgfri: abonnement (kommersiell bruk) gir egen kvote
